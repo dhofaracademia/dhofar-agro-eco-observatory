@@ -7,7 +7,7 @@
       "aou_id": "AOU-NJ-000001",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-25",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.704742135060535,
       "centroid_lat": 18.056531172009347,
@@ -39,17 +39,17 @@
         ]
       },
       "area_ha_est": 25.106,
-      "agricultural_probability": 26.92,
-      "ag_class": "unlikely",
+      "agricultural_probability": 35.04,
+      "ag_class": "possible",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 24,
+      "n_clear_dates": 25,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.2762,
-      "ndmi": -0.0081,
-      "n_dates_above_bare": 19,
-      "persistence_feature": 0.7916666666666666,
+      "ndvi": 0.3415,
+      "ndmi": 0.053,
+      "n_dates_above_bare": 20,
+      "persistence_feature": 0.8,
       "refresh_status": "refreshed",
       "assessability": "assessable",
       "assessability_meta": {
@@ -90,22 +90,22 @@
       "observation_role": "current_observation",
       "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000001|2026-11-25|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000001|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000001|2026-11-25|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000001|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000001",
-        "date": "2026-11-25",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.2762,
-        "ndmi": -0.0081,
-        "water_stress_score": 60.73,
-        "vigor_stress_score": 32.41,
-        "alert": "bare",
-        "agricultural_probability": 26.92,
-        "ag_class": "unlikely",
-        "persistence_feature": 0.7916666666666666,
-        "n_clear_dates": 24,
-        "n_dates_above_bare": 19,
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.3415,
+        "ndmi": 0.053,
+        "water_stress_score": 55.84,
+        "vigor_stress_score": 30.2,
+        "alert": "water_attention",
+        "agricultural_probability": 35.04,
+        "ag_class": "possible",
+        "persistence_feature": 0.8,
+        "n_clear_dates": 25,
+        "n_dates_above_bare": 20,
         "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
         "valid_area_fraction": 0.9999999012547719,
@@ -118,18 +118,18 @@
         "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.3853,
-            "ndmi": 0.036,
+            "ndvi": 0.4843,
+            "ndmi": 0.1298,
             "pixel_count": 2500,
             "aou_overlap_area": 1.912436513985401e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.1672,
-            "ndmi": -0.0521,
+            "ndvi": 0.1987,
+            "ndmi": -0.0237,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1842922823645305e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -148,11 +148,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.27625,
-            "ndmi": -0.008050000000000002,
-            "month": 11,
-            "n_clear_dates": 24,
-            "n_dates_above_bare": 19
+            "ndvi": 0.3415,
+            "ndmi": 0.05305,
+            "month": 12,
+            "n_clear_dates": 25,
+            "n_dates_above_bare": 20
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -163,11 +163,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.16886,
-            "persistence": 0.791667,
-            "ndmi": 0.104875,
-            "swir": 0.02655,
-            "phenology": 0.16886,
+            "ndvi_peak": 0.283333,
+            "persistence": 0.8,
+            "ndmi": 0.257625,
+            "swir": 0.05475,
+            "phenology": 0.283333,
             "texture": 0.35
           },
           "sources": {
@@ -179,15 +179,15 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 4.559211,
-            "persistence": 14.25,
-            "ndmi": 2.0975,
-            "swir": 0.3186,
-            "phenology": 2.195175,
+            "ndvi_peak": 7.65,
+            "persistence": 14.4,
+            "ndmi": 5.1525,
+            "swir": 0.657,
+            "phenology": 3.683333,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 26.92,
+          "score": 35.04,
           "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
@@ -202,23 +202,23 @@
           }
         }
       },
-      "last_good_date": "2026-11-25",
-      "last_good_ndvi": 0.2762,
-      "last_good_ndmi": -0.0081,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.3415,
+      "last_good_ndmi": 0.053,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-25",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.27625,
-          "ndmi": -0.008050000000000002,
-          "month": 11,
-          "n_clear_dates": 24,
-          "n_dates_above_bare": 19
+          "ndvi": 0.3415,
+          "ndmi": 0.05305,
+          "month": 12,
+          "n_clear_dates": 25,
+          "n_dates_above_bare": 20
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -229,11 +229,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.16886,
-          "persistence": 0.791667,
-          "ndmi": 0.104875,
-          "swir": 0.02655,
-          "phenology": 0.16886,
+          "ndvi_peak": 0.283333,
+          "persistence": 0.8,
+          "ndmi": 0.257625,
+          "swir": 0.05475,
+          "phenology": 0.283333,
           "texture": 0.35
         },
         "sources": {
@@ -245,15 +245,15 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 4.559211,
-          "persistence": 14.25,
-          "ndmi": 2.0975,
-          "swir": 0.3186,
-          "phenology": 2.195175,
+          "ndvi_peak": 7.65,
+          "persistence": 14.4,
+          "ndmi": 5.1525,
+          "swir": 0.657,
+          "phenology": 3.683333,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 26.92,
+        "score": 35.04,
         "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
@@ -272,7 +272,7 @@
       "aou_id": "AOU-NJ-000002",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-25",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.74104831962841,
       "centroid_lat": 18.114715275635685,
@@ -328,17 +328,17 @@
         ]
       },
       "area_ha_est": 100.416,
-      "agricultural_probability": 29.89,
-      "ag_class": "unlikely",
+      "agricultural_probability": 35.95,
+      "ag_class": "possible",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 22,
+      "n_clear_dates": 23,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.2727,
-      "ndmi": 0.004,
-      "n_dates_above_bare": 21,
-      "persistence_feature": 0.9545454545454546,
+      "ndvi": 0.3272,
+      "ndmi": 0.0471,
+      "n_dates_above_bare": 22,
+      "persistence_feature": 0.9565217391304348,
       "refresh_status": "refreshed",
       "assessability": "assessable",
       "assessability_meta": {
@@ -379,22 +379,22 @@
       "observation_role": "current_observation",
       "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000002|2026-11-25|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000002|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000002|2026-11-25|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000002|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000002",
-        "date": "2026-11-25",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.2727,
-        "ndmi": 0.004,
-        "water_stress_score": 31.35,
-        "vigor_stress_score": 25.76,
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.3272,
+        "ndmi": 0.0471,
+        "water_stress_score": 23.61,
+        "vigor_stress_score": 22.25,
         "alert": "healthy",
-        "agricultural_probability": 29.89,
-        "ag_class": "unlikely",
-        "persistence_feature": 0.9545454545454546,
-        "n_clear_dates": 22,
-        "n_dates_above_bare": 21,
+        "agricultural_probability": 35.95,
+        "ag_class": "possible",
+        "persistence_feature": 0.9565217391304348,
+        "n_clear_dates": 23,
+        "n_dates_above_bare": 22,
         "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
         "valid_area_fraction": 0.9999999624376247,
@@ -407,60 +407,60 @@
         "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.2645,
-            "ndmi": -0.0244,
+            "ndvi": 0.3582,
+            "ndmi": 0.0525,
             "pixel_count": 2500,
             "aou_overlap_area": 1.912994217816668e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.315,
-            "ndmi": 0.0279,
+            "ndvi": 0.3542,
+            "ndmi": 0.0714,
             "pixel_count": 2500,
             "aou_overlap_area": 1.9129606374659234e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.3686,
-            "ndmi": 0.0405,
+            "ndvi": 0.4311,
+            "ndmi": 0.0792,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1314391101936305e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.3481,
-            "ndmi": 0.0913,
+            "ndvi": 0.3093,
+            "ndmi": 0.0565,
             "pixel_count": 2500,
             "aou_overlap_area": 1.0692115431705425e-12,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.2892,
-            "ndmi": 0.0369,
+            "ndvi": 0.321,
+            "ndmi": 0.0706,
             "pixel_count": 2500,
             "aou_overlap_area": 1.0654890415481476e-12,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.3168,
-            "ndmi": 0.0165,
+            "ndvi": 0.4399,
+            "ndmi": 0.1136,
             "pixel_count": 2500,
             "aou_overlap_area": 2.131401504711693e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.167,
-            "ndmi": -0.0898,
+            "ndvi": 0.3074,
+            "ndmi": 0.0112,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1848752780515038e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.1125,
-            "ndmi": -0.0672,
+            "ndvi": 0.0967,
+            "ndmi": -0.0783,
             "pixel_count": 2500,
             "aou_overlap_area": 2.18483575741281e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -479,11 +479,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.27271249999999997,
-            "ndmi": 0.003962500000000004,
-            "month": 11,
-            "n_clear_dates": 22,
-            "n_dates_above_bare": 21
+            "ndvi": 0.32722499999999993,
+            "ndmi": 0.0470875,
+            "month": 12,
+            "n_clear_dates": 23,
+            "n_dates_above_bare": 22
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -494,11 +494,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.162654,
-            "persistence": 0.954545,
-            "ndmi": 0.134906,
-            "swir": 0.0,
-            "phenology": 0.162654,
+            "ndvi_peak": 0.258289,
+            "persistence": 0.956522,
+            "ndmi": 0.242719,
+            "swir": 0.003575,
+            "phenology": 0.258289,
             "texture": 0.35
           },
           "sources": {
@@ -510,15 +510,15 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 4.391645,
-            "persistence": 17.181818,
-            "ndmi": 2.698125,
-            "swir": 0.0,
-            "phenology": 2.114496,
+            "ndvi_peak": 6.973816,
+            "persistence": 17.217391,
+            "ndmi": 4.854375,
+            "swir": 0.0429,
+            "phenology": 3.357763,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 29.89,
+          "score": 35.95,
           "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
@@ -533,23 +533,23 @@
           }
         }
       },
-      "last_good_date": "2026-11-25",
-      "last_good_ndvi": 0.2727,
-      "last_good_ndmi": 0.004,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.3272,
+      "last_good_ndmi": 0.0471,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-25",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.27271249999999997,
-          "ndmi": 0.003962500000000004,
-          "month": 11,
-          "n_clear_dates": 22,
-          "n_dates_above_bare": 21
+          "ndvi": 0.32722499999999993,
+          "ndmi": 0.0470875,
+          "month": 12,
+          "n_clear_dates": 23,
+          "n_dates_above_bare": 22
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -560,11 +560,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.162654,
-          "persistence": 0.954545,
-          "ndmi": 0.134906,
-          "swir": 0.0,
-          "phenology": 0.162654,
+          "ndvi_peak": 0.258289,
+          "persistence": 0.956522,
+          "ndmi": 0.242719,
+          "swir": 0.003575,
+          "phenology": 0.258289,
           "texture": 0.35
         },
         "sources": {
@@ -576,15 +576,15 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 4.391645,
-          "persistence": 17.181818,
-          "ndmi": 2.698125,
-          "swir": 0.0,
-          "phenology": 2.114496,
+          "ndvi_peak": 6.973816,
+          "persistence": 17.217391,
+          "ndmi": 4.854375,
+          "swir": 0.0429,
+          "phenology": 3.357763,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 29.89,
+        "score": 35.95,
         "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
@@ -603,7 +603,7 @@
       "aou_id": "AOU-NJ-000003",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-25",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.74393671048997,
       "centroid_lat": 18.148537032687003,
@@ -643,16 +643,16 @@
         ]
       },
       "area_ha_est": 50.208,
-      "agricultural_probability": 38.72,
+      "agricultural_probability": 44.61,
       "ag_class": "possible",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 22,
+      "n_clear_dates": 23,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.3388,
-      "ndmi": 0.06,
-      "n_dates_above_bare": 22,
+      "ndvi": 0.3789,
+      "ndmi": 0.1091,
+      "n_dates_above_bare": 23,
       "persistence_feature": 1.0,
       "refresh_status": "refreshed",
       "assessability": "assessable",
@@ -694,22 +694,22 @@
       "observation_role": "current_observation",
       "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000003|2026-11-25|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000003|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000003|2026-11-25|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000003|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000003",
-        "date": "2026-11-25",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.3388,
-        "ndmi": 0.06,
-        "water_stress_score": 32.81,
-        "vigor_stress_score": 29.36,
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.3789,
+        "ndmi": 0.1091,
+        "water_stress_score": 27.66,
+        "vigor_stress_score": 26.56,
         "alert": "healthy",
-        "agricultural_probability": 38.72,
+        "agricultural_probability": 44.61,
         "ag_class": "possible",
         "persistence_feature": 1.0,
-        "n_clear_dates": 22,
-        "n_dates_above_bare": 22,
+        "n_clear_dates": 23,
+        "n_dates_above_bare": 23,
         "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
         "valid_area_fraction": 0.9999999498409037,
@@ -722,39 +722,39 @@
         "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.5161,
-            "ndmi": 0.2121,
+            "ndvi": 0.5445,
+            "ndmi": 0.2548,
             "pixel_count": 2500,
             "aou_overlap_area": 1.9133314504028206e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.2123,
-            "ndmi": -0.0362,
+            "ndvi": 0.2503,
+            "ndmi": 0.0102,
             "pixel_count": 2500,
             "aou_overlap_area": 1.0683337957772336e-12,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.4276,
-            "ndmi": 0.0753,
+            "ndvi": 0.5197,
+            "ndmi": 0.1753,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1318146603492165e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.4705,
-            "ndmi": 0.1466,
+            "ndvi": 0.5168,
+            "ndmi": 0.2036,
             "pixel_count": 2500,
             "aou_overlap_area": 1.0700821879642653e-12,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.0676,
-            "ndmi": -0.0978,
+            "ndvi": 0.0634,
+            "ndmi": -0.0986,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1852592174980565e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -773,11 +773,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.33881999999999995,
-            "ndmi": 0.06,
-            "month": 11,
-            "n_clear_dates": 22,
-            "n_dates_above_bare": 22
+            "ndvi": 0.37894,
+            "ndmi": 0.10906,
+            "month": 12,
+            "n_clear_dates": 23,
+            "n_dates_above_bare": 23
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -788,11 +788,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.278632,
+            "ndvi_peak": 0.349018,
             "persistence": 1.0,
-            "ndmi": 0.275,
-            "swir": 0.04824,
-            "phenology": 0.278632,
+            "ndmi": 0.39765,
+            "swir": 0.09984,
+            "phenology": 0.349018,
             "texture": 0.35
           },
           "sources": {
@@ -804,15 +804,15 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 7.523053,
+            "ndvi_peak": 9.423474,
             "persistence": 18.0,
-            "ndmi": 5.5,
-            "swir": 0.57888,
-            "phenology": 3.622211,
+            "ndmi": 7.953,
+            "swir": 1.19808,
+            "phenology": 4.537228,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 38.72,
+          "score": 44.61,
           "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
@@ -827,23 +827,23 @@
           }
         }
       },
-      "last_good_date": "2026-11-25",
-      "last_good_ndvi": 0.3388,
-      "last_good_ndmi": 0.06,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.3789,
+      "last_good_ndmi": 0.1091,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-25",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.33881999999999995,
-          "ndmi": 0.06,
-          "month": 11,
-          "n_clear_dates": 22,
-          "n_dates_above_bare": 22
+          "ndvi": 0.37894,
+          "ndmi": 0.10906,
+          "month": 12,
+          "n_clear_dates": 23,
+          "n_dates_above_bare": 23
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -854,11 +854,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.278632,
+          "ndvi_peak": 0.349018,
           "persistence": 1.0,
-          "ndmi": 0.275,
-          "swir": 0.04824,
-          "phenology": 0.278632,
+          "ndmi": 0.39765,
+          "swir": 0.09984,
+          "phenology": 0.349018,
           "texture": 0.35
         },
         "sources": {
@@ -870,15 +870,15 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 7.523053,
+          "ndvi_peak": 9.423474,
           "persistence": 18.0,
-          "ndmi": 5.5,
-          "swir": 0.57888,
-          "phenology": 3.622211,
+          "ndmi": 7.953,
+          "swir": 1.19808,
+          "phenology": 4.537228,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 38.72,
+        "score": 44.61,
         "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
@@ -897,7 +897,7 @@
       "aou_id": "AOU-NJ-000004",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-25",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.91192607658316,
       "centroid_lat": 18.026430782949383,
@@ -929,17 +929,17 @@
         ]
       },
       "area_ha_est": 25.098,
-      "agricultural_probability": 10.57,
+      "agricultural_probability": 11.69,
       "ag_class": "unlikely",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 28,
+      "n_clear_dates": 29,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.1693,
-      "ndmi": -0.0591,
-      "n_dates_above_bare": 11,
-      "persistence_feature": 0.39285714285714285,
+      "ndvi": 0.1843,
+      "ndmi": -0.0413,
+      "n_dates_above_bare": 12,
+      "persistence_feature": 0.41379310344827586,
       "refresh_status": "refreshed",
       "assessability": "assessable",
       "assessability_meta": {
@@ -980,22 +980,22 @@
       "observation_role": "current_observation",
       "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000004|2026-11-25|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000004|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000004|2026-11-25|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000004|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000004",
-        "date": "2026-11-25",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.1693,
-        "ndmi": -0.0591,
-        "water_stress_score": 71.46,
-        "vigor_stress_score": 64.02,
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.1843,
+        "ndmi": -0.0413,
+        "water_stress_score": 66.61,
+        "vigor_stress_score": 65.19,
         "alert": "bare",
-        "agricultural_probability": 10.57,
+        "agricultural_probability": 11.69,
         "ag_class": "unlikely",
-        "persistence_feature": 0.39285714285714285,
-        "n_clear_dates": 28,
-        "n_dates_above_bare": 11,
+        "persistence_feature": 0.41379310344827586,
+        "n_clear_dates": 29,
+        "n_dates_above_bare": 12,
         "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
         "valid_area_fraction": 0.9999999891083816,
@@ -1008,32 +1008,32 @@
         "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.0727,
-            "ndmi": -0.1179,
+            "ndvi": 0.0711,
+            "ndmi": -0.1156,
             "pixel_count": 2500,
             "aou_overlap_area": 1.0147434249425961e-12,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.2562,
-            "ndmi": -0.0149,
+            "ndvi": 0.2848,
+            "ndmi": 0.0169,
             "pixel_count": 2500,
             "aou_overlap_area": 1.9114989735861895e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.07,
-            "ndmi": -0.1045,
+            "ndvi": 0.0645,
+            "ndmi": -0.1028,
             "pixel_count": 2500,
             "aou_overlap_area": 1.0163099965636881e-12,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.2783,
-            "ndmi": 0.0011,
+            "ndvi": 0.3168,
+            "ndmi": 0.0363,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1832215227342933e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -1052,11 +1052,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.1693,
-            "ndmi": -0.059050000000000005,
-            "month": 11,
-            "n_clear_dates": 28,
-            "n_dates_above_bare": 11
+            "ndvi": 0.18430000000000002,
+            "ndmi": -0.0413,
+            "month": 12,
+            "n_clear_dates": 29,
+            "n_dates_above_bare": 12
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -1067,11 +1067,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.0,
-            "persistence": 0.392857,
-            "ndmi": 0.0,
+            "ndvi_peak": 0.007544,
+            "persistence": 0.413793,
+            "ndmi": 0.02175,
             "swir": 0.0,
-            "phenology": 0.0,
+            "phenology": 0.007544,
             "texture": 0.35
           },
           "sources": {
@@ -1083,16 +1083,16 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 0.0,
-            "persistence": 7.071429,
-            "ndmi": 0.0,
+            "ndvi_peak": 0.203684,
+            "persistence": 7.448276,
+            "ndmi": 0.435,
             "swir": 0.0,
-            "phenology": 0.0,
+            "phenology": 0.09807,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 10.57,
-          "vegetation_features_at_floor": true,
+          "score": 11.69,
+          "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
           "swir_coverage": {
@@ -1106,23 +1106,23 @@
           }
         }
       },
-      "last_good_date": "2026-11-25",
-      "last_good_ndvi": 0.1693,
-      "last_good_ndmi": -0.0591,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.1843,
+      "last_good_ndmi": -0.0413,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-25",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.1693,
-          "ndmi": -0.059050000000000005,
-          "month": 11,
-          "n_clear_dates": 28,
-          "n_dates_above_bare": 11
+          "ndvi": 0.18430000000000002,
+          "ndmi": -0.0413,
+          "month": 12,
+          "n_clear_dates": 29,
+          "n_dates_above_bare": 12
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -1133,11 +1133,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.0,
-          "persistence": 0.392857,
-          "ndmi": 0.0,
+          "ndvi_peak": 0.007544,
+          "persistence": 0.413793,
+          "ndmi": 0.02175,
           "swir": 0.0,
-          "phenology": 0.0,
+          "phenology": 0.007544,
           "texture": 0.35
         },
         "sources": {
@@ -1149,16 +1149,16 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 0.0,
-          "persistence": 7.071429,
-          "ndmi": 0.0,
+          "ndvi_peak": 0.203684,
+          "persistence": 7.448276,
+          "ndmi": 0.435,
           "swir": 0.0,
-          "phenology": 0.0,
+          "phenology": 0.09807,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 10.57,
-        "vegetation_features_at_floor": true,
+        "score": 11.69,
+        "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
         "swir_coverage": {
@@ -1176,7 +1176,7 @@
       "aou_id": "AOU-NJ-000005",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-25",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.85538526910232,
       "centroid_lat": 18.03178874663654,
@@ -1208,17 +1208,17 @@
         ]
       },
       "area_ha_est": 25.1,
-      "agricultural_probability": 24.58,
+      "agricultural_probability": 26.08,
       "ag_class": "unlikely",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 28,
+      "n_clear_dates": 29,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.2254,
-      "ndmi": -0.0392,
-      "n_dates_above_bare": 27,
-      "persistence_feature": 0.9642857142857143,
+      "ndvi": 0.2441,
+      "ndmi": -0.0359,
+      "n_dates_above_bare": 28,
+      "persistence_feature": 0.9655172413793104,
       "refresh_status": "refreshed",
       "assessability": "assessable",
       "assessability_meta": {
@@ -1259,22 +1259,22 @@
       "observation_role": "current_observation",
       "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000005|2026-11-25|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000005|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000005|2026-11-25|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000005|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000005",
-        "date": "2026-11-25",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.2254,
-        "ndmi": -0.0392,
-        "water_stress_score": 45.23,
-        "vigor_stress_score": 32.73,
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.2441,
+        "ndmi": -0.0359,
+        "water_stress_score": 40.11,
+        "vigor_stress_score": 36.51,
         "alert": "bare",
-        "agricultural_probability": 24.58,
+        "agricultural_probability": 26.08,
         "ag_class": "unlikely",
-        "persistence_feature": 0.9642857142857143,
-        "n_clear_dates": 28,
-        "n_dates_above_bare": 27,
+        "persistence_feature": 0.9655172413793104,
+        "n_clear_dates": 29,
+        "n_dates_above_bare": 28,
         "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
         "valid_area_fraction": 0.9999998957977093,
@@ -1287,18 +1287,18 @@
         "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.2877,
-            "ndmi": -0.0175,
+            "ndvi": 0.3721,
+            "ndmi": 0.0268,
             "pixel_count": 2500,
             "aou_overlap_area": 1.9117288703468138e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.1631,
-            "ndmi": -0.0609,
+            "ndvi": 0.1161,
+            "ndmi": -0.0987,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1834840896416932e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -1317,11 +1317,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.2254,
-            "ndmi": -0.0392,
-            "month": 11,
-            "n_clear_dates": 28,
-            "n_dates_above_bare": 27
+            "ndvi": 0.24409999999999998,
+            "ndmi": -0.035949999999999996,
+            "month": 12,
+            "n_clear_dates": 29,
+            "n_dates_above_bare": 28
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -1332,11 +1332,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.079649,
-            "persistence": 0.964286,
-            "ndmi": 0.027,
+            "ndvi_peak": 0.112456,
+            "persistence": 0.965517,
+            "ndmi": 0.035125,
             "swir": 0.0,
-            "phenology": 0.079649,
+            "phenology": 0.112456,
             "texture": 0.35
           },
           "sources": {
@@ -1348,15 +1348,15 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 2.150526,
-            "persistence": 17.357143,
-            "ndmi": 0.54,
+            "ndvi_peak": 3.036316,
+            "persistence": 17.37931,
+            "ndmi": 0.7025,
             "swir": 0.0,
-            "phenology": 1.035439,
+            "phenology": 1.46193,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 24.58,
+          "score": 26.08,
           "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
@@ -1371,23 +1371,23 @@
           }
         }
       },
-      "last_good_date": "2026-11-25",
-      "last_good_ndvi": 0.2254,
-      "last_good_ndmi": -0.0392,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.2441,
+      "last_good_ndmi": -0.0359,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-25",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.2254,
-          "ndmi": -0.0392,
-          "month": 11,
-          "n_clear_dates": 28,
-          "n_dates_above_bare": 27
+          "ndvi": 0.24409999999999998,
+          "ndmi": -0.035949999999999996,
+          "month": 12,
+          "n_clear_dates": 29,
+          "n_dates_above_bare": 28
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -1398,11 +1398,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.079649,
-          "persistence": 0.964286,
-          "ndmi": 0.027,
+          "ndvi_peak": 0.112456,
+          "persistence": 0.965517,
+          "ndmi": 0.035125,
           "swir": 0.0,
-          "phenology": 0.079649,
+          "phenology": 0.112456,
           "texture": 0.35
         },
         "sources": {
@@ -1414,15 +1414,15 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 2.150526,
-          "persistence": 17.357143,
-          "ndmi": 0.54,
+          "ndvi_peak": 3.036316,
+          "persistence": 17.37931,
+          "ndmi": 0.7025,
           "swir": 0.0,
-          "phenology": 1.035439,
+          "phenology": 1.46193,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 24.58,
+        "score": 26.08,
         "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
@@ -1441,7 +1441,7 @@
       "aou_id": "AOU-NJ-000006",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-25",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.838944378703616,
       "centroid_lat": 18.036545665451026,
@@ -1481,17 +1481,17 @@
         ]
       },
       "area_ha_est": 50.201,
-      "agricultural_probability": 20.98,
+      "agricultural_probability": 26.77,
       "ag_class": "unlikely",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 28,
+      "n_clear_dates": 29,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.1908,
-      "ndmi": -0.0581,
-      "n_dates_above_bare": 26,
-      "persistence_feature": 0.9285714285714286,
+      "ndvi": 0.2501,
+      "ndmi": -0.0181,
+      "n_dates_above_bare": 27,
+      "persistence_feature": 0.9310344827586207,
       "refresh_status": "refreshed",
       "assessability": "assessable",
       "assessability_meta": {
@@ -1532,22 +1532,22 @@
       "observation_role": "current_observation",
       "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000006|2026-11-25|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000006|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000006|2026-11-25|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000006|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000006",
-        "date": "2026-11-25",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.1908,
-        "ndmi": -0.0581,
-        "water_stress_score": 48.56,
-        "vigor_stress_score": 34.09,
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.2501,
+        "ndmi": -0.0181,
+        "water_stress_score": 35.05,
+        "vigor_stress_score": 28.58,
         "alert": "healthy",
-        "agricultural_probability": 20.98,
+        "agricultural_probability": 26.77,
         "ag_class": "unlikely",
-        "persistence_feature": 0.9285714285714286,
-        "n_clear_dates": 28,
-        "n_dates_above_bare": 26,
+        "persistence_feature": 0.9310344827586207,
+        "n_clear_dates": 29,
+        "n_dates_above_bare": 27,
         "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
         "valid_area_fraction": 0.9999999481955474,
@@ -1560,32 +1560,32 @@
         "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.2603,
-            "ndmi": -0.0155,
+            "ndvi": 0.3284,
+            "ndmi": 0.031,
             "pixel_count": 2500,
             "aou_overlap_area": 1.9118367217253498e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.1866,
-            "ndmi": -0.0897,
+            "ndvi": 0.3082,
+            "ndmi": -0.0233,
             "pixel_count": 2500,
             "aou_overlap_area": 1.911821782856808e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.2517,
-            "ndmi": -0.018,
+            "ndvi": 0.2956,
+            "ndmi": 0.022,
             "pixel_count": 2500,
             "aou_overlap_area": 2.183607264011323e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.0648,
-            "ndmi": -0.1092,
+            "ndvi": 0.0683,
+            "ndmi": -0.1023,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1835902018392945e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -1604,11 +1604,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.19084999999999996,
-            "ndmi": -0.0581,
-            "month": 11,
-            "n_clear_dates": 28,
-            "n_dates_above_bare": 26
+            "ndvi": 0.250125,
+            "ndmi": -0.01815,
+            "month": 12,
+            "n_clear_dates": 29,
+            "n_dates_above_bare": 27
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -1619,11 +1619,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.019035,
-            "persistence": 0.928571,
-            "ndmi": 0.0,
+            "ndvi_peak": 0.123026,
+            "persistence": 0.931034,
+            "ndmi": 0.079625,
             "swir": 0.0,
-            "phenology": 0.019035,
+            "phenology": 0.123026,
             "texture": 0.35
           },
           "sources": {
@@ -1635,15 +1635,15 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 0.513947,
-            "persistence": 16.714286,
-            "ndmi": 0.0,
+            "ndvi_peak": 3.321711,
+            "persistence": 16.758621,
+            "ndmi": 1.5925,
             "swir": 0.0,
-            "phenology": 0.247456,
+            "phenology": 1.599342,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 20.98,
+          "score": 26.77,
           "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
@@ -1658,23 +1658,23 @@
           }
         }
       },
-      "last_good_date": "2026-11-25",
-      "last_good_ndvi": 0.1908,
-      "last_good_ndmi": -0.0581,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.2501,
+      "last_good_ndmi": -0.0181,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-25",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.19084999999999996,
-          "ndmi": -0.0581,
-          "month": 11,
-          "n_clear_dates": 28,
-          "n_dates_above_bare": 26
+          "ndvi": 0.250125,
+          "ndmi": -0.01815,
+          "month": 12,
+          "n_clear_dates": 29,
+          "n_dates_above_bare": 27
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -1685,11 +1685,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.019035,
-          "persistence": 0.928571,
-          "ndmi": 0.0,
+          "ndvi_peak": 0.123026,
+          "persistence": 0.931034,
+          "ndmi": 0.079625,
           "swir": 0.0,
-          "phenology": 0.019035,
+          "phenology": 0.123026,
           "texture": 0.35
         },
         "sources": {
@@ -1701,15 +1701,15 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 0.513947,
-          "persistence": 16.714286,
-          "ndmi": 0.0,
+          "ndvi_peak": 3.321711,
+          "persistence": 16.758621,
+          "ndmi": 1.5925,
           "swir": 0.0,
-          "phenology": 0.247456,
+          "phenology": 1.599342,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 20.98,
+        "score": 26.77,
         "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
@@ -1728,7 +1728,7 @@
       "aou_id": "AOU-NJ-000007",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-23",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.87462419465766,
       "centroid_lat": 18.05407698750947,
@@ -1760,37 +1760,37 @@
         ]
       },
       "area_ha_est": 25.099,
-      "agricultural_probability": 14.83,
-      "ag_class": "unassessable",
+      "agricultural_probability": 19.71,
+      "ag_class": "unlikely",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 27,
+      "n_clear_dates": 28,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.1687,
-      "ndmi": -0.0577,
-      "n_dates_above_bare": 17,
-      "persistence_feature": 0.6296296296296297,
-      "refresh_status": "unassessable_coverage",
-      "assessability": "unassessable",
+      "ndvi": 0.2241,
+      "ndmi": -0.0227,
+      "n_dates_above_bare": 18,
+      "persistence_feature": 0.6428571428571429,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
       "assessability_meta": {
         "member_count": 4,
         "clear_member_count": 4,
         "clear_member_fraction": 1.0,
         "assessable_cell_fraction": 1.0,
-        "valid_area_fraction": 0.1990607321232606,
+        "valid_area_fraction": 0.9999999892424526,
         "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
         "valid_area_fraction_denominator": "aou_target_area",
         "member_overlap_area_sum": 2.1302770026356785e-05,
         "clear_overlap_area_sum": 2.1302770026356785e-05,
-        "clear_pixel_area_in_aou_sum": 4.240545043317897e-06,
+        "clear_pixel_area_in_aou_sum": 2.1302770026356785e-05,
         "clear_fraction_missing": false,
         "coverage_incomplete": false,
         "min_clear_fraction_aou": 0.2,
         "min_clear_members_aou": 1,
         "min_valid_area_fraction_aou": 0.2,
         "aou_target_area": 2.1302770255522346e-05,
-        "clear_fraction": 0.199061
+        "clear_fraction": 1.0
       },
       "stress_flags_recent_water": [
         true,
@@ -1807,64 +1807,64 @@
       "temporal_evidence_en": null,
       "biotic_unknown_reason": null,
       "assessable_cell_fraction": 1.0,
-      "valid_area_fraction": 0.1990607321232606,
-      "observation_role": "retained_last_good",
-      "biotic_status": "unknown",
+      "valid_area_fraction": 0.9999999892424526,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000007|2026-11-23|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000007|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000007|2026-11-23|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000007|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000007",
-        "date": "2026-11-23",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.1687,
-        "ndmi": -0.0577,
-        "water_stress_score": 74.36,
-        "vigor_stress_score": 64.9,
-        "alert": "unclear",
-        "agricultural_probability": 14.83,
-        "ag_class": "unassessable",
-        "persistence_feature": 0.6296296296296297,
-        "n_clear_dates": 27,
-        "n_dates_above_bare": 17,
-        "assessability": "unassessable",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.2241,
+        "ndmi": -0.0227,
+        "water_stress_score": 65.86,
+        "vigor_stress_score": 63.16,
+        "alert": "bare",
+        "agricultural_probability": 19.71,
+        "ag_class": "unlikely",
+        "persistence_feature": 0.6428571428571429,
+        "n_clear_dates": 28,
+        "n_dates_above_bare": 18,
+        "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
-        "valid_area_fraction": 0.1990607321232606,
+        "valid_area_fraction": 0.9999999892424526,
         "clear_member_fraction": 1.0,
         "clear_member_count": 4,
         "member_count": 4,
-        "observation_role": "retained_last_good",
-        "biotic_status": "unknown",
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
         "possible_biotic_stress": false,
-        "refresh_status": "unassessable_coverage",
+        "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.0681,
-            "ndmi": -0.1058,
-            "pixel_count": 2248,
+            "ndvi": 0.0642,
+            "ndmi": -0.1063,
+            "pixel_count": 2500,
             "aou_overlap_area": 1.0023888080299897e-12,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.2695,
-            "ndmi": -0.0422,
-            "pixel_count": 332,
+            "ndvi": 0.3976,
+            "ndmi": 0.0474,
+            "pixel_count": 2500,
             "aou_overlap_area": 1.911907943720427e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.3843,
-            "ndmi": 0.072,
-            "pixel_count": 620,
+            "ndvi": 0.3098,
+            "ndmi": 0.0389,
+            "pixel_count": 2500,
             "aou_overlap_area": 1.0039479057991952e-12,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.0718,
-            "ndmi": -0.1069,
-            "pixel_count": 1948,
+            "ndvi": 0.1246,
+            "ndmi": -0.071,
+            "pixel_count": 2500,
             "aou_overlap_area": 2.183688582815802e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -1872,7 +1872,7 @@
         ],
         "coverage": {
           "assessable_cell_fraction": 1.0,
-          "valid_area_fraction": 0.1990607321232606,
+          "valid_area_fraction": 0.9999999892424526,
           "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
           "valid_area_fraction_denominator": "aou_target_area",
           "clear_member_fraction": 1.0
@@ -1883,11 +1883,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.168675,
-            "ndmi": -0.05765000000000001,
-            "month": 11,
-            "n_clear_dates": 27,
-            "n_dates_above_bare": 17
+            "ndvi": 0.22405000000000003,
+            "ndmi": -0.02275,
+            "month": 12,
+            "n_clear_dates": 28,
+            "n_dates_above_bare": 18
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -1898,11 +1898,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.0,
-            "persistence": 0.62963,
-            "ndmi": 0.0,
-            "swir": 0.0,
-            "phenology": 0.0,
+            "ndvi_peak": 0.077281,
+            "persistence": 0.642857,
+            "ndmi": 0.068125,
+            "swir": 0.015025,
+            "phenology": 0.077281,
             "texture": 0.35
           },
           "sources": {
@@ -1914,16 +1914,16 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 0.0,
-            "persistence": 11.333333,
-            "ndmi": 0.0,
-            "swir": 0.0,
-            "phenology": 0.0,
+            "ndvi_peak": 2.086579,
+            "persistence": 11.571429,
+            "ndmi": 1.3625,
+            "swir": 0.1803,
+            "phenology": 1.004649,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 14.83,
-          "vegetation_features_at_floor": true,
+          "score": 19.71,
+          "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
           "swir_coverage": {
@@ -1935,26 +1935,25 @@
               "b11_b12"
             ]
           }
-        },
-        "last_good_date": "2026-11-23"
+        }
       },
-      "last_good_date": "2026-11-23",
-      "last_good_ndvi": 0.1687,
-      "last_good_ndmi": -0.0577,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.2241,
+      "last_good_ndmi": -0.0227,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-18",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.168675,
-          "ndmi": -0.05765000000000001,
-          "month": 11,
-          "n_clear_dates": 27,
-          "n_dates_above_bare": 17
+          "ndvi": 0.22405000000000003,
+          "ndmi": -0.02275,
+          "month": 12,
+          "n_clear_dates": 28,
+          "n_dates_above_bare": 18
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -1965,11 +1964,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.0,
-          "persistence": 0.62963,
-          "ndmi": 0.0,
-          "swir": 0.0,
-          "phenology": 0.0,
+          "ndvi_peak": 0.077281,
+          "persistence": 0.642857,
+          "ndmi": 0.068125,
+          "swir": 0.015025,
+          "phenology": 0.077281,
           "texture": 0.35
         },
         "sources": {
@@ -1981,16 +1980,16 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 0.0,
-          "persistence": 11.333333,
-          "ndmi": 0.0,
-          "swir": 0.0,
-          "phenology": 0.0,
+          "ndvi_peak": 2.086579,
+          "persistence": 11.571429,
+          "ndmi": 1.3625,
+          "swir": 0.1803,
+          "phenology": 1.004649,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 14.83,
-        "vegetation_features_at_floor": true,
+        "score": 19.71,
+        "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
         "swir_coverage": {
@@ -2008,7 +2007,7 @@
       "aou_id": "AOU-NJ-000008",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-25",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.75292061298875,
       "centroid_lat": 18.119060915833007,
@@ -2040,17 +2039,17 @@
         ]
       },
       "area_ha_est": 25.104,
-      "agricultural_probability": 43.01,
+      "agricultural_probability": 39.62,
       "ag_class": "possible",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 22,
+      "n_clear_dates": 23,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.3732,
-      "ndmi": 0.111,
-      "n_dates_above_bare": 20,
-      "persistence_feature": 0.9090909090909091,
+      "ndvi": 0.3424,
+      "ndmi": 0.0877,
+      "n_dates_above_bare": 21,
+      "persistence_feature": 0.9130434782608695,
       "refresh_status": "refreshed",
       "assessability": "assessable",
       "assessability_meta": {
@@ -2073,7 +2072,7 @@
         "clear_fraction": 1.0
       },
       "stress_flags_recent_water": [
-        true,
+        false,
         false,
         false
       ],
@@ -2091,22 +2090,22 @@
       "observation_role": "current_observation",
       "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000008|2026-11-25|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000008|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000008|2026-11-25|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000008|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000008",
-        "date": "2026-11-25",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.3732,
-        "ndmi": 0.111,
-        "water_stress_score": 43.32,
-        "vigor_stress_score": 31.86,
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.3424,
+        "ndmi": 0.0877,
+        "water_stress_score": 40.49,
+        "vigor_stress_score": 35.89,
         "alert": "bare",
-        "agricultural_probability": 43.01,
+        "agricultural_probability": 39.62,
         "ag_class": "possible",
-        "persistence_feature": 0.9090909090909091,
-        "n_clear_dates": 22,
-        "n_dates_above_bare": 20,
+        "persistence_feature": 0.9130434782608695,
+        "n_clear_dates": 23,
+        "n_dates_above_bare": 21,
         "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
         "valid_area_fraction": 0.9999998994031696,
@@ -2119,18 +2118,18 @@
         "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.5722,
-            "ndmi": 0.2458,
+            "ndvi": 0.5605,
+            "ndmi": 0.2452,
             "pixel_count": 2500,
             "aou_overlap_area": 1.912965276807019e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.1742,
-            "ndmi": -0.0237,
+            "ndvi": 0.1243,
+            "ndmi": -0.0699,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1848961089422766e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -2149,11 +2148,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.37320000000000003,
-            "ndmi": 0.11105,
-            "month": 11,
-            "n_clear_dates": 22,
-            "n_dates_above_bare": 20
+            "ndvi": 0.3424,
+            "ndmi": 0.08765,
+            "month": 12,
+            "n_clear_dates": 23,
+            "n_dates_above_bare": 21
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -2164,11 +2163,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.338947,
-            "persistence": 0.909091,
-            "ndmi": 0.402625,
-            "swir": 0.1278,
-            "phenology": 0.338947,
+            "ndvi_peak": 0.284912,
+            "persistence": 0.913043,
+            "ndmi": 0.344125,
+            "swir": 0.11745,
+            "phenology": 0.284912,
             "texture": 0.35
           },
           "sources": {
@@ -2180,15 +2179,15 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 9.151579,
-            "persistence": 16.363636,
-            "ndmi": 8.0525,
-            "swir": 1.5336,
-            "phenology": 4.406316,
+            "ndvi_peak": 7.692632,
+            "persistence": 16.434783,
+            "ndmi": 6.8825,
+            "swir": 1.4094,
+            "phenology": 3.70386,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 43.01,
+          "score": 39.62,
           "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
@@ -2203,23 +2202,23 @@
           }
         }
       },
-      "last_good_date": "2026-11-25",
-      "last_good_ndvi": 0.3732,
-      "last_good_ndmi": 0.111,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.3424,
+      "last_good_ndmi": 0.0877,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-25",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.37320000000000003,
-          "ndmi": 0.11105,
-          "month": 11,
-          "n_clear_dates": 22,
-          "n_dates_above_bare": 20
+          "ndvi": 0.3424,
+          "ndmi": 0.08765,
+          "month": 12,
+          "n_clear_dates": 23,
+          "n_dates_above_bare": 21
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -2230,11 +2229,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.338947,
-          "persistence": 0.909091,
-          "ndmi": 0.402625,
-          "swir": 0.1278,
-          "phenology": 0.338947,
+          "ndvi_peak": 0.284912,
+          "persistence": 0.913043,
+          "ndmi": 0.344125,
+          "swir": 0.11745,
+          "phenology": 0.284912,
           "texture": 0.35
         },
         "sources": {
@@ -2246,15 +2245,15 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 9.151579,
-          "persistence": 16.363636,
-          "ndmi": 8.0525,
-          "swir": 1.5336,
-          "phenology": 4.406316,
+          "ndvi_peak": 7.692632,
+          "persistence": 16.434783,
+          "ndmi": 6.8825,
+          "swir": 1.4094,
+          "phenology": 3.70386,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 43.01,
+        "score": 39.62,
         "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
@@ -2273,7 +2272,7 @@
       "aou_id": "AOU-NJ-000009",
       "previous_ids": [],
       "first_seen_date": "2026-08-17",
-      "last_seen_date": "2026-11-25",
+      "last_seen_date": "2026-12-03",
       "active": true,
       "centroid_lon": 53.80055876631244,
       "centroid_lat": 18.14546310367309,
@@ -2305,16 +2304,16 @@
         ]
       },
       "area_ha_est": 25.102,
-      "agricultural_probability": 44.87,
+      "agricultural_probability": 47.62,
       "ag_class": "possible",
       "region": "NJ",
       "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
-      "n_clear_dates": 22,
+      "n_clear_dates": 23,
       "persistence_status": "multi_date",
       "current_detection": "detected",
-      "ndvi": 0.3933,
-      "ndmi": 0.1095,
-      "n_dates_above_bare": 22,
+      "ndvi": 0.4104,
+      "ndmi": 0.1352,
+      "n_dates_above_bare": 23,
       "persistence_feature": 1.0,
       "refresh_status": "refreshed",
       "assessability": "assessable",
@@ -2356,22 +2355,22 @@
       "observation_role": "current_observation",
       "biotic_status": "not_flagged",
       "possible_biotic_stress": false,
-      "aggregate_id": "AOU-NJ-000009|2026-11-25|20261126T152035Z-c558b11c",
+      "aggregate_id": "AOU-NJ-000009|2026-12-03|20261204T055850Z-ed2c3e43",
       "aou_date_aggregate": {
-        "aggregate_id": "AOU-NJ-000009|2026-11-25|20261126T152035Z-c558b11c",
+        "aggregate_id": "AOU-NJ-000009|2026-12-03|20261204T055850Z-ed2c3e43",
         "aou_id": "AOU-NJ-000009",
-        "date": "2026-11-25",
-        "run_id": "20261126T152035Z-c558b11c",
-        "ndvi": 0.3933,
-        "ndmi": 0.1095,
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.4104,
+        "ndmi": 0.1352,
         "water_stress_score": 17.0,
         "vigor_stress_score": 17.0,
         "alert": "healthy",
-        "agricultural_probability": 44.87,
+        "agricultural_probability": 47.62,
         "ag_class": "possible",
         "persistence_feature": 1.0,
-        "n_clear_dates": 22,
-        "n_dates_above_bare": 22,
+        "n_clear_dates": 23,
+        "n_dates_above_bare": 23,
         "assessability": "assessable",
         "assessable_cell_fraction": 1.0,
         "valid_area_fraction": 0.9999998976228828,
@@ -2384,18 +2383,18 @@
         "refresh_status": "refreshed",
         "accepted_cells": [
           {
-            "ndvi": 0.4445,
-            "ndmi": 0.1399,
+            "ndvi": 0.4681,
+            "ndmi": 0.1764,
             "pixel_count": 2500,
             "aou_overlap_area": 1.913108048780037e-05,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           },
           {
-            "ndvi": 0.3421,
-            "ndmi": 0.0791,
+            "ndvi": 0.3527,
+            "ndmi": 0.094,
             "pixel_count": 2500,
             "aou_overlap_area": 2.1850591342371576e-06,
-            "product_id": "S2A_MSIL2A_20261125T070421_R020_T39QYA_20261125T093851"
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
           }
         ],
         "sources": [
@@ -2414,11 +2413,11 @@
           "calibrated_probability": false,
           "land_use_status": "not_established_by_score",
           "inputs": {
-            "ndvi": 0.3933,
-            "ndmi": 0.1095,
-            "month": 11,
-            "n_clear_dates": 22,
-            "n_dates_above_bare": 22
+            "ndvi": 0.4104,
+            "ndmi": 0.1352,
+            "month": 12,
+            "n_clear_dates": 23,
+            "n_dates_above_bare": 23
           },
           "weights": {
             "ndvi_peak": 0.27,
@@ -2429,11 +2428,11 @@
             "texture": 0.1
           },
           "features": {
-            "ndvi_peak": 0.374211,
+            "ndvi_peak": 0.404211,
             "persistence": 1.0,
-            "ndmi": 0.39875,
-            "swir": 0.0352,
-            "phenology": 0.374211,
+            "ndmi": 0.463,
+            "swir": 0.05775,
+            "phenology": 0.404211,
             "texture": 0.35
           },
           "sources": {
@@ -2445,15 +2444,15 @@
             "texture": "default_not_measured"
           },
           "contributions_points": {
-            "ndvi_peak": 10.103684,
+            "ndvi_peak": 10.913684,
             "persistence": 18.0,
-            "ndmi": 7.975,
-            "swir": 0.4224,
-            "phenology": 4.864737,
+            "ndmi": 9.26,
+            "swir": 0.693,
+            "phenology": 5.254737,
             "texture": 3.5
           },
           "boost_points": 0.0,
-          "score": 44.87,
+          "score": 47.62,
           "vegetation_features_at_floor": false,
           "correlated_floor_collapse": false,
           "correlated_ndvi_ndmi_weight": 0.6,
@@ -2468,23 +2467,23 @@
           }
         }
       },
-      "last_good_date": "2026-11-25",
-      "last_good_ndvi": 0.3933,
-      "last_good_ndmi": 0.1095,
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.4104,
+      "last_good_ndmi": 0.1352,
       "discovery_status": "established",
       "biotic_status_last_trusted": "not_flagged",
-      "biotic_last_trusted_date": "2026-11-25",
+      "biotic_last_trusted_date": "2026-12-03",
       "ag_evidence": {
         "version": "activity_evidence_v2",
         "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
         "calibrated_probability": false,
         "land_use_status": "not_established_by_score",
         "inputs": {
-          "ndvi": 0.3933,
-          "ndmi": 0.1095,
-          "month": 11,
-          "n_clear_dates": 22,
-          "n_dates_above_bare": 22
+          "ndvi": 0.4104,
+          "ndmi": 0.1352,
+          "month": 12,
+          "n_clear_dates": 23,
+          "n_dates_above_bare": 23
         },
         "weights": {
           "ndvi_peak": 0.27,
@@ -2495,11 +2494,11 @@
           "texture": 0.1
         },
         "features": {
-          "ndvi_peak": 0.374211,
+          "ndvi_peak": 0.404211,
           "persistence": 1.0,
-          "ndmi": 0.39875,
-          "swir": 0.0352,
-          "phenology": 0.374211,
+          "ndmi": 0.463,
+          "swir": 0.05775,
+          "phenology": 0.404211,
           "texture": 0.35
         },
         "sources": {
@@ -2511,15 +2510,15 @@
           "texture": "default_not_measured"
         },
         "contributions_points": {
-          "ndvi_peak": 10.103684,
+          "ndvi_peak": 10.913684,
           "persistence": 18.0,
-          "ndmi": 7.975,
-          "swir": 0.4224,
-          "phenology": 4.864737,
+          "ndmi": 9.26,
+          "swir": 0.693,
+          "phenology": 5.254737,
           "texture": 3.5
         },
         "boost_points": 0.0,
-        "score": 44.87,
+        "score": 47.62,
         "vegetation_features_at_floor": false,
         "correlated_floor_collapse": false,
         "correlated_ndvi_ndmi_weight": 0.6,
@@ -2535,10 +2534,10 @@
       }
     }
   ],
-  "updated_at": "2026-11-26T15:21:06.731659+00:00",
+  "updated_at": "2026-12-04T05:59:22.083823+00:00",
   "najd_model_validation": "not_validated",
   "active_means": "registry_identity_only",
   "join_rule": "max_overlap_area",
-  "release_id": "20261126T152035Z-c558b11c",
-  "run_id": "20261126T152035Z-c558b11c"
+  "release_id": "20261204T055850Z-ed2c3e43",
+  "run_id": "20261204T055850Z-ed2c3e43"
 }

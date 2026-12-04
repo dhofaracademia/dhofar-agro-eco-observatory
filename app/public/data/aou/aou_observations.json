@@ -1,11 +1,11 @@
 {
   "version": "0.4.6-evaluator-deep-recheck",
-  "generated_at": "2026-11-26T15:21:06.675735+00:00",
+  "generated_at": "2026-12-04T05:59:22.029537+00:00",
   "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md + SCIENCE_LOCKS_v0.4_evaluator_endorsement.md + SCIENCE_LOCKS_v0.4_aou_temporal_ledger.md + SCIENCE_LOCKS_v0.4_observation_integrity.md + SCIENCE_LOCKS_v0.4_post_integrity_evaluator.md + SCIENCE_LOCKS_v0.4_evaluator_deep_recheck.md",
   "units": [
     {
       "aou_id": "AOU-NJ-000001",
-      "n_clear_dates": 24,
+      "n_clear_dates": 25,
       "observations": [
         {
           "aou_id": "AOU-NJ-000001",
@@ -1801,7 +1801,7 @@
           "ndmi": -0.024,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 22.08,
+          "agricultural_probability": 22.25,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -1811,8 +1811,8 @@
               "ndvi": 0.2255,
               "ndmi": -0.023950000000000003,
               "month": 11,
-              "n_clear_dates": 23,
-              "n_dates_above_bare": 18
+              "n_clear_dates": 24,
+              "n_dates_above_bare": 19
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -1824,7 +1824,7 @@
             },
             "features": {
               "ndvi_peak": 0.079825,
-              "persistence": 0.782609,
+              "persistence": 0.791667,
               "ndmi": 0.065125,
               "swir": 0.0,
               "phenology": 0.079825,
@@ -1840,14 +1840,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 2.155263,
-              "persistence": 14.086957,
+              "persistence": 14.25,
               "ndmi": 1.3025,
               "swir": 0.0,
               "phenology": 1.037719,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 22.08,
+            "score": 22.25,
             "vegetation_features_at_floor": false,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -1875,12 +1875,12 @@
           "cloud_cover": 0.0,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.782608695652174,
-          "n_dates_above_bare": 18,
+          "persistence_feature": 0.7916666666666666,
+          "n_dates_above_bare": 19,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000001|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000001|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999012547719,
           "raw_measures": {
@@ -1890,7 +1890,7 @@
           "derived_scores": {
             "water_stress_score": 64.89,
             "vigor_stress_score": 34.51,
-            "agricultural_probability": 22.08,
+            "agricultural_probability": 22.25,
             "ag_class": "unlikely"
           }
         },
@@ -2080,7 +2080,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000001|2026-11-25|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000001|2026-11-25|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999012547719,
           "raw_measures": {
@@ -2093,16 +2093,109 @@
             "agricultural_probability": 26.92,
             "ag_class": "unlikely"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000001",
+          "date": "2026-12-03",
+          "ndvi": 0.3415,
+          "ndmi": 0.053,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 35.04,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.3415,
+              "ndmi": 0.05305,
+              "month": 12,
+              "n_clear_dates": 25,
+              "n_dates_above_bare": 20
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.283333,
+              "persistence": 0.8,
+              "ndmi": 0.257625,
+              "swir": 0.05475,
+              "phenology": 0.283333,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 7.65,
+              "persistence": 14.4,
+              "ndmi": 5.1525,
+              "swir": 0.657,
+              "phenology": 3.683333,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 35.04,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 2,
+              "measured_members": 2,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "possible",
+          "area_ha_est": 25.106,
+          "water_stress_score": 55.84,
+          "vigor_stress_score": 30.2,
+          "alert": "water_attention",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 0.8,
+          "n_dates_above_bare": 20,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000001|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999012547719,
+          "raw_measures": {
+            "ndvi": 0.3415,
+            "ndmi": 0.053
+          },
+          "derived_scores": {
+            "water_stress_score": 55.84,
+            "vigor_stress_score": 30.2,
+            "agricultural_probability": 35.04,
+            "ag_class": "possible"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -2123,13 +2216,20 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     },
     {
       "aou_id": "AOU-NJ-000002",
-      "n_clear_dates": 22,
+      "n_clear_dates": 23,
       "observations": [
         {
           "aou_id": "AOU-NJ-000002",
@@ -3784,7 +3884,7 @@
           "ndmi": 0.0084,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 29.48,
+          "agricultural_probability": 29.51,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -3794,8 +3894,8 @@
               "ndvi": 0.26425,
               "ndmi": 0.0084125,
               "month": 11,
-              "n_clear_dates": 21,
-              "n_dates_above_bare": 20
+              "n_clear_dates": 22,
+              "n_dates_above_bare": 21
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -3807,7 +3907,7 @@
             },
             "features": {
               "ndvi_peak": 0.147807,
-              "persistence": 0.952381,
+              "persistence": 0.954545,
               "ndmi": 0.146031,
               "swir": 0.0,
               "phenology": 0.147807,
@@ -3823,14 +3923,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 3.990789,
-              "persistence": 17.142857,
+              "persistence": 17.181818,
               "ndmi": 2.920625,
               "swir": 0.0,
               "phenology": 1.921491,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 29.48,
+            "score": 29.51,
             "vegetation_features_at_floor": false,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -3858,12 +3958,12 @@
           "cloud_cover": 0.0,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.9523809523809523,
-          "n_dates_above_bare": 20,
+          "persistence_feature": 0.9545454545454546,
+          "n_dates_above_bare": 21,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000002|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000002|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999624376247,
           "raw_measures": {
@@ -3873,7 +3973,7 @@
           "derived_scores": {
             "water_stress_score": 28.55,
             "vigor_stress_score": 23.08,
-            "agricultural_probability": 29.48,
+            "agricultural_probability": 29.51,
             "ag_class": "unlikely"
           }
         },
@@ -4063,7 +4163,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000002|2026-11-25|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000002|2026-11-25|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999624376247,
           "raw_measures": {
@@ -4076,16 +4176,109 @@
             "agricultural_probability": 29.89,
             "ag_class": "unlikely"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000002",
+          "date": "2026-12-03",
+          "ndvi": 0.3272,
+          "ndmi": 0.0471,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 35.95,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.32722499999999993,
+              "ndmi": 0.0470875,
+              "month": 12,
+              "n_clear_dates": 23,
+              "n_dates_above_bare": 22
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.258289,
+              "persistence": 0.956522,
+              "ndmi": 0.242719,
+              "swir": 0.003575,
+              "phenology": 0.258289,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 6.973816,
+              "persistence": 17.217391,
+              "ndmi": 4.854375,
+              "swir": 0.0429,
+              "phenology": 3.357763,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 35.95,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 8,
+              "measured_members": 8,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "possible",
+          "area_ha_est": 100.416,
+          "water_stress_score": 23.61,
+          "vigor_stress_score": 22.25,
+          "alert": "healthy",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 0.9565217391304348,
+          "n_dates_above_bare": 22,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000002|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999624376247,
+          "raw_measures": {
+            "ndvi": 0.3272,
+            "ndmi": 0.0471
+          },
+          "derived_scores": {
+            "water_stress_score": 23.61,
+            "vigor_stress_score": 22.25,
+            "agricultural_probability": 35.95,
+            "ag_class": "possible"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -4106,13 +4299,20 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     },
     {
       "aou_id": "AOU-NJ-000003",
-      "n_clear_dates": 22,
+      "n_clear_dates": 23,
       "observations": [
         {
           "aou_id": "AOU-NJ-000003",
@@ -5777,8 +5977,8 @@
               "ndvi": 0.29513999999999996,
               "ndmi": 0.02772,
               "month": 11,
-              "n_clear_dates": 21,
-              "n_dates_above_bare": 21
+              "n_clear_dates": 22,
+              "n_dates_above_bare": 22
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -5842,11 +6042,11 @@
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
           "persistence_feature": 1.0,
-          "n_dates_above_bare": 21,
+          "n_dates_above_bare": 22,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000003|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000003|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999498409037,
           "raw_measures": {
@@ -6046,7 +6246,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000003|2026-11-25|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000003|2026-11-25|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999498409037,
           "raw_measures": {
@@ -6059,16 +6259,109 @@
             "agricultural_probability": 38.72,
             "ag_class": "possible"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000003",
+          "date": "2026-12-03",
+          "ndvi": 0.3789,
+          "ndmi": 0.1091,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 44.61,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.37894,
+              "ndmi": 0.10906,
+              "month": 12,
+              "n_clear_dates": 23,
+              "n_dates_above_bare": 23
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.349018,
+              "persistence": 1.0,
+              "ndmi": 0.39765,
+              "swir": 0.09984,
+              "phenology": 0.349018,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 9.423474,
+              "persistence": 18.0,
+              "ndmi": 7.953,
+              "swir": 1.19808,
+              "phenology": 4.537228,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 44.61,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 5,
+              "measured_members": 5,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "possible",
+          "area_ha_est": 50.208,
+          "water_stress_score": 27.66,
+          "vigor_stress_score": 26.56,
+          "alert": "healthy",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 1.0,
+          "n_dates_above_bare": 23,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000003|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999498409037,
+          "raw_measures": {
+            "ndvi": 0.3789,
+            "ndmi": 0.1091
+          },
+          "derived_scores": {
+            "water_stress_score": 27.66,
+            "vigor_stress_score": 26.56,
+            "agricultural_probability": 44.61,
+            "ag_class": "possible"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -6089,13 +6382,20 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     },
     {
       "aou_id": "AOU-NJ-000004",
-      "n_clear_dates": 28,
+      "n_clear_dates": 29,
       "observations": [
         {
           "aou_id": "AOU-NJ-000004",
@@ -8032,7 +8332,7 @@
           "ndmi": -0.0826,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 10.83,
+          "agricultural_probability": 10.57,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -8042,7 +8342,7 @@
               "ndvi": 0.13835,
               "ndmi": -0.082625,
               "month": 11,
-              "n_clear_dates": 27,
+              "n_clear_dates": 28,
               "n_dates_above_bare": 11
             },
             "weights": {
@@ -8055,7 +8355,7 @@
             },
             "features": {
               "ndvi_peak": 0.0,
-              "persistence": 0.407407,
+              "persistence": 0.392857,
               "ndmi": 0.0,
               "swir": 0.0,
               "phenology": 0.0,
@@ -8071,14 +8371,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 0.0,
-              "persistence": 7.333333,
+              "persistence": 7.071429,
               "ndmi": 0.0,
               "swir": 0.0,
               "phenology": 0.0,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 10.83,
+            "score": 10.57,
             "vegetation_features_at_floor": true,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -8096,7 +8396,7 @@
           "area_ha_est": 25.098,
           "water_stress_score": 78.39,
           "vigor_stress_score": 73.45,
-          "alert": "water_attention",
+          "alert": "bare",
           "possible_biotic_stress": false,
           "biotic_status": "not_flagged",
           "data_quality_confidence": 84.8,
@@ -8106,12 +8406,12 @@
           "cloud_cover": 9.526116,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.4074074074074074,
+          "persistence_feature": 0.39285714285714285,
           "n_dates_above_bare": 11,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000004|2026-11-13|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000004|2026-11-13|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999891083816,
           "raw_measures": {
@@ -8121,7 +8421,7 @@
           "derived_scores": {
             "water_stress_score": 78.39,
             "vigor_stress_score": 73.45,
-            "agricultural_probability": 10.83,
+            "agricultural_probability": 10.57,
             "ag_class": "unlikely"
           }
         },
@@ -8232,7 +8532,7 @@
           "ndmi": -0.0563,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 10.83,
+          "agricultural_probability": 10.57,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -8242,7 +8542,7 @@
               "ndvi": 0.157275,
               "ndmi": -0.05632499999999999,
               "month": 11,
-              "n_clear_dates": 27,
+              "n_clear_dates": 28,
               "n_dates_above_bare": 11
             },
             "weights": {
@@ -8255,7 +8555,7 @@
             },
             "features": {
               "ndvi_peak": 0.0,
-              "persistence": 0.407407,
+              "persistence": 0.392857,
               "ndmi": 0.0,
               "swir": 0.0,
               "phenology": 0.0,
@@ -8271,14 +8571,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 0.0,
-              "persistence": 7.333333,
+              "persistence": 7.071429,
               "ndmi": 0.0,
               "swir": 0.0,
               "phenology": 0.0,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 10.83,
+            "score": 10.57,
             "vegetation_features_at_floor": true,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -8296,7 +8596,7 @@
           "area_ha_est": 25.098,
           "water_stress_score": 75.53,
           "vigor_stress_score": 66.06,
-          "alert": "water_attention",
+          "alert": "bare",
           "possible_biotic_stress": false,
           "biotic_status": "not_flagged",
           "data_quality_confidence": 97.0,
@@ -8306,12 +8606,12 @@
           "cloud_cover": 0.0,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.4074074074074074,
+          "persistence_feature": 0.39285714285714285,
           "n_dates_above_bare": 11,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000004|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000004|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999891083816,
           "raw_measures": {
@@ -8321,7 +8621,7 @@
           "derived_scores": {
             "water_stress_score": 75.53,
             "vigor_stress_score": 66.06,
-            "agricultural_probability": 10.83,
+            "agricultural_probability": 10.57,
             "ag_class": "unlikely"
           }
         },
@@ -8511,7 +8811,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000004|2026-11-25|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000004|2026-11-25|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999891083816,
           "raw_measures": {
@@ -8524,16 +8824,109 @@
             "agricultural_probability": 10.57,
             "ag_class": "unlikely"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000004",
+          "date": "2026-12-03",
+          "ndvi": 0.1843,
+          "ndmi": -0.0413,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 11.69,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.18430000000000002,
+              "ndmi": -0.0413,
+              "month": 12,
+              "n_clear_dates": 29,
+              "n_dates_above_bare": 12
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.007544,
+              "persistence": 0.413793,
+              "ndmi": 0.02175,
+              "swir": 0.0,
+              "phenology": 0.007544,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 0.203684,
+              "persistence": 7.448276,
+              "ndmi": 0.435,
+              "swir": 0.0,
+              "phenology": 0.09807,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 11.69,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 4,
+              "measured_members": 4,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "unlikely",
+          "area_ha_est": 25.098,
+          "water_stress_score": 66.61,
+          "vigor_stress_score": 65.19,
+          "alert": "bare",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 0.41379310344827586,
+          "n_dates_above_bare": 12,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000004|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999891083816,
+          "raw_measures": {
+            "ndvi": 0.1843,
+            "ndmi": -0.0413
+          },
+          "derived_scores": {
+            "water_stress_score": 66.61,
+            "vigor_stress_score": 65.19,
+            "agricultural_probability": 11.69,
+            "ag_class": "unlikely"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -8554,13 +8947,20 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     },
     {
       "aou_id": "AOU-NJ-000005",
-      "n_clear_dates": 28,
+      "n_clear_dates": 29,
       "observations": [
         {
           "aou_id": "AOU-NJ-000005",
@@ -10497,7 +10897,7 @@
           "ndmi": 0.0831,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 41.22,
+          "agricultural_probability": 41.24,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -10507,8 +10907,8 @@
               "ndvi": 0.36675,
               "ndmi": 0.0831,
               "month": 11,
-              "n_clear_dates": 27,
-              "n_dates_above_bare": 26
+              "n_clear_dates": 28,
+              "n_dates_above_bare": 27
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -10520,7 +10920,7 @@
             },
             "features": {
               "ndvi_peak": 0.327632,
-              "persistence": 0.962963,
+              "persistence": 0.964286,
               "ndmi": 0.33275,
               "swir": 0.05195,
               "phenology": 0.327632,
@@ -10536,14 +10936,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 8.846053,
-              "persistence": 17.333333,
+              "persistence": 17.357143,
               "ndmi": 6.655,
               "swir": 0.6234,
               "phenology": 4.259211,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 41.22,
+            "score": 41.24,
             "vegetation_features_at_floor": false,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -10571,12 +10971,12 @@
           "cloud_cover": 9.526116,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.9629629629629629,
-          "n_dates_above_bare": 26,
+          "persistence_feature": 0.9642857142857143,
+          "n_dates_above_bare": 27,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000005|2026-11-13|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000005|2026-11-13|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999998957977093,
           "raw_measures": {
@@ -10586,7 +10986,7 @@
           "derived_scores": {
             "water_stress_score": 45.45,
             "vigor_stress_score": 29.68,
-            "agricultural_probability": 41.22,
+            "agricultural_probability": 41.24,
             "ag_class": "possible"
           }
         },
@@ -10697,7 +11097,7 @@
           "ndmi": 0.0378,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 33.27,
+          "agricultural_probability": 33.3,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -10707,8 +11107,8 @@
               "ndvi": 0.29469999999999996,
               "ndmi": 0.0378,
               "month": 11,
-              "n_clear_dates": 27,
-              "n_dates_above_bare": 26
+              "n_clear_dates": 28,
+              "n_dates_above_bare": 27
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -10720,7 +11120,7 @@
             },
             "features": {
               "ndvi_peak": 0.201228,
-              "persistence": 0.962963,
+              "persistence": 0.964286,
               "ndmi": 0.2195,
               "swir": 0.0,
               "phenology": 0.201228,
@@ -10736,14 +11136,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 5.433158,
-              "persistence": 17.333333,
+              "persistence": 17.357143,
               "ndmi": 4.39,
               "swir": 0.0,
               "phenology": 2.615965,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 33.27,
+            "score": 33.3,
             "vegetation_features_at_floor": false,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -10771,12 +11171,12 @@
           "cloud_cover": 0.0,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.9629629629629629,
-          "n_dates_above_bare": 26,
+          "persistence_feature": 0.9642857142857143,
+          "n_dates_above_bare": 27,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000005|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000005|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999998957977093,
           "raw_measures": {
@@ -10786,7 +11186,7 @@
           "derived_scores": {
             "water_stress_score": 21.44,
             "vigor_stress_score": 29.23,
-            "agricultural_probability": 33.27,
+            "agricultural_probability": 33.3,
             "ag_class": "possible"
           }
         },
@@ -10976,7 +11376,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000005|2026-11-25|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000005|2026-11-25|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999998957977093,
           "raw_measures": {
@@ -10989,16 +11389,109 @@
             "agricultural_probability": 24.58,
             "ag_class": "unlikely"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000005",
+          "date": "2026-12-03",
+          "ndvi": 0.2441,
+          "ndmi": -0.0359,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 26.08,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.24409999999999998,
+              "ndmi": -0.035949999999999996,
+              "month": 12,
+              "n_clear_dates": 29,
+              "n_dates_above_bare": 28
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.112456,
+              "persistence": 0.965517,
+              "ndmi": 0.035125,
+              "swir": 0.0,
+              "phenology": 0.112456,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 3.036316,
+              "persistence": 17.37931,
+              "ndmi": 0.7025,
+              "swir": 0.0,
+              "phenology": 1.46193,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 26.08,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 2,
+              "measured_members": 2,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "unlikely",
+          "area_ha_est": 25.1,
+          "water_stress_score": 40.11,
+          "vigor_stress_score": 36.51,
+          "alert": "bare",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 0.9655172413793104,
+          "n_dates_above_bare": 28,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000005|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999998957977093,
+          "raw_measures": {
+            "ndvi": 0.2441,
+            "ndmi": -0.0359
+          },
+          "derived_scores": {
+            "water_stress_score": 40.11,
+            "vigor_stress_score": 36.51,
+            "agricultural_probability": 26.08,
+            "ag_class": "unlikely"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -11019,13 +11512,20 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     },
     {
       "aou_id": "AOU-NJ-000006",
-      "n_clear_dates": 28,
+      "n_clear_dates": 29,
       "observations": [
         {
           "aou_id": "AOU-NJ-000006",
@@ -12962,7 +13462,7 @@
           "ndmi": 0.0069,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 28.84,
+          "agricultural_probability": 28.89,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -12972,8 +13472,8 @@
               "ndvi": 0.2596,
               "ndmi": 0.006925000000000001,
               "month": 11,
-              "n_clear_dates": 27,
-              "n_dates_above_bare": 25
+              "n_clear_dates": 28,
+              "n_dates_above_bare": 26
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -12985,7 +13485,7 @@
             },
             "features": {
               "ndvi_peak": 0.139649,
-              "persistence": 0.925926,
+              "persistence": 0.928571,
               "ndmi": 0.142313,
               "swir": 0.020225,
               "phenology": 0.139649,
@@ -13001,14 +13501,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 3.770526,
-              "persistence": 16.666667,
+              "persistence": 16.714286,
               "ndmi": 2.84625,
               "swir": 0.2427,
               "phenology": 1.815439,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 28.84,
+            "score": 28.89,
             "vegetation_features_at_floor": false,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -13036,12 +13536,12 @@
           "cloud_cover": 9.526116,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.9259259259259259,
-          "n_dates_above_bare": 25,
+          "persistence_feature": 0.9285714285714286,
+          "n_dates_above_bare": 26,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000006|2026-11-13|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000006|2026-11-13|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999481955474,
           "raw_measures": {
@@ -13051,7 +13551,7 @@
           "derived_scores": {
             "water_stress_score": 34.87,
             "vigor_stress_score": 32.82,
-            "agricultural_probability": 28.84,
+            "agricultural_probability": 28.89,
             "ag_class": "unlikely"
           }
         },
@@ -13162,7 +13662,7 @@
           "ndmi": 0.0034,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 27.22,
+          "agricultural_probability": 27.27,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -13172,8 +13672,8 @@
               "ndvi": 0.242425,
               "ndmi": 0.0034250000000000044,
               "month": 11,
-              "n_clear_dates": 27,
-              "n_dates_above_bare": 25
+              "n_clear_dates": 28,
+              "n_dates_above_bare": 26
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -13185,7 +13685,7 @@
             },
             "features": {
               "ndvi_peak": 0.109518,
-              "persistence": 0.925926,
+              "persistence": 0.928571,
               "ndmi": 0.133563,
               "swir": 0.0,
               "phenology": 0.109518,
@@ -13201,14 +13701,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 2.956974,
-              "persistence": 16.666667,
+              "persistence": 16.714286,
               "ndmi": 2.67125,
               "swir": 0.0,
               "phenology": 1.423728,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 27.22,
+            "score": 27.27,
             "vegetation_features_at_floor": false,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -13236,12 +13736,12 @@
           "cloud_cover": 0.0,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.9259259259259259,
-          "n_dates_above_bare": 25,
+          "persistence_feature": 0.9285714285714286,
+          "n_dates_above_bare": 26,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000006|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000006|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999481955474,
           "raw_measures": {
@@ -13251,7 +13751,7 @@
           "derived_scores": {
             "water_stress_score": 39.1,
             "vigor_stress_score": 30.13,
-            "agricultural_probability": 27.22,
+            "agricultural_probability": 27.27,
             "ag_class": "unlikely"
           }
         },
@@ -13441,7 +13941,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000006|2026-11-25|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000006|2026-11-25|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999481955474,
           "raw_measures": {
@@ -13454,16 +13954,109 @@
             "agricultural_probability": 20.98,
             "ag_class": "unlikely"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000006",
+          "date": "2026-12-03",
+          "ndvi": 0.2501,
+          "ndmi": -0.0181,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 26.77,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.250125,
+              "ndmi": -0.01815,
+              "month": 12,
+              "n_clear_dates": 29,
+              "n_dates_above_bare": 27
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.123026,
+              "persistence": 0.931034,
+              "ndmi": 0.079625,
+              "swir": 0.0,
+              "phenology": 0.123026,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 3.321711,
+              "persistence": 16.758621,
+              "ndmi": 1.5925,
+              "swir": 0.0,
+              "phenology": 1.599342,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 26.77,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 4,
+              "measured_members": 4,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "unlikely",
+          "area_ha_est": 50.201,
+          "water_stress_score": 35.05,
+          "vigor_stress_score": 28.58,
+          "alert": "healthy",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 0.9310344827586207,
+          "n_dates_above_bare": 27,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000006|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999481955474,
+          "raw_measures": {
+            "ndvi": 0.2501,
+            "ndmi": -0.0181
+          },
+          "derived_scores": {
+            "water_stress_score": 35.05,
+            "vigor_stress_score": 28.58,
+            "agricultural_probability": 26.77,
+            "ag_class": "unlikely"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -13484,13 +14077,20 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     },
     {
       "aou_id": "AOU-NJ-000007",
-      "n_clear_dates": 27,
+      "n_clear_dates": 28,
       "observations": [
         {
           "aou_id": "AOU-NJ-000007",
@@ -15491,7 +16091,7 @@
           "area_ha_est": 25.099,
           "water_stress_score": 79.58,
           "vigor_stress_score": 67.33,
-          "alert": "water_attention",
+          "alert": "bare",
           "possible_biotic_stress": false,
           "biotic_status": "not_flagged",
           "data_quality_confidence": 84.8,
@@ -15506,7 +16106,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000007|2026-11-13|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000007|2026-11-13|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999892424526,
           "raw_measures": {
@@ -15691,7 +16291,7 @@
           "area_ha_est": 25.099,
           "water_stress_score": 78.59,
           "vigor_stress_score": 62.8,
-          "alert": "water_attention",
+          "alert": "bare",
           "possible_biotic_stress": false,
           "biotic_status": "not_flagged",
           "data_quality_confidence": 97.0,
@@ -15706,7 +16306,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000007|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000007|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999999892424526,
           "raw_measures": {
@@ -15819,16 +16419,109 @@
             "agricultural_probability": 15.36,
             "ag_class": "unlikely"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000007",
+          "date": "2026-12-03",
+          "ndvi": 0.2241,
+          "ndmi": -0.0227,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 19.71,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.22405000000000003,
+              "ndmi": -0.02275,
+              "month": 12,
+              "n_clear_dates": 28,
+              "n_dates_above_bare": 18
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.077281,
+              "persistence": 0.642857,
+              "ndmi": 0.068125,
+              "swir": 0.015025,
+              "phenology": 0.077281,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 2.086579,
+              "persistence": 11.571429,
+              "ndmi": 1.3625,
+              "swir": 0.1803,
+              "phenology": 1.004649,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 19.71,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 4,
+              "measured_members": 4,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "unlikely",
+          "area_ha_est": 25.099,
+          "water_stress_score": 65.86,
+          "vigor_stress_score": 63.16,
+          "alert": "bare",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 0.6428571428571429,
+          "n_dates_above_bare": 18,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000007|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999892424526,
+          "raw_measures": {
+            "ndvi": 0.2241,
+            "ndmi": -0.0227
+          },
+          "derived_scores": {
+            "water_stress_score": 65.86,
+            "vigor_stress_score": 63.16,
+            "agricultural_probability": 19.71,
+            "ag_class": "unlikely"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -15849,13 +16542,20 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     },
     {
       "aou_id": "AOU-NJ-000008",
-      "n_clear_dates": 22,
+      "n_clear_dates": 23,
       "observations": [
         {
           "aou_id": "AOU-NJ-000008",
@@ -17510,7 +18210,7 @@
           "ndmi": 0.0993,
           "ndre": null,
           "ndre_available": false,
-          "agricultural_probability": 40.85,
+          "agricultural_probability": 40.92,
           "ag_evidence": {
             "version": "activity_evidence_v2",
             "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
@@ -17520,8 +18220,8 @@
               "ndvi": 0.35514999999999997,
               "ndmi": 0.09935,
               "month": 11,
-              "n_clear_dates": 21,
-              "n_dates_above_bare": 19
+              "n_clear_dates": 22,
+              "n_dates_above_bare": 20
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -17533,7 +18233,7 @@
             },
             "features": {
               "ndvi_peak": 0.307281,
-              "persistence": 0.904762,
+              "persistence": 0.909091,
               "ndmi": 0.373375,
               "swir": 0.1084,
               "phenology": 0.307281,
@@ -17549,14 +18249,14 @@
             },
             "contributions_points": {
               "ndvi_peak": 8.296579,
-              "persistence": 16.285714,
+              "persistence": 16.363636,
               "ndmi": 7.4675,
               "swir": 1.3008,
               "phenology": 3.994649,
               "texture": 3.5
             },
             "boost_points": 0.0,
-            "score": 40.85,
+            "score": 40.92,
             "vegetation_features_at_floor": false,
             "correlated_floor_collapse": false,
             "correlated_ndvi_ndmi_weight": 0.6,
@@ -17584,12 +18284,12 @@
           "cloud_cover": 0.0,
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
-          "persistence_feature": 0.9047619047619048,
-          "n_dates_above_bare": 19,
+          "persistence_feature": 0.9090909090909091,
+          "n_dates_above_bare": 20,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000008|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000008|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999998994031696,
           "raw_measures": {
@@ -17599,7 +18299,7 @@
           "derived_scores": {
             "water_stress_score": 54.68,
             "vigor_stress_score": 31.66,
-            "agricultural_probability": 40.85,
+            "agricultural_probability": 40.92,
             "ag_class": "possible"
           }
         },
@@ -17789,7 +18489,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000008|2026-11-25|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000008|2026-11-25|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999998994031696,
           "raw_measures": {
@@ -17802,16 +18502,109 @@
             "agricultural_probability": 43.01,
             "ag_class": "possible"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000008",
+          "date": "2026-12-03",
+          "ndvi": 0.3424,
+          "ndmi": 0.0877,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 39.62,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.3424,
+              "ndmi": 0.08765,
+              "month": 12,
+              "n_clear_dates": 23,
+              "n_dates_above_bare": 21
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.284912,
+              "persistence": 0.913043,
+              "ndmi": 0.344125,
+              "swir": 0.11745,
+              "phenology": 0.284912,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 7.692632,
+              "persistence": 16.434783,
+              "ndmi": 6.8825,
+              "swir": 1.4094,
+              "phenology": 3.70386,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 39.62,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 2,
+              "measured_members": 2,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "possible",
+          "area_ha_est": 25.104,
+          "water_stress_score": 40.49,
+          "vigor_stress_score": 35.89,
+          "alert": "bare",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 0.9130434782608695,
+          "n_dates_above_bare": 21,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000008|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999998994031696,
+          "raw_measures": {
+            "ndvi": 0.3424,
+            "ndmi": 0.0877
+          },
+          "derived_scores": {
+            "water_stress_score": 40.49,
+            "vigor_stress_score": 35.89,
+            "agricultural_probability": 39.62,
+            "ag_class": "possible"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -17832,13 +18625,20 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     },
     {
       "aou_id": "AOU-NJ-000009",
-      "n_clear_dates": 22,
+      "n_clear_dates": 23,
       "observations": [
         {
           "aou_id": "AOU-NJ-000009",
@@ -19503,8 +20303,8 @@
               "ndvi": 0.36665000000000003,
               "ndmi": 0.09755,
               "month": 11,
-              "n_clear_dates": 21,
-              "n_dates_above_bare": 21
+              "n_clear_dates": 22,
+              "n_dates_above_bare": 22
             },
             "weights": {
               "ndvi_peak": 0.27,
@@ -19568,11 +20368,11 @@
           "series_scope": "aou_members_aggregate",
           "persistence_status": "multi_date",
           "persistence_feature": 1.0,
-          "n_dates_above_bare": 21,
+          "n_dates_above_bare": 22,
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000009|2026-11-18|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000009|2026-11-18|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999998976228828,
           "raw_measures": {
@@ -19772,7 +20572,7 @@
           "refresh_status": "refreshed",
           "observation_role": "current_observation",
           "assessability": "assessable",
-          "aggregate_id": "AOU-NJ-000009|2026-11-25|20261126T152035Z-c558b11c",
+          "aggregate_id": "AOU-NJ-000009|2026-11-25|20261204T055850Z-ed2c3e43",
           "assessable_cell_fraction": 1.0,
           "valid_area_fraction": 0.9999998976228828,
           "raw_measures": {
@@ -19785,16 +20585,109 @@
             "agricultural_probability": 44.87,
             "ag_class": "possible"
           }
+        },
+        {
+          "aou_id": "AOU-NJ-000009",
+          "date": "2026-12-03",
+          "ndvi": 0.4104,
+          "ndmi": 0.1352,
+          "ndre": null,
+          "ndre_available": false,
+          "agricultural_probability": 47.62,
+          "ag_evidence": {
+            "version": "activity_evidence_v2",
+            "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+            "calibrated_probability": false,
+            "land_use_status": "not_established_by_score",
+            "inputs": {
+              "ndvi": 0.4104,
+              "ndmi": 0.1352,
+              "month": 12,
+              "n_clear_dates": 23,
+              "n_dates_above_bare": 23
+            },
+            "weights": {
+              "ndvi_peak": 0.27,
+              "persistence": 0.18,
+              "ndmi": 0.2,
+              "swir": 0.12,
+              "phenology": 0.13,
+              "texture": 0.1
+            },
+            "features": {
+              "ndvi_peak": 0.404211,
+              "persistence": 1.0,
+              "ndmi": 0.463,
+              "swir": 0.05775,
+              "phenology": 0.404211,
+              "texture": 0.35
+            },
+            "sources": {
+              "ndvi_peak": "current_ndvi_transform",
+              "ndmi": "current_ndmi_transform",
+              "swir": "band_derived_swir",
+              "phenology": "derived_ndvi_month",
+              "persistence": "derived_clear_date_counts",
+              "texture": "default_not_measured"
+            },
+            "contributions_points": {
+              "ndvi_peak": 10.913684,
+              "persistence": 18.0,
+              "ndmi": 9.26,
+              "swir": 0.693,
+              "phenology": 5.254737,
+              "texture": 3.5
+            },
+            "boost_points": 0.0,
+            "score": 47.62,
+            "vegetation_features_at_floor": false,
+            "correlated_floor_collapse": false,
+            "correlated_ndvi_ndmi_weight": 0.6,
+            "swir_coverage": {
+              "aggregation": "equal_clear_member_mean",
+              "clear_members": 2,
+              "measured_members": 2,
+              "complete": true,
+              "band_sources": [
+                "b11_b12"
+              ]
+            }
+          },
+          "ag_class": "possible",
+          "area_ha_est": 25.102,
+          "water_stress_score": 17.0,
+          "vigor_stress_score": 17.0,
+          "alert": "healthy",
+          "possible_biotic_stress": false,
+          "biotic_status": "not_flagged",
+          "data_quality_confidence": 97.0,
+          "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+          "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+          "tile": "39QYA",
+          "cloud_cover": 0.000287,
+          "series_scope": "aou_members_aggregate",
+          "persistence_status": "multi_date",
+          "persistence_feature": 1.0,
+          "n_dates_above_bare": 23,
+          "refresh_status": "refreshed",
+          "observation_role": "current_observation",
+          "assessability": "assessable",
+          "aggregate_id": "AOU-NJ-000009|2026-12-03|20261204T055850Z-ed2c3e43",
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999998976228828,
+          "raw_measures": {
+            "ndvi": 0.4104,
+            "ndmi": 0.1352
+          },
+          "derived_scores": {
+            "water_stress_score": 17.0,
+            "vigor_stress_score": 17.0,
+            "agricultural_probability": 47.62,
+            "ag_class": "possible"
+          }
         }
       ],
       "window_context_series": [
-        {
-          "date": "2026-11-05",
-          "ndvi": 0.08427970856428146,
-          "ndmi": -0.09210144728422165,
-          "series_scope": "window_not_aou",
-          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
-        },
         {
           "date": "2026-11-13",
           "ndvi": 0.06928834319114685,
@@ -19815,11 +20708,18 @@
           "ndmi": -0.10125025361776352,
           "series_scope": "window_not_aou",
           "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
+        },
+        {
+          "date": "2026-12-03",
+          "ndvi": 0.0806957557797432,
+          "ndmi": -0.09891451895236969,
+          "series_scope": "window_not_aou",
+          "note": "Window mean \u2014 AOI context only; not AOU ledger / n_clear"
         }
       ],
       "honesty": "AOU ledger append/upserts by (aou_id, date); window_context_series is context only (series_scope=window_not_aou)"
     }
   ],
-  "release_id": "20261126T152035Z-c558b11c",
-  "run_id": "20261126T152035Z-c558b11c"
+  "release_id": "20261204T055850Z-ed2c3e43",
+  "run_id": "20261204T055850Z-ed2c3e43"
 }

@@ -1,0 +1,2543 @@
+{
+  "type": "aou_registry",
+  "version": "0.4.1",
+  "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72 + SCIENCE_LOCKS_v0.4_aou_temporal_ledger.md + SCIENCE_LOCKS_v0.4_observation_integrity.md + SCIENCE_LOCKS_v0.4_post_integrity_evaluator.md + SCIENCE_LOCKS_v0.4_evaluator_deep_recheck.md",
+  "units": [
+    {
+      "aou_id": "AOU-NJ-000001",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.704742135060535,
+      "centroid_lat": 18.056531172009347,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.70234795493869,
+              18.054307093365658
+            ],
+            [
+              53.70241699983863,
+              18.058821333333018
+            ],
+            [
+              53.7071363777756,
+              18.058755222593653
+            ],
+            [
+              53.70706721265756,
+              18.054241000258138
+            ],
+            [
+              53.70234795493869,
+              18.054307093365658
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 25.106,
+      "agricultural_probability": 35.04,
+      "ag_class": "possible",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 25,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.3415,
+      "ndmi": 0.053,
+      "n_dates_above_bare": 20,
+      "persistence_feature": 0.8,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 2,
+        "clear_member_count": 2,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999012547719,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 2.1308657422218542e-05,
+        "clear_overlap_area_sum": 2.1308657422218542e-05,
+        "clear_pixel_area_in_aou_sum": 2.1308657422218542e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 2.1308659526346988e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        true,
+        true,
+        true
+      ],
+      "stress_flags_recent_vigor": [
+        false,
+        false,
+        false
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999999012547719,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000001|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000001|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000001",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.3415,
+        "ndmi": 0.053,
+        "water_stress_score": 55.84,
+        "vigor_stress_score": 30.2,
+        "alert": "water_attention",
+        "agricultural_probability": 35.04,
+        "ag_class": "possible",
+        "persistence_feature": 0.8,
+        "n_clear_dates": 25,
+        "n_dates_above_bare": 20,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999012547719,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 2,
+        "member_count": 2,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.4843,
+            "ndmi": 0.1298,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.912436513985401e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.1987,
+            "ndmi": -0.0237,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1842922823645305e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999012547719,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.3415,
+            "ndmi": 0.05305,
+            "month": 12,
+            "n_clear_dates": 25,
+            "n_dates_above_bare": 20
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.283333,
+            "persistence": 0.8,
+            "ndmi": 0.257625,
+            "swir": 0.05475,
+            "phenology": 0.283333,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 7.65,
+            "persistence": 14.4,
+            "ndmi": 5.1525,
+            "swir": 0.657,
+            "phenology": 3.683333,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 35.04,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 2,
+            "measured_members": 2,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.3415,
+      "last_good_ndmi": 0.053,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.3415,
+          "ndmi": 0.05305,
+          "month": 12,
+          "n_clear_dates": 25,
+          "n_dates_above_bare": 20
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.283333,
+          "persistence": 0.8,
+          "ndmi": 0.257625,
+          "swir": 0.05475,
+          "phenology": 0.283333,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 7.65,
+          "persistence": 14.4,
+          "ndmi": 5.1525,
+          "swir": 0.657,
+          "phenology": 3.683333,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 35.04,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 2,
+          "measured_members": 2,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    },
+    {
+      "aou_id": "AOU-NJ-000002",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.74104831962841,
+      "centroid_lat": 18.114715275635685,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.73629245197536,
+              18.11252534848183
+            ],
+            [
+              53.73636260450939,
+              18.117039433556084
+            ],
+            [
+              53.74108340578815,
+              18.11697228554525
+            ],
+            [
+              53.74115369950671,
+              18.121486350385673
+            ],
+            [
+              53.745874600951055,
+              18.12141906906858
+            ],
+            [
+              53.74580418654105,
+              18.116905022117656
+            ],
+            [
+              53.74573379269212,
+              18.11239097278996
+            ],
+            [
+              53.741013132595455,
+              18.112458218328936
+            ],
+            [
+              53.7409428799262,
+              18.107944148737268
+            ],
+            [
+              53.73622231992956,
+              18.108011261033113
+            ],
+            [
+              53.73629245197536,
+              18.11252534848183
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 100.416,
+      "agricultural_probability": 35.95,
+      "ag_class": "possible",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 23,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.3272,
+      "ndmi": 0.0471,
+      "n_dates_above_bare": 22,
+      "persistence_feature": 0.9565217391304348,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 8,
+        "clear_member_count": 8,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999624376247,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 8.525766787204405e-05,
+        "clear_overlap_area_sum": 8.525766787204405e-05,
+        "clear_pixel_area_in_aou_sum": 8.525766787204405e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 8.525767107452469e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        false,
+        false,
+        false
+      ],
+      "stress_flags_recent_vigor": [
+        false,
+        false,
+        false
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999999624376247,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000002|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000002|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000002",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.3272,
+        "ndmi": 0.0471,
+        "water_stress_score": 23.61,
+        "vigor_stress_score": 22.25,
+        "alert": "healthy",
+        "agricultural_probability": 35.95,
+        "ag_class": "possible",
+        "persistence_feature": 0.9565217391304348,
+        "n_clear_dates": 23,
+        "n_dates_above_bare": 22,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999624376247,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 8,
+        "member_count": 8,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.3582,
+            "ndmi": 0.0525,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.912994217816668e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.3542,
+            "ndmi": 0.0714,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.9129606374659234e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.4311,
+            "ndmi": 0.0792,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1314391101936305e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.3093,
+            "ndmi": 0.0565,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.0692115431705425e-12,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.321,
+            "ndmi": 0.0706,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.0654890415481476e-12,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.4399,
+            "ndmi": 0.1136,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.131401504711693e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.3074,
+            "ndmi": 0.0112,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1848752780515038e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.0967,
+            "ndmi": -0.0783,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.18483575741281e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999624376247,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.32722499999999993,
+            "ndmi": 0.0470875,
+            "month": 12,
+            "n_clear_dates": 23,
+            "n_dates_above_bare": 22
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.258289,
+            "persistence": 0.956522,
+            "ndmi": 0.242719,
+            "swir": 0.003575,
+            "phenology": 0.258289,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 6.973816,
+            "persistence": 17.217391,
+            "ndmi": 4.854375,
+            "swir": 0.0429,
+            "phenology": 3.357763,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 35.95,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 8,
+            "measured_members": 8,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.3272,
+      "last_good_ndmi": 0.0471,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.32722499999999993,
+          "ndmi": 0.0470875,
+          "month": 12,
+          "n_clear_dates": 23,
+          "n_dates_above_bare": 22
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.258289,
+          "persistence": 0.956522,
+          "ndmi": 0.242719,
+          "swir": 0.003575,
+          "phenology": 0.258289,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 6.973816,
+          "persistence": 17.217391,
+          "ndmi": 4.854375,
+          "swir": 0.0429,
+          "phenology": 3.357763,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 35.95,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 8,
+          "measured_members": 8,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    },
+    {
+      "aou_id": "AOU-NJ-000003",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.74393671048997,
+      "centroid_lat": 18.148537032687003,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.741646330465564,
+              18.153084737698844
+            ],
+            [
+              53.74636807773636,
+              18.15301733113047
+            ],
+            [
+              53.746297519330454,
+              18.14850330083195
+            ],
+            [
+              53.746226981502716,
+              18.1439892681529
+            ],
+            [
+              53.741505476072795,
+              18.144056638930774
+            ],
+            [
+              53.741575892997716,
+              18.148570689504627
+            ],
+            [
+              53.741646330465564,
+              18.153084737698844
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 50.208,
+      "agricultural_probability": 44.61,
+      "ag_class": "possible",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 23,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.3789,
+      "ndmi": 0.1091,
+      "n_dates_above_bare": 23,
+      "persistence_feature": 1.0,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 5,
+        "clear_member_count": 5,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999498409037,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 4.263672246343442e-05,
+        "clear_overlap_area_sum": 4.263672246343442e-05,
+        "clear_pixel_area_in_aou_sum": 4.263672246343442e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 4.2636724602053994e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        false,
+        false,
+        false
+      ],
+      "stress_flags_recent_vigor": [
+        false,
+        false,
+        false
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999999498409037,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000003|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000003|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000003",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.3789,
+        "ndmi": 0.1091,
+        "water_stress_score": 27.66,
+        "vigor_stress_score": 26.56,
+        "alert": "healthy",
+        "agricultural_probability": 44.61,
+        "ag_class": "possible",
+        "persistence_feature": 1.0,
+        "n_clear_dates": 23,
+        "n_dates_above_bare": 23,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999498409037,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 5,
+        "member_count": 5,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.5445,
+            "ndmi": 0.2548,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.9133314504028206e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.2503,
+            "ndmi": 0.0102,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.0683337957772336e-12,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.5197,
+            "ndmi": 0.1753,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1318146603492165e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.5168,
+            "ndmi": 0.2036,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.0700821879642653e-12,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.0634,
+            "ndmi": -0.0986,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1852592174980565e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999498409037,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.37894,
+            "ndmi": 0.10906,
+            "month": 12,
+            "n_clear_dates": 23,
+            "n_dates_above_bare": 23
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.349018,
+            "persistence": 1.0,
+            "ndmi": 0.39765,
+            "swir": 0.09984,
+            "phenology": 0.349018,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 9.423474,
+            "persistence": 18.0,
+            "ndmi": 7.953,
+            "swir": 1.19808,
+            "phenology": 4.537228,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 44.61,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 5,
+            "measured_members": 5,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.3789,
+      "last_good_ndmi": 0.1091,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.37894,
+          "ndmi": 0.10906,
+          "month": 12,
+          "n_clear_dates": 23,
+          "n_dates_above_bare": 23
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.349018,
+          "persistence": 1.0,
+          "ndmi": 0.39765,
+          "swir": 0.09984,
+          "phenology": 0.349018,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 9.423474,
+          "persistence": 18.0,
+          "ndmi": 7.953,
+          "swir": 1.19808,
+          "phenology": 4.537228,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 44.61,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 5,
+          "measured_members": 5,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    },
+    {
+      "aou_id": "AOU-NJ-000004",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.91192607658316,
+      "centroid_lat": 18.026430782949383,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.90953014024016,
+              18.02420957194014
+            ],
+            [
+              53.90960434191477,
+              18.028723021502117
+            ],
+            [
+              53.91432207555026,
+              18.028651965263133
+            ],
+            [
+              53.91424775397743,
+              18.02413853467612
+            ],
+            [
+              53.90953014024016,
+              18.02420957194014
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 25.098,
+      "agricultural_probability": 11.69,
+      "ag_class": "unlikely",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 29,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.1843,
+      "ndmi": -0.0413,
+      "n_dates_above_bare": 12,
+      "persistence_feature": 0.41379310344827586,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 4,
+        "clear_member_count": 4,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999891083816,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 2.1298213289649606e-05,
+        "clear_overlap_area_sum": 2.1298213289649606e-05,
+        "clear_pixel_area_in_aou_sum": 2.1298213289649606e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 2.129821352162162e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        true,
+        true,
+        true
+      ],
+      "stress_flags_recent_vigor": [
+        true,
+        true,
+        true
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999999891083816,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000004|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000004|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000004",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.1843,
+        "ndmi": -0.0413,
+        "water_stress_score": 66.61,
+        "vigor_stress_score": 65.19,
+        "alert": "bare",
+        "agricultural_probability": 11.69,
+        "ag_class": "unlikely",
+        "persistence_feature": 0.41379310344827586,
+        "n_clear_dates": 29,
+        "n_dates_above_bare": 12,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999891083816,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 4,
+        "member_count": 4,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.0711,
+            "ndmi": -0.1156,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.0147434249425961e-12,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.2848,
+            "ndmi": 0.0169,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.9114989735861895e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.0645,
+            "ndmi": -0.1028,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.0163099965636881e-12,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.3168,
+            "ndmi": 0.0363,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1832215227342933e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999891083816,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.18430000000000002,
+            "ndmi": -0.0413,
+            "month": 12,
+            "n_clear_dates": 29,
+            "n_dates_above_bare": 12
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.007544,
+            "persistence": 0.413793,
+            "ndmi": 0.02175,
+            "swir": 0.0,
+            "phenology": 0.007544,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 0.203684,
+            "persistence": 7.448276,
+            "ndmi": 0.435,
+            "swir": 0.0,
+            "phenology": 0.09807,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 11.69,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 4,
+            "measured_members": 4,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.1843,
+      "last_good_ndmi": -0.0413,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.18430000000000002,
+          "ndmi": -0.0413,
+          "month": 12,
+          "n_clear_dates": 29,
+          "n_dates_above_bare": 12
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.007544,
+          "persistence": 0.413793,
+          "ndmi": 0.02175,
+          "swir": 0.0,
+          "phenology": 0.007544,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 0.203684,
+          "persistence": 7.448276,
+          "ndmi": 0.435,
+          "swir": 0.0,
+          "phenology": 0.09807,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 11.69,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 4,
+          "measured_members": 4,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    },
+    {
+      "aou_id": "AOU-NJ-000005",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.85538526910232,
+      "centroid_lat": 18.03178874663654,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.85306263630894,
+              18.034080417448422
+            ],
+            [
+              53.85778074852047,
+              18.034010719791073
+            ],
+            [
+              53.85770784453678,
+              18.029497065914345
+            ],
+            [
+              53.8529898522891,
+              18.029566744963418
+            ],
+            [
+              53.85306263630894,
+              18.034080417448422
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 25.1,
+      "agricultural_probability": 26.08,
+      "ag_class": "unlikely",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 29,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.2441,
+      "ndmi": -0.0359,
+      "n_dates_above_bare": 28,
+      "persistence_feature": 0.9655172413793104,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 2,
+        "clear_member_count": 2,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999998957977093,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 2.130077279310983e-05,
+        "clear_overlap_area_sum": 2.130077279310983e-05,
+        "clear_pixel_area_in_aou_sum": 2.130077279310983e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 2.130077501269938e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        false,
+        false,
+        false
+      ],
+      "stress_flags_recent_vigor": [
+        false,
+        false,
+        false
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999998957977093,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000005|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000005|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000005",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.2441,
+        "ndmi": -0.0359,
+        "water_stress_score": 40.11,
+        "vigor_stress_score": 36.51,
+        "alert": "bare",
+        "agricultural_probability": 26.08,
+        "ag_class": "unlikely",
+        "persistence_feature": 0.9655172413793104,
+        "n_clear_dates": 29,
+        "n_dates_above_bare": 28,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999998957977093,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 2,
+        "member_count": 2,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.3721,
+            "ndmi": 0.0268,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.9117288703468138e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.1161,
+            "ndmi": -0.0987,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1834840896416932e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999998957977093,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.24409999999999998,
+            "ndmi": -0.035949999999999996,
+            "month": 12,
+            "n_clear_dates": 29,
+            "n_dates_above_bare": 28
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.112456,
+            "persistence": 0.965517,
+            "ndmi": 0.035125,
+            "swir": 0.0,
+            "phenology": 0.112456,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 3.036316,
+            "persistence": 17.37931,
+            "ndmi": 0.7025,
+            "swir": 0.0,
+            "phenology": 1.46193,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 26.08,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 2,
+            "measured_members": 2,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.2441,
+      "last_good_ndmi": -0.0359,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.24409999999999998,
+          "ndmi": -0.035949999999999996,
+          "month": 12,
+          "n_clear_dates": 29,
+          "n_dates_above_bare": 28
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.112456,
+          "persistence": 0.965517,
+          "ndmi": 0.035125,
+          "swir": 0.0,
+          "phenology": 0.112456,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 3.036316,
+          "persistence": 17.37931,
+          "ndmi": 0.7025,
+          "swir": 0.0,
+          "phenology": 1.46193,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 26.08,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 2,
+          "measured_members": 2,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    },
+    {
+      "aou_id": "AOU-NJ-000006",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.838944378703616,
+      "centroid_lat": 18.036545665451026,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.83418997456093,
+              18.034358059942015
+            ],
+            [
+              53.834262299885104,
+              18.03887180416965
+            ],
+            [
+              53.83898061719617,
+              18.038802547284526
+            ],
+            [
+              53.84369891328476,
+              18.038733175550654
+            ],
+            [
+              53.84362634794508,
+              18.03421946832691
+            ],
+            [
+              53.83890817186298,
+              18.034288821543516
+            ],
+            [
+              53.83418997456093,
+              18.034358059942015
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 50.201,
+      "agricultural_probability": 26.77,
+      "ag_class": "unlikely",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 29,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.2501,
+      "ndmi": -0.0181,
+      "n_dates_above_bare": 27,
+      "persistence_feature": 0.9310344827586207,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 4,
+        "clear_member_count": 4,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999481955474,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 4.26037825116722e-05,
+        "clear_overlap_area_sum": 4.26037825116722e-05,
+        "clear_pixel_area_in_aou_sum": 4.26037825116722e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 4.2603784718737945e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        false,
+        false,
+        false
+      ],
+      "stress_flags_recent_vigor": [
+        false,
+        false,
+        false
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999999481955474,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000006|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000006|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000006",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.2501,
+        "ndmi": -0.0181,
+        "water_stress_score": 35.05,
+        "vigor_stress_score": 28.58,
+        "alert": "healthy",
+        "agricultural_probability": 26.77,
+        "ag_class": "unlikely",
+        "persistence_feature": 0.9310344827586207,
+        "n_clear_dates": 29,
+        "n_dates_above_bare": 27,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999481955474,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 4,
+        "member_count": 4,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.3284,
+            "ndmi": 0.031,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.9118367217253498e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.3082,
+            "ndmi": -0.0233,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.911821782856808e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.2956,
+            "ndmi": 0.022,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.183607264011323e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.0683,
+            "ndmi": -0.1023,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1835902018392945e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999481955474,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.250125,
+            "ndmi": -0.01815,
+            "month": 12,
+            "n_clear_dates": 29,
+            "n_dates_above_bare": 27
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.123026,
+            "persistence": 0.931034,
+            "ndmi": 0.079625,
+            "swir": 0.0,
+            "phenology": 0.123026,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 3.321711,
+            "persistence": 16.758621,
+            "ndmi": 1.5925,
+            "swir": 0.0,
+            "phenology": 1.599342,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 26.77,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 4,
+            "measured_members": 4,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.2501,
+      "last_good_ndmi": -0.0181,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.250125,
+          "ndmi": -0.01815,
+          "month": 12,
+          "n_clear_dates": 29,
+          "n_dates_above_bare": 27
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.123026,
+          "persistence": 0.931034,
+          "ndmi": 0.079625,
+          "swir": 0.0,
+          "phenology": 0.123026,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 3.321711,
+          "persistence": 16.758621,
+          "ndmi": 1.5925,
+          "swir": 0.0,
+          "phenology": 1.599342,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 26.77,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 4,
+          "measured_members": 4,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    },
+    {
+      "aou_id": "AOU-NJ-000007",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.87462419465766,
+      "centroid_lat": 18.05407698750947,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.87230159818977,
+              18.05636889143253
+            ],
+            [
+              53.87702022504436,
+              18.056298640884748
+            ],
+            [
+              53.87694673370069,
+              18.051785073714488
+            ],
+            [
+              53.872228226975444,
+              18.051855305526846
+            ],
+            [
+              53.87230159818977,
+              18.05636889143253
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 25.099,
+      "agricultural_probability": 19.71,
+      "ag_class": "unlikely",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 28,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.2241,
+      "ndmi": -0.0227,
+      "n_dates_above_bare": 18,
+      "persistence_feature": 0.6428571428571429,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 4,
+        "clear_member_count": 4,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999892424526,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 2.1302770026356785e-05,
+        "clear_overlap_area_sum": 2.1302770026356785e-05,
+        "clear_pixel_area_in_aou_sum": 2.1302770026356785e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 2.1302770255522346e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        true,
+        true,
+        true
+      ],
+      "stress_flags_recent_vigor": [
+        true,
+        true,
+        true
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999999892424526,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000007|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000007|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000007",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.2241,
+        "ndmi": -0.0227,
+        "water_stress_score": 65.86,
+        "vigor_stress_score": 63.16,
+        "alert": "bare",
+        "agricultural_probability": 19.71,
+        "ag_class": "unlikely",
+        "persistence_feature": 0.6428571428571429,
+        "n_clear_dates": 28,
+        "n_dates_above_bare": 18,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999999892424526,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 4,
+        "member_count": 4,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.0642,
+            "ndmi": -0.1063,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.0023888080299897e-12,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.3976,
+            "ndmi": 0.0474,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.911907943720427e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.3098,
+            "ndmi": 0.0389,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.0039479057991952e-12,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.1246,
+            "ndmi": -0.071,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.183688582815802e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999999892424526,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.22405000000000003,
+            "ndmi": -0.02275,
+            "month": 12,
+            "n_clear_dates": 28,
+            "n_dates_above_bare": 18
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.077281,
+            "persistence": 0.642857,
+            "ndmi": 0.068125,
+            "swir": 0.015025,
+            "phenology": 0.077281,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 2.086579,
+            "persistence": 11.571429,
+            "ndmi": 1.3625,
+            "swir": 0.1803,
+            "phenology": 1.004649,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 19.71,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 4,
+            "measured_members": 4,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.2241,
+      "last_good_ndmi": -0.0227,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.22405000000000003,
+          "ndmi": -0.02275,
+          "month": 12,
+          "n_clear_dates": 28,
+          "n_dates_above_bare": 18
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.077281,
+          "persistence": 0.642857,
+          "ndmi": 0.068125,
+          "swir": 0.015025,
+          "phenology": 0.077281,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 2.086579,
+          "persistence": 11.571429,
+          "ndmi": 1.3625,
+          "swir": 0.1803,
+          "phenology": 1.004649,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 19.71,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 4,
+          "measured_members": 4,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    },
+    {
+      "aou_id": "AOU-NJ-000008",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.75292061298875,
+      "centroid_lat": 18.119060915833007,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.75059548183187,
+              18.12135167230624
+            ],
+            [
+              53.75531634211395,
+              18.121284160100853
+            ],
+            [
+              53.755245686328365,
+              18.11677014902098
+            ],
+            [
+              53.75052494673285,
+              18.1168376432755
+            ],
+            [
+              53.75059548183187,
+              18.12135167230624
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 25.104,
+      "agricultural_probability": 39.62,
+      "ag_class": "possible",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 23,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.3424,
+      "ndmi": 0.0877,
+      "n_dates_above_bare": 21,
+      "persistence_feature": 0.9130434782608695,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 2,
+        "clear_member_count": 2,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999998994031696,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 2.1314548877012467e-05,
+        "clear_overlap_area_sum": 2.1314548877012467e-05,
+        "clear_pixel_area_in_aou_sum": 2.1314548877012467e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 2.1314551021188743e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        false,
+        false,
+        false
+      ],
+      "stress_flags_recent_vigor": [
+        false,
+        false,
+        false
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999998994031696,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000008|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000008|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000008",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.3424,
+        "ndmi": 0.0877,
+        "water_stress_score": 40.49,
+        "vigor_stress_score": 35.89,
+        "alert": "bare",
+        "agricultural_probability": 39.62,
+        "ag_class": "possible",
+        "persistence_feature": 0.9130434782608695,
+        "n_clear_dates": 23,
+        "n_dates_above_bare": 21,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999998994031696,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 2,
+        "member_count": 2,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.5605,
+            "ndmi": 0.2452,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.912965276807019e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.1243,
+            "ndmi": -0.0699,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1848961089422766e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999998994031696,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.3424,
+            "ndmi": 0.08765,
+            "month": 12,
+            "n_clear_dates": 23,
+            "n_dates_above_bare": 21
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.284912,
+            "persistence": 0.913043,
+            "ndmi": 0.344125,
+            "swir": 0.11745,
+            "phenology": 0.284912,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 7.692632,
+            "persistence": 16.434783,
+            "ndmi": 6.8825,
+            "swir": 1.4094,
+            "phenology": 3.70386,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 39.62,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 2,
+            "measured_members": 2,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.3424,
+      "last_good_ndmi": 0.0877,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.3424,
+          "ndmi": 0.08765,
+          "month": 12,
+          "n_clear_dates": 23,
+          "n_dates_above_bare": 21
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.284912,
+          "persistence": 0.913043,
+          "ndmi": 0.344125,
+          "swir": 0.11745,
+          "phenology": 0.284912,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 7.692632,
+          "persistence": 16.434783,
+          "ndmi": 6.8825,
+          "swir": 1.4094,
+          "phenology": 3.70386,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 39.62,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 2,
+          "measured_members": 2,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    },
+    {
+      "aou_id": "AOU-NJ-000009",
+      "previous_ids": [],
+      "first_seen_date": "2026-08-17",
+      "last_seen_date": "2026-12-03",
+      "active": true,
+      "centroid_lon": 53.80055876631244,
+      "centroid_lat": 18.14546310367309,
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.79823404307884,
+              18.147754394380154
+            ],
+            [
+              53.802955420147825,
+              18.147685618301168
+            ],
+            [
+              53.802883431678026,
+              18.143171802753592
+            ],
+            [
+              53.79816217548228,
+              18.143240560569513
+            ],
+            [
+              53.79823404307884,
+              18.147754394380154
+            ]
+          ]
+        ]
+      },
+      "area_ha_est": 25.102,
+      "agricultural_probability": 47.62,
+      "ag_class": "possible",
+      "region": "NJ",
+      "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a72",
+      "n_clear_dates": 23,
+      "persistence_status": "multi_date",
+      "current_detection": "detected",
+      "ndvi": 0.4104,
+      "ndmi": 0.1352,
+      "n_dates_above_bare": 23,
+      "persistence_feature": 1.0,
+      "refresh_status": "refreshed",
+      "assessability": "assessable",
+      "assessability_meta": {
+        "member_count": 2,
+        "clear_member_count": 2,
+        "clear_member_fraction": 1.0,
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999998976228828,
+        "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+        "valid_area_fraction_denominator": "aou_target_area",
+        "member_overlap_area_sum": 2.1316139622037528e-05,
+        "clear_overlap_area_sum": 2.1316139622037528e-05,
+        "clear_pixel_area_in_aou_sum": 2.1316139622037528e-05,
+        "clear_fraction_missing": false,
+        "coverage_incomplete": false,
+        "min_clear_fraction_aou": 0.2,
+        "min_clear_members_aou": 1,
+        "min_valid_area_fraction_aou": 0.2,
+        "aou_target_area": 2.1316141804322676e-05,
+        "clear_fraction": 1.0
+      },
+      "stress_flags_recent_water": [
+        false,
+        false,
+        false
+      ],
+      "stress_flags_recent_vigor": [
+        false,
+        false,
+        false
+      ],
+      "temporal_evidence_sufficient": true,
+      "temporal_evidence_ar": null,
+      "temporal_evidence_en": null,
+      "biotic_unknown_reason": null,
+      "assessable_cell_fraction": 1.0,
+      "valid_area_fraction": 0.9999998976228828,
+      "observation_role": "current_observation",
+      "biotic_status": "not_flagged",
+      "possible_biotic_stress": false,
+      "aggregate_id": "AOU-NJ-000009|2026-12-03|20261204T055850Z-ed2c3e43",
+      "aou_date_aggregate": {
+        "aggregate_id": "AOU-NJ-000009|2026-12-03|20261204T055850Z-ed2c3e43",
+        "aou_id": "AOU-NJ-000009",
+        "date": "2026-12-03",
+        "run_id": "20261204T055850Z-ed2c3e43",
+        "ndvi": 0.4104,
+        "ndmi": 0.1352,
+        "water_stress_score": 17.0,
+        "vigor_stress_score": 17.0,
+        "alert": "healthy",
+        "agricultural_probability": 47.62,
+        "ag_class": "possible",
+        "persistence_feature": 1.0,
+        "n_clear_dates": 23,
+        "n_dates_above_bare": 23,
+        "assessability": "assessable",
+        "assessable_cell_fraction": 1.0,
+        "valid_area_fraction": 0.9999998976228828,
+        "clear_member_fraction": 1.0,
+        "clear_member_count": 2,
+        "member_count": 2,
+        "observation_role": "current_observation",
+        "biotic_status": "not_flagged",
+        "possible_biotic_stress": false,
+        "refresh_status": "refreshed",
+        "accepted_cells": [
+          {
+            "ndvi": 0.4681,
+            "ndmi": 0.1764,
+            "pixel_count": 2500,
+            "aou_overlap_area": 1.913108048780037e-05,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          },
+          {
+            "ndvi": 0.3527,
+            "ndmi": 0.094,
+            "pixel_count": 2500,
+            "aou_overlap_area": 2.1850591342371576e-06,
+            "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855"
+          }
+        ],
+        "sources": [
+          "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+        ],
+        "coverage": {
+          "assessable_cell_fraction": 1.0,
+          "valid_area_fraction": 0.9999998976228828,
+          "valid_area_fraction_basis": "overlap_times_clear_fraction_estimate",
+          "valid_area_fraction_denominator": "aou_target_area",
+          "clear_member_fraction": 1.0
+        },
+        "ag_evidence": {
+          "version": "activity_evidence_v2",
+          "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+          "calibrated_probability": false,
+          "land_use_status": "not_established_by_score",
+          "inputs": {
+            "ndvi": 0.4104,
+            "ndmi": 0.1352,
+            "month": 12,
+            "n_clear_dates": 23,
+            "n_dates_above_bare": 23
+          },
+          "weights": {
+            "ndvi_peak": 0.27,
+            "persistence": 0.18,
+            "ndmi": 0.2,
+            "swir": 0.12,
+            "phenology": 0.13,
+            "texture": 0.1
+          },
+          "features": {
+            "ndvi_peak": 0.404211,
+            "persistence": 1.0,
+            "ndmi": 0.463,
+            "swir": 0.05775,
+            "phenology": 0.404211,
+            "texture": 0.35
+          },
+          "sources": {
+            "ndvi_peak": "current_ndvi_transform",
+            "ndmi": "current_ndmi_transform",
+            "swir": "band_derived_swir",
+            "phenology": "derived_ndvi_month",
+            "persistence": "derived_clear_date_counts",
+            "texture": "default_not_measured"
+          },
+          "contributions_points": {
+            "ndvi_peak": 10.913684,
+            "persistence": 18.0,
+            "ndmi": 9.26,
+            "swir": 0.693,
+            "phenology": 5.254737,
+            "texture": 3.5
+          },
+          "boost_points": 0.0,
+          "score": 47.62,
+          "vegetation_features_at_floor": false,
+          "correlated_floor_collapse": false,
+          "correlated_ndvi_ndmi_weight": 0.6,
+          "swir_coverage": {
+            "aggregation": "equal_clear_member_mean",
+            "clear_members": 2,
+            "measured_members": 2,
+            "complete": true,
+            "band_sources": [
+              "b11_b12"
+            ]
+          }
+        }
+      },
+      "last_good_date": "2026-12-03",
+      "last_good_ndvi": 0.4104,
+      "last_good_ndmi": 0.1352,
+      "discovery_status": "established",
+      "biotic_status_last_trusted": "not_flagged",
+      "biotic_last_trusted_date": "2026-12-03",
+      "ag_evidence": {
+        "version": "activity_evidence_v2",
+        "score_semantics": "vegetation_activity_heuristic_not_land_use_probability",
+        "calibrated_probability": false,
+        "land_use_status": "not_established_by_score",
+        "inputs": {
+          "ndvi": 0.4104,
+          "ndmi": 0.1352,
+          "month": 12,
+          "n_clear_dates": 23,
+          "n_dates_above_bare": 23
+        },
+        "weights": {
+          "ndvi_peak": 0.27,
+          "persistence": 0.18,
+          "ndmi": 0.2,
+          "swir": 0.12,
+          "phenology": 0.13,
+          "texture": 0.1
+        },
+        "features": {
+          "ndvi_peak": 0.404211,
+          "persistence": 1.0,
+          "ndmi": 0.463,
+          "swir": 0.05775,
+          "phenology": 0.404211,
+          "texture": 0.35
+        },
+        "sources": {
+          "ndvi_peak": "current_ndvi_transform",
+          "ndmi": "current_ndmi_transform",
+          "swir": "band_derived_swir",
+          "phenology": "derived_ndvi_month",
+          "persistence": "derived_clear_date_counts",
+          "texture": "default_not_measured"
+        },
+        "contributions_points": {
+          "ndvi_peak": 10.913684,
+          "persistence": 18.0,
+          "ndmi": 9.26,
+          "swir": 0.693,
+          "phenology": 5.254737,
+          "texture": 3.5
+        },
+        "boost_points": 0.0,
+        "score": 47.62,
+        "vegetation_features_at_floor": false,
+        "correlated_floor_collapse": false,
+        "correlated_ndvi_ndmi_weight": 0.6,
+        "swir_coverage": {
+          "aggregation": "equal_clear_member_mean",
+          "clear_members": 2,
+          "measured_members": 2,
+          "complete": true,
+          "band_sources": [
+            "b11_b12"
+          ]
+        }
+      }
+    }
+  ],
+  "updated_at": "2026-12-04T05:59:22.083823+00:00",
+  "najd_model_validation": "not_validated",
+  "active_means": "registry_identity_only",
+  "join_rule": "max_overlap_area",
+  "release_id": "20261204T055850Z-ed2c3e43",
+  "run_id": "20261204T055850Z-ed2c3e43"
+}

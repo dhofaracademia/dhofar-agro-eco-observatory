@@ -1,9 +1,9 @@
 {
   "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
-  "generated_on": "2026-11-26",
-  "last_updated": "2026-11-26T15:21:06.675995+00:00",
-  "run_id": "20261126T152035Z-c558b11c",
-  "reprocess_time_utc": "2026-11-26T15:20:35.870077+00:00",
+  "generated_on": "2026-12-04",
+  "last_updated": "2026-12-04T05:59:22.029799+00:00",
+  "run_id": "20261204T055850Z-ed2c3e43",
+  "reprocess_time_utc": "2026-12-04T05:58:50.982366+00:00",
   "aoi_bbox": [
     53.4,
     17.5,
@@ -24,10 +24,10 @@
   ],
   "stac_window": {
     "window_mode": "live",
-    "stac_start": "2026-08-28",
-    "stac_end": "2026-11-26",
+    "stac_start": "2026-09-05",
+    "stac_end": "2026-12-04",
     "lookback_days": 90,
-    "run_time_utc": "2026-11-26T15:20:35.870095+00:00"
+    "run_time_utc": "2026-12-04T05:58:50.982386+00:00"
   },
   "min_clear_pixels": 500,
   "min_clear_fraction": 0.02,
@@ -61,53 +61,6 @@
   "citation": "Copernicus Sentinel-2 L2A (ESA) accessed via Microsoft Planetary Computer STAC API and signed COG assets.",
   "errors": [],
   "dates": [
-    {
-      "date": "2026-11-05",
-      "scene_capture_date": "2026-11-05",
-      "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
-      "product_id": "S2A_MSIL2A_20261105T070421_R020_T39QYA_20261105T093704",
-      "tile": "39QYA",
-      "cloud_cover": 0.0,
-      "window_bbox": [
-        53.7,
-        17.9,
-        53.98,
-        18.15
-      ],
-      "aoi_bbox": [
-        53.4,
-        17.5,
-        54.3,
-        18.5
-      ],
-      "pixels_valid": 4534266,
-      "clear_fraction": 0.551068,
-      "ndvi": {
-        "mean": 0.08427970856428146,
-        "p10": 0.06312050670385361,
-        "p50": 0.0707070529460907,
-        "p90": 0.08038695156574249
-      },
-      "ndmi": {
-        "mean": -0.09210144728422165,
-        "p10": -0.11282210052013397,
-        "p50": -0.10039446502923965,
-        "p90": -0.0801762118935585
-      },
-      "grid_cell_count_raw": 1872,
-      "citation": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer; product S2A_MSIL2A_20261105T070421_R020_T39QYA_20261105T093704; acquisition 2026-11-05; MGRS tile 39QYA.",
-      "alert_counts": {
-        "bare": 1742,
-        "healthy": 57,
-        "water_attention": 16,
-        "vigor_attention": 9,
-        "unclear": 48
-      },
-      "grid_cell_count": 1872,
-      "run_id": "20261126T152035Z-c558b11c",
-      "classifier": "map_stress_to_alert",
-      "reprocess_time_utc": "2026-11-26T15:20:35.870077+00:00"
-    },
     {
       "date": "2026-11-13",
       "scene_capture_date": "2026-11-13",
@@ -151,9 +104,9 @@
         "water_attention": 5
       },
       "grid_cell_count": 1248,
-      "run_id": "20261126T152035Z-c558b11c",
+      "run_id": "20261204T055850Z-ed2c3e43",
       "classifier": "map_stress_to_alert",
-      "reprocess_time_utc": "2026-11-26T15:20:35.870077+00:00"
+      "reprocess_time_utc": "2026-12-04T05:58:50.982366+00:00"
     },
     {
       "date": "2026-11-18",
@@ -198,9 +151,9 @@
         "unclear": 48
       },
       "grid_cell_count": 1872,
-      "run_id": "20261126T152035Z-c558b11c",
+      "run_id": "20261204T055850Z-ed2c3e43",
       "classifier": "map_stress_to_alert",
-      "reprocess_time_utc": "2026-11-26T15:20:35.870077+00:00"
+      "reprocess_time_utc": "2026-12-04T05:58:50.982366+00:00"
     },
     {
       "date": "2026-11-25",
@@ -245,12 +198,59 @@
         "unclear": 57
       },
       "grid_cell_count": 1872,
-      "run_id": "20261126T152035Z-c558b11c",
+      "run_id": "20261204T055850Z-ed2c3e43",
       "classifier": "map_stress_to_alert",
-      "reprocess_time_utc": "2026-11-26T15:20:35.870077+00:00"
+      "reprocess_time_utc": "2026-12-04T05:58:50.982366+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "scene_capture_date": "2026-12-03",
+      "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer",
+      "product_id": "S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855",
+      "tile": "39QYA",
+      "cloud_cover": 0.000287,
+      "window_bbox": [
+        53.7,
+        17.9,
+        53.98,
+        18.15
+      ],
+      "aoi_bbox": [
+        53.4,
+        17.5,
+        54.3,
+        18.5
+      ],
+      "pixels_valid": 4534266,
+      "clear_fraction": 0.551068,
+      "ndvi": {
+        "mean": 0.0806957557797432,
+        "p10": 0.0535331666469574,
+        "p50": 0.0623190775513649,
+        "p90": 0.0736299604177475
+      },
+      "ndmi": {
+        "mean": -0.09891451895236969,
+        "p10": -0.12294695526361465,
+        "p50": -0.10967177152633667,
+        "p90": -0.08828800916671753
+      },
+      "grid_cell_count_raw": 1872,
+      "citation": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer; product S2C_MSIL2A_20261203T065241_R020_T39QYA_20261203T095855; acquisition 2026-12-03; MGRS tile 39QYA.",
+      "alert_counts": {
+        "bare": 1717,
+        "healthy": 75,
+        "vigor_attention": 8,
+        "water_attention": 24,
+        "unclear": 48
+      },
+      "grid_cell_count": 1872,
+      "run_id": "20261204T055850Z-ed2c3e43",
+      "classifier": "map_stress_to_alert",
+      "reprocess_time_utc": "2026-12-04T05:58:50.982366+00:00"
     }
   ],
   "phase": "0.4.1-agriculture",
   "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md + SCIENCE_LOCKS_v0.4_aou_temporal_ledger.md + SCIENCE_LOCKS_v0.4_observation_integrity.md + SCIENCE_LOCKS_v0.4_post_integrity_evaluator.md + SCIENCE_LOCKS_v0.4_evaluator_deep_recheck.md + SCIENCE_LOCKS_v0.4_post29_evaluator_residuals.md",
-  "release_id": "20261126T152035Z-c558b11c"
+  "release_id": "20261204T055850Z-ed2c3e43"
 }
