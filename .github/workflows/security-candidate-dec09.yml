@@ -1,0 +1,47 @@
+name: Generate security dependency candidate
+on:
+  push:
+    branches: [fix/security-dependencies-dec09]
+    paths: ['.github/workflows/security-candidate-dec09.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Resolve patched packages
+        working-directory: app
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund 'react-router-dom@^7.18.5' 'i18next@^26.4.2'
+      - name: Record exact manifest and lock delta
+        working-directory: app
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          const cp = require('node:child_process');
+          const before = JSON.parse(cp.execFileSync('git', ['show', 'HEAD:app/package-lock.json'], {encoding:'utf8'}));
+          const after = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+          console.log('CANDIDATE_MANIFEST ' + JSON.stringify(JSON.parse(fs.readFileSync('package.json', 'utf8'))));
+          const keys = new Set([...Object.keys(before.packages), ...Object.keys(after.packages)]);
+          for (const key of keys) {
+            if (JSON.stringify(before.packages[key]) !== JSON.stringify(after.packages[key])) {
+              console.log('CANDIDATE_LOCK ' + JSON.stringify([key, after.packages[key] ?? null]));
+            }
+          }
+          console.log('CANDIDATE_LOCK_META ' + JSON.stringify(Object.fromEntries(Object.entries(after).filter(([k]) => k !== 'packages'))));
+          NODE
+      - name: Install from candidate lock
+        working-directory: app
+        run: npm ci
+      - name: Audit candidate dependencies
+        working-directory: app
+        run: npm audit --audit-level=moderate
+      - name: Build candidate application
+        working-directory: app
+        run: npm run build
