@@ -1,8 +1,8 @@
 {
-  "last_updated": "2026-12-06T14:27:50.726400+00:00",
+  "last_updated": "2026-12-09T19:00:08.123577+00:00",
   "source": "run_monitor+run_ag_probability+run_decision_scaffolds",
-  "run_id": "20261206T142718Z-7ca5b619",
-  "release_id": "20261206T142718Z-7ca5b619",
+  "run_id": "20261209T185936Z-41967e6d",
+  "release_id": "20261209T185936Z-41967e6d",
   "artifacts": [
     "latest_alerts.geojson",
     "timeseries.json",
@@ -21,13 +21,13 @@
   "join_predicate": "positive_area_overlap",
   "consistency_status": "ok",
   "mountain_seeding_hold": true,
-  "observation_date": "2026-12-05",
+  "observation_date": "2026-12-08",
   "alert_counts": {
-    "bare": 1713,
-    "healthy": 75,
-    "vigor_attention": 9,
-    "water_attention": 27,
-    "unclear": 48
+    "bare": 1419,
+    "healthy": 61,
+    "unclear": 148,
+    "water_attention": 20,
+    "vigor_attention": 5
   },
   "min_clear_pixels_cell": 50,
   "min_clear_fraction_cell": 0.02,

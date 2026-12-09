@@ -1,13 +1,13 @@
 {
-  "last_checked_at": "2026-12-08T16:46:23.098425+00:00",
-  "last_attempt_at": "2026-12-08T16:46:23.098425+00:00",
-  "status": "no_new_scenes",
+  "last_checked_at": "2026-12-09T18:59:34.344204+00:00",
+  "last_attempt_at": "2026-12-09T18:59:34.344204+00:00",
+  "status": "updated",
   "trigger": "schedule",
   "schedule": "daily",
-  "run_url": "https://github.com/dhofaracademia/dhofar-agro-eco-observatory/actions/runs/48109979900",
+  "run_url": "https://github.com/dhofaracademia/dhofar-agro-eco-observatory/actions/runs/48380410126",
   "candidate_count": 4,
-  "last_success_at": "2026-12-06T14:27:15.629890+00:00",
-  "observation_date": "2026-12-05",
-  "release_id": "20261206T142718Z-7ca5b619",
-  "checked_scene_fingerprint": "4b6e3d055b20d03bb80ade02617d0f61773733203f6352cedb564cf902d08dfe"
+  "last_success_at": "2026-12-09T18:59:34.344204+00:00",
+  "observation_date": "2026-12-08",
+  "release_id": "20261209T185936Z-41967e6d",
+  "checked_scene_fingerprint": "c23fe29c9aa822f32723b11d37ca9e122844fead97df4685376b6717788e39e6"
 }

@@ -1,6 +1,6 @@
 {
   "version": "0.4.8-post29-residuals",
-  "generated_at": "2026-12-06T14:27:51.122182+00:00",
+  "generated_at": "2026-12-09T19:00:08.463715+00:00",
   "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3 + SCIENCE_LOCKS_v0.4_evaluator_endorsement.md + SCIENCE_LOCKS_v0.4_aou_temporal_ledger.md + SCIENCE_LOCKS_v0.4_evaluator_deep_recheck.md",
   "status": "expert_v1_provisional",
   "product_stamp": "provisional_satellite_analytical_service",
@@ -10,11 +10,11 @@
   "mountain_apply": false,
   "action_auto_assign": false,
   "writes_to_app_public": true,
-  "run_id": "20261206T142718Z-7ca5b619",
-  "release_id": "20261206T142718Z-7ca5b619",
+  "run_id": "20261209T185936Z-41967e6d",
+  "release_id": "20261209T185936Z-41967e6d",
   "input_refs": {
-    "aou_registry": "/tmp/dhofar-refresh-jp__as1v/data/monitor_aou_stage_20261206T142718Z-7ca5b619_wulyjv_1/aou/aou_registry.json",
-    "aou_observations": "/tmp/dhofar-refresh-jp__as1v/data/monitor_aou_stage_20261206T142718Z-7ca5b619_wulyjv_1/aou/aou_observations.json"
+    "aou_registry": "/tmp/dhofar-refresh-p793vrru/data/monitor_aou_stage_20261209T185936Z-41967e6d_jl4nqphi/aou/aou_registry.json",
+    "aou_observations": "/tmp/dhofar-refresh-p793vrru/data/monitor_aou_stage_20261209T185936Z-41967e6d_jl4nqphi/aou/aou_observations.json"
   },
   "honesty_en": "Offline decision scaffolds for Najd agriculture AOUs only. Suitability \u2260 Confidence \u2260 data_quality_confidence. Not ecological certainty. No mountain UI. Action ladder manual only.",
   "schema_ref": "docs/spec_0.4/suitability_components.schema.json",
@@ -26,7 +26,7 @@
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
       "suitability_score": 61.36,
-      "suitability_summary_label": "components_only",
+      "suitability_summary_label": "demoted_unassessable_or_retained",
       "suitability_components": {
         "moisture_proxy": 0.5055,
         "vigor_proxy": 0.6991,
@@ -92,28 +92,29 @@
       "evidence_level": "satellite_only",
       "product_stamp": "provisional_satellite_analytical_service",
       "najd_model_validation": "not_validated",
-      "assessability": "assessable",
-      "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000001|2026-12-05|20261206T142718Z-7ca5b619",
+      "assessability": "unassessable",
+      "observation_role": "retained_last_good",
+      "aggregate_id": "AOU-NJ-000001|2026-12-05|20261209T185936Z-41967e6d",
       "persistence_feature": 0.8076923076923077,
       "n_dates_above_bare": 21,
-      "valid_area_fraction": 0.9999999012547719,
+      "valid_area_fraction": null,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
-      "discovery_action": null
+      "discovery_action": null,
+      "decision_role": "retained_or_unassessable"
     },
     {
       "aou_id": "AOU-NJ-000002",
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
-      "suitability_score": 68.28,
+      "suitability_score": 77.7,
       "suitability_summary_label": "components_only",
       "suitability_components": {
-        "moisture_proxy": 0.7412,
-        "vigor_proxy": 0.7464,
-        "phenology_fit": 0.9583,
+        "moisture_proxy": 0.83,
+        "vigor_proxy": 0.83,
+        "phenology_fit": 0.96,
         "terrain_constraint": 1.0,
-        "agricultural_probability_norm": 0.3733
+        "agricultural_probability_norm": 0.5557
       },
       "weights_used": {
         "agricultural_probability": 0.35,
@@ -131,8 +132,8 @@
       },
       "cite_slots": {
         "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
-        "observation_date": "2026-12-05",
-        "product_id": "S2A_MSIL2A_20261205T065311_R020_T39QYA_20261205T114419",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
         "tile": "39QYA",
         "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
       },
@@ -144,14 +145,14 @@
       "mountain_apply": false,
       "action_auto_assign": false,
       "why_this_site": {
-        "headline": "AOU-NJ-000002: provisional agriculture_aou suitability 68.3/100 (higher relative among components; ag_probability_norm=0.37) \u2014 expert_v1_provisional, not operational truth",
+        "headline": "AOU-NJ-000002: provisional agriculture_aou suitability 77.7/100 (higher relative among components; ag_probability_norm=0.56) \u2014 expert_v1_provisional, not operational truth",
         "drivers": [
-          "Agricultural probability (norm) available: 0.37 (weight 0.35).",
-          "Moisture proxy from inverse water_stress (NDMI-based): 0.74 \u2014 not soil moisture %.",
-          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.75 \u2014 not fertilizer diagnosis.",
+          "Agricultural probability (norm) available: 0.56 (weight 0.35).",
+          "Moisture proxy from inverse water_stress (NDMI-based): 0.83 \u2014 not soil moisture %.",
+          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.83 \u2014 not fertilizer diagnosis.",
           "Phenology / NDVI persistence fit: 0.96.",
           "Geometry gate (area \u2265 2 ha): 1.00.",
-          "Weighted suitability_score=68.3 shown as components_only (Suitability \u2260 Confidence)."
+          "Weighted suitability_score=77.7 shown as components_only (Suitability \u2260 Confidence)."
         ],
         "cautions": [
           "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
@@ -165,7 +166,8 @@
           "Evidence gap: no_historical_seasons",
           "Evidence gap: no_prior_iou",
           "Evidence gap: no_post_khareef_clear",
-          "Evidence gap: no_mpi_curve"
+          "Evidence gap: no_mpi_curve",
+          "Evidence gap: low_data_quality"
         ],
         "recommended_next_step": "Satellite decision: continue monitoring. A field visit is not required to use this output; optional additional field verification is last-resort only.",
         "action_ladder_suggestion": null
@@ -175,10 +177,10 @@
       "najd_model_validation": "not_validated",
       "assessability": "assessable",
       "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000002|2026-12-05|20261206T142718Z-7ca5b619",
-      "persistence_feature": 0.9583333333333334,
-      "n_dates_above_bare": 23,
-      "valid_area_fraction": 0.9999999624376247,
+      "aggregate_id": "AOU-NJ-000002|2026-12-08|20261209T185936Z-41967e6d",
+      "persistence_feature": 0.96,
+      "n_dates_above_bare": 24,
+      "valid_area_fraction": 0.33361533357664125,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
       "discovery_action": null
@@ -187,14 +189,14 @@
       "aou_id": "AOU-NJ-000003",
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
-      "suitability_score": 71.97,
+      "suitability_score": 72.83,
       "suitability_summary_label": "components_only",
       "suitability_components": {
-        "moisture_proxy": 0.7324,
-        "vigor_proxy": 0.732,
+        "moisture_proxy": 0.7333,
+        "vigor_proxy": 0.7352,
         "phenology_fit": 1.0,
         "terrain_constraint": 1.0,
-        "agricultural_probability_norm": 0.467
+        "agricultural_probability_norm": 0.4892
       },
       "weights_used": {
         "agricultural_probability": 0.35,
@@ -212,8 +214,8 @@
       },
       "cite_slots": {
         "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
-        "observation_date": "2026-12-05",
-        "product_id": "S2A_MSIL2A_20261205T065311_R020_T39QYA_20261205T114419",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
         "tile": "39QYA",
         "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
       },
@@ -225,14 +227,14 @@
       "mountain_apply": false,
       "action_auto_assign": false,
       "why_this_site": {
-        "headline": "AOU-NJ-000003: provisional agriculture_aou suitability 72.0/100 (higher relative among components; ag_probability_norm=0.47) \u2014 expert_v1_provisional, not operational truth",
+        "headline": "AOU-NJ-000003: provisional agriculture_aou suitability 72.8/100 (higher relative among components; ag_probability_norm=0.49) \u2014 expert_v1_provisional, not operational truth",
         "drivers": [
-          "Agricultural probability (norm) available: 0.47 (weight 0.35).",
+          "Agricultural probability (norm) available: 0.49 (weight 0.35).",
           "Moisture proxy from inverse water_stress (NDMI-based): 0.73 \u2014 not soil moisture %.",
-          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.73 \u2014 not fertilizer diagnosis.",
+          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.74 \u2014 not fertilizer diagnosis.",
           "Phenology / NDVI persistence fit: 1.00.",
           "Geometry gate (area \u2265 2 ha): 1.00.",
-          "Weighted suitability_score=72.0 shown as components_only (Suitability \u2260 Confidence)."
+          "Weighted suitability_score=72.8 shown as components_only (Suitability \u2260 Confidence)."
         ],
         "cautions": [
           "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
@@ -256,10 +258,10 @@
       "najd_model_validation": "not_validated",
       "assessability": "assessable",
       "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000003|2026-12-05|20261206T142718Z-7ca5b619",
+      "aggregate_id": "AOU-NJ-000003|2026-12-08|20261209T185936Z-41967e6d",
       "persistence_feature": 1.0,
-      "n_dates_above_bare": 24,
-      "valid_area_fraction": 0.9999999498409037,
+      "n_dates_above_bare": 25,
+      "valid_area_fraction": 0.9977038123360021,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
       "discovery_action": null
@@ -268,14 +270,14 @@
       "aou_id": "AOU-NJ-000004",
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
-      "suitability_score": 35.21,
+      "suitability_score": 36.4,
       "suitability_summary_label": "components_only",
       "suitability_components": {
-        "moisture_proxy": 0.3487,
-        "vigor_proxy": 0.34,
-        "phenology_fit": 0.4333,
+        "moisture_proxy": 0.34,
+        "vigor_proxy": 0.3493,
+        "phenology_fit": 0.4516,
         "terrain_constraint": 1.0,
-        "agricultural_probability_norm": 0.129
+        "agricultural_probability_norm": 0.1508
       },
       "weights_used": {
         "agricultural_probability": 0.35,
@@ -293,8 +295,8 @@
       },
       "cite_slots": {
         "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
-        "observation_date": "2026-12-05",
-        "product_id": "S2A_MSIL2A_20261205T065311_R020_T39QYA_20261205T114419",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
         "tile": "39QYA",
         "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
       },
@@ -306,14 +308,14 @@
       "mountain_apply": false,
       "action_auto_assign": false,
       "why_this_site": {
-        "headline": "AOU-NJ-000004: provisional agriculture_aou suitability 35.2/100 (lower relative among components; ag_probability_norm=0.13) \u2014 expert_v1_provisional, not operational truth",
+        "headline": "AOU-NJ-000004: provisional agriculture_aou suitability 36.4/100 (lower relative among components; ag_probability_norm=0.15) \u2014 expert_v1_provisional, not operational truth",
         "drivers": [
-          "Agricultural probability (norm) available: 0.13 (weight 0.35).",
-          "Moisture proxy from inverse water_stress (NDMI-based): 0.35 \u2014 not soil moisture %.",
-          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.34 \u2014 not fertilizer diagnosis.",
-          "Phenology / NDVI persistence fit: 0.43.",
+          "Agricultural probability (norm) available: 0.15 (weight 0.35).",
+          "Moisture proxy from inverse water_stress (NDMI-based): 0.34 \u2014 not soil moisture %.",
+          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.35 \u2014 not fertilizer diagnosis.",
+          "Phenology / NDVI persistence fit: 0.45.",
           "Geometry gate (area \u2265 2 ha): 1.00.",
-          "Weighted suitability_score=35.2 shown as components_only (Suitability \u2260 Confidence)."
+          "Weighted suitability_score=36.4 shown as components_only (Suitability \u2260 Confidence)."
         ],
         "cautions": [
           "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
@@ -337,10 +339,10 @@
       "najd_model_validation": "not_validated",
       "assessability": "assessable",
       "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000004|2026-12-05|20261206T142718Z-7ca5b619",
-      "persistence_feature": 0.43333333333333335,
-      "n_dates_above_bare": 13,
-      "valid_area_fraction": 0.9999999891083816,
+      "aggregate_id": "AOU-NJ-000004|2026-12-08|20261209T185936Z-41967e6d",
+      "persistence_feature": 0.45161290322580644,
+      "n_dates_above_bare": 14,
+      "valid_area_fraction": 0.9727162014542261,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
       "discovery_action": null
@@ -349,14 +351,14 @@
       "aou_id": "AOU-NJ-000005",
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
-      "suitability_score": 61.29,
+      "suitability_score": 63.41,
       "suitability_summary_label": "components_only",
       "suitability_components": {
         "moisture_proxy": 0.59,
-        "vigor_proxy": 0.6344,
-        "phenology_fit": 0.9667,
+        "vigor_proxy": 0.6586,
+        "phenology_fit": 0.9677,
         "terrain_constraint": 1.0,
-        "agricultural_probability_norm": 0.2978
+        "agricultural_probability_norm": 0.3438
       },
       "weights_used": {
         "agricultural_probability": 0.35,
@@ -374,8 +376,8 @@
       },
       "cite_slots": {
         "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
-        "observation_date": "2026-12-05",
-        "product_id": "S2A_MSIL2A_20261205T065311_R020_T39QYA_20261205T114419",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
         "tile": "39QYA",
         "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
       },
@@ -387,14 +389,14 @@
       "mountain_apply": false,
       "action_auto_assign": false,
       "why_this_site": {
-        "headline": "AOU-NJ-000005: provisional agriculture_aou suitability 61.3/100 (higher relative among components; ag_probability_norm=0.30) \u2014 expert_v1_provisional, not operational truth",
+        "headline": "AOU-NJ-000005: provisional agriculture_aou suitability 63.4/100 (higher relative among components; ag_probability_norm=0.34) \u2014 expert_v1_provisional, not operational truth",
         "drivers": [
-          "Agricultural probability (norm) available: 0.30 (weight 0.35).",
+          "Agricultural probability (norm) available: 0.34 (weight 0.35).",
           "Moisture proxy from inverse water_stress (NDMI-based): 0.59 \u2014 not soil moisture %.",
-          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.63 \u2014 not fertilizer diagnosis.",
+          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.66 \u2014 not fertilizer diagnosis.",
           "Phenology / NDVI persistence fit: 0.97.",
           "Geometry gate (area \u2265 2 ha): 1.00.",
-          "Weighted suitability_score=61.3 shown as components_only (Suitability \u2260 Confidence)."
+          "Weighted suitability_score=63.4 shown as components_only (Suitability \u2260 Confidence)."
         ],
         "cautions": [
           "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
@@ -418,10 +420,10 @@
       "najd_model_validation": "not_validated",
       "assessability": "assessable",
       "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000005|2026-12-05|20261206T142718Z-7ca5b619",
-      "persistence_feature": 0.9666666666666667,
-      "n_dates_above_bare": 29,
-      "valid_area_fraction": 0.9999998957977093,
+      "aggregate_id": "AOU-NJ-000005|2026-12-08|20261209T185936Z-41967e6d",
+      "persistence_feature": 0.967741935483871,
+      "n_dates_above_bare": 30,
+      "valid_area_fraction": 0.9913072801209922,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
       "discovery_action": null
@@ -430,14 +432,14 @@
       "aou_id": "AOU-NJ-000006",
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
-      "suitability_score": 63.99,
+      "suitability_score": 65.19,
       "suitability_summary_label": "components_only",
       "suitability_components": {
-        "moisture_proxy": 0.7074,
-        "vigor_proxy": 0.71,
-        "phenology_fit": 0.9333,
+        "moisture_proxy": 0.71,
+        "vigor_proxy": 0.716,
+        "phenology_fit": 0.9355,
         "terrain_constraint": 1.0,
-        "agricultural_probability_norm": 0.3004
+        "agricultural_probability_norm": 0.3288
       },
       "weights_used": {
         "agricultural_probability": 0.35,
@@ -455,8 +457,8 @@
       },
       "cite_slots": {
         "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
-        "observation_date": "2026-12-05",
-        "product_id": "S2A_MSIL2A_20261205T065311_R020_T39QYA_20261205T114419",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
         "tile": "39QYA",
         "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
       },
@@ -468,14 +470,14 @@
       "mountain_apply": false,
       "action_auto_assign": false,
       "why_this_site": {
-        "headline": "AOU-NJ-000006: provisional agriculture_aou suitability 64.0/100 (higher relative among components; ag_probability_norm=0.30) \u2014 expert_v1_provisional, not operational truth",
+        "headline": "AOU-NJ-000006: provisional agriculture_aou suitability 65.2/100 (higher relative among components; ag_probability_norm=0.33) \u2014 expert_v1_provisional, not operational truth",
         "drivers": [
-          "Agricultural probability (norm) available: 0.30 (weight 0.35).",
+          "Agricultural probability (norm) available: 0.33 (weight 0.35).",
           "Moisture proxy from inverse water_stress (NDMI-based): 0.71 \u2014 not soil moisture %.",
-          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.71 \u2014 not fertilizer diagnosis.",
-          "Phenology / NDVI persistence fit: 0.93.",
+          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.72 \u2014 not fertilizer diagnosis.",
+          "Phenology / NDVI persistence fit: 0.94.",
           "Geometry gate (area \u2265 2 ha): 1.00.",
-          "Weighted suitability_score=64.0 shown as components_only (Suitability \u2260 Confidence)."
+          "Weighted suitability_score=65.2 shown as components_only (Suitability \u2260 Confidence)."
         ],
         "cautions": [
           "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
@@ -499,9 +501,9 @@
       "najd_model_validation": "not_validated",
       "assessability": "assessable",
       "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000006|2026-12-05|20261206T142718Z-7ca5b619",
-      "persistence_feature": 0.9333333333333333,
-      "n_dates_above_bare": 28,
+      "aggregate_id": "AOU-NJ-000006|2026-12-08|20261209T185936Z-41967e6d",
+      "persistence_feature": 0.9354838709677419,
+      "n_dates_above_bare": 29,
       "valid_area_fraction": 0.9999999481955474,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
@@ -511,14 +513,14 @@
       "aou_id": "AOU-NJ-000007",
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
-      "suitability_score": 43.44,
+      "suitability_score": 44.36,
       "suitability_summary_label": "components_only",
       "suitability_components": {
-        "moisture_proxy": 0.3488,
-        "vigor_proxy": 0.3628,
-        "phenology_fit": 0.6552,
+        "moisture_proxy": 0.3423,
+        "vigor_proxy": 0.3706,
+        "phenology_fit": 0.6667,
         "terrain_constraint": 1.0,
-        "agricultural_probability_norm": 0.2242
+        "agricultural_probability_norm": 0.2423
       },
       "weights_used": {
         "agricultural_probability": 0.35,
@@ -536,8 +538,8 @@
       },
       "cite_slots": {
         "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
-        "observation_date": "2026-12-05",
-        "product_id": "S2A_MSIL2A_20261205T065311_R020_T39QYA_20261205T114419",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
         "tile": "39QYA",
         "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
       },
@@ -549,14 +551,14 @@
       "mountain_apply": false,
       "action_auto_assign": false,
       "why_this_site": {
-        "headline": "AOU-NJ-000007: provisional agriculture_aou suitability 43.4/100 (moderate relative among components; ag_probability_norm=0.22) \u2014 expert_v1_provisional, not operational truth",
+        "headline": "AOU-NJ-000007: provisional agriculture_aou suitability 44.4/100 (moderate relative among components; ag_probability_norm=0.24) \u2014 expert_v1_provisional, not operational truth",
         "drivers": [
-          "Agricultural probability (norm) available: 0.22 (weight 0.35).",
-          "Moisture proxy from inverse water_stress (NDMI-based): 0.35 \u2014 not soil moisture %.",
-          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.36 \u2014 not fertilizer diagnosis.",
-          "Phenology / NDVI persistence fit: 0.66.",
+          "Agricultural probability (norm) available: 0.24 (weight 0.35).",
+          "Moisture proxy from inverse water_stress (NDMI-based): 0.34 \u2014 not soil moisture %.",
+          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.37 \u2014 not fertilizer diagnosis.",
+          "Phenology / NDVI persistence fit: 0.67.",
           "Geometry gate (area \u2265 2 ha): 1.00.",
-          "Weighted suitability_score=43.4 shown as components_only (Suitability \u2260 Confidence)."
+          "Weighted suitability_score=44.4 shown as components_only (Suitability \u2260 Confidence)."
         ],
         "cautions": [
           "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
@@ -580,9 +582,9 @@
       "najd_model_validation": "not_validated",
       "assessability": "assessable",
       "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000007|2026-12-05|20261206T142718Z-7ca5b619",
-      "persistence_feature": 0.6551724137931034,
-      "n_dates_above_bare": 19,
+      "aggregate_id": "AOU-NJ-000007|2026-12-08|20261209T185936Z-41967e6d",
+      "persistence_feature": 0.6666666666666666,
+      "n_dates_above_bare": 20,
       "valid_area_fraction": 0.9999999892424526,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
@@ -593,7 +595,7 @@
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
       "suitability_score": 63.72,
-      "suitability_summary_label": "components_only",
+      "suitability_summary_label": "demoted_unassessable_or_retained",
       "suitability_components": {
         "moisture_proxy": 0.6002,
         "vigor_proxy": 0.6171,
@@ -659,28 +661,29 @@
       "evidence_level": "satellite_only",
       "product_stamp": "provisional_satellite_analytical_service",
       "najd_model_validation": "not_validated",
-      "assessability": "assessable",
-      "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000008|2026-12-05|20261206T142718Z-7ca5b619",
+      "assessability": "unassessable",
+      "observation_role": "retained_last_good",
+      "aggregate_id": "AOU-NJ-000008|2026-12-05|20261209T185936Z-41967e6d",
       "persistence_feature": 0.9166666666666666,
       "n_dates_above_bare": 22,
-      "valid_area_fraction": 0.9999998994031696,
+      "valid_area_fraction": null,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
-      "discovery_action": null
+      "discovery_action": null,
+      "decision_role": "retained_or_unassessable"
     },
     {
       "aou_id": "AOU-NJ-000009",
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
-      "suitability_score": 73.53,
+      "suitability_score": 64.45,
       "suitability_summary_label": "components_only",
       "suitability_components": {
-        "moisture_proxy": 0.7711,
-        "vigor_proxy": 0.8437,
+        "moisture_proxy": 0.6161,
+        "vigor_proxy": 0.688,
         "phenology_fit": 1.0,
         "terrain_constraint": 1.0,
-        "agricultural_probability_norm": 0.4312
+        "agricultural_probability_norm": 0.3271
       },
       "weights_used": {
         "agricultural_probability": 0.35,
@@ -698,8 +701,8 @@
       },
       "cite_slots": {
         "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
-        "observation_date": "2026-12-05",
-        "product_id": "S2A_MSIL2A_20261205T065311_R020_T39QYA_20261205T114419",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
         "tile": "39QYA",
         "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
       },
@@ -711,14 +714,14 @@
       "mountain_apply": false,
       "action_auto_assign": false,
       "why_this_site": {
-        "headline": "AOU-NJ-000009: provisional agriculture_aou suitability 73.5/100 (higher relative among components; ag_probability_norm=0.43) \u2014 expert_v1_provisional, not operational truth",
+        "headline": "AOU-NJ-000009: provisional agriculture_aou suitability 64.5/100 (higher relative among components; ag_probability_norm=0.33) \u2014 expert_v1_provisional, not operational truth",
         "drivers": [
-          "Agricultural probability (norm) available: 0.43 (weight 0.35).",
-          "Moisture proxy from inverse water_stress (NDMI-based): 0.77 \u2014 not soil moisture %.",
-          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.84 \u2014 not fertilizer diagnosis.",
+          "Agricultural probability (norm) available: 0.33 (weight 0.35).",
+          "Moisture proxy from inverse water_stress (NDMI-based): 0.62 \u2014 not soil moisture %.",
+          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.69 \u2014 not fertilizer diagnosis.",
           "Phenology / NDVI persistence fit: 1.00.",
           "Geometry gate (area \u2265 2 ha): 1.00.",
-          "Weighted suitability_score=73.5 shown as components_only (Suitability \u2260 Confidence)."
+          "Weighted suitability_score=64.5 shown as components_only (Suitability \u2260 Confidence)."
         ],
         "cautions": [
           "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
@@ -742,9 +745,9 @@
       "najd_model_validation": "not_validated",
       "assessability": "assessable",
       "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000009|2026-12-05|20261206T142718Z-7ca5b619",
+      "aggregate_id": "AOU-NJ-000009|2026-12-08|20261209T185936Z-41967e6d",
       "persistence_feature": 1.0,
-      "n_dates_above_bare": 24,
+      "n_dates_above_bare": 25,
       "valid_area_fraction": 0.9999998976228828,
       "biotic_status": "not_flagged",
       "discovery_status": "established",
@@ -754,14 +757,95 @@
       "aou_id": "AOU-NJ-000010",
       "suitability_domain": "agriculture_aou",
       "status": "expert_v1_provisional",
-      "suitability_score": 76.53,
+      "suitability_score": 83.77,
+      "suitability_summary_label": "components_only",
+      "suitability_components": {
+        "moisture_proxy": 0.83,
+        "vigor_proxy": 0.83,
+        "phenology_fit": 1.0,
+        "terrain_constraint": 1.0,
+        "agricultural_probability_norm": 0.7063
+      },
+      "weights_used": {
+        "agricultural_probability": 0.35,
+        "ndvi_persistence": 0.2,
+        "inverse_vigor_stress": 0.2,
+        "inverse_water_stress": 0.15,
+        "geometry_stability": 0.1
+      },
+      "weights_nominal": {
+        "agricultural_probability": 0.35,
+        "ndvi_persistence": 0.2,
+        "inverse_vigor_stress": 0.2,
+        "inverse_water_stress": 0.15,
+        "geometry_stability": 0.1
+      },
+      "cite_slots": {
+        "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
+        "tile": "39QYA",
+        "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
+      },
+      "honesty_note_en": "Provisional agriculture_aou suitability (expert_v1). Suitability \u2260 Confidence \u2260 data_quality_confidence \u2014 never merge. Moisture/vigor terms are NDMI/NDVI stress proxies, not plot soil moisture %. Not applied to mountain cells. No action auto-assign.",
+      "honesty_note_ar": "\u0645\u0644\u0627\u0621\u0645\u0629 \u0632\u0631\u0627\u0639\u064a\u0629 \u0645\u0624\u0642\u062a\u0629 \u0644\u0648\u062d\u062f\u0627\u062a \u0627\u0644\u0631\u0635\u062f (\u062e\u0628\u064a\u0631 v1). \u0627\u0644\u0645\u0644\u0627\u0621\u0645\u0629 \u2260 \u0627\u0644\u062b\u0642\u0629 \u2260 \u062b\u0642\u0629 \u062c\u0648\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u2014 \u0644\u0627 \u062a\u064f\u062f\u0645\u064e\u062c. Proxies \u0627\u0644\u0631\u0637\u0648\u0628\u0629/\u0627\u0644\u062d\u064a\u0648\u064a\u0629 \u0645\u0646 NDMI/NDVI \u0648\u0644\u064a\u0633\u062a \u0631\u0637\u0648\u0628\u0629 \u062a\u0631\u0628\u0629 %. \u0644\u0627 \u062a\u064f\u0637\u0628\u0651\u064e\u0642 \u0639\u0644\u0649 \u062e\u0644\u0627\u064a\u0627 \u0627\u0644\u062c\u0628\u0627\u0644. \u0644\u0627 \u062a\u0639\u064a\u064a\u0646 \u0625\u062c\u0631\u0627\u0621 \u062a\u0644\u0642\u0627\u0626\u064a.",
+      "suitability_neq_confidence_note_en": "Suitability \u2260 Confidence \u2014 these scores are never merged into one misleading number.",
+      "suitability_neq_confidence_note_ar": "\u0627\u0644\u0645\u0644\u0627\u0621\u0645\u0629 \u2260 \u0627\u0644\u062b\u0642\u0629 \u2014 \u0644\u0627 \u062a\u064f\u062f\u0645\u064e\u062c \u0627\u0644\u062f\u0631\u062c\u062a\u0627\u0646 \u0641\u064a \u0631\u0642\u0645 \u0648\u0627\u062d\u062f \u0645\u0636\u0644\u0651\u0644.",
+      "never_merge_with_confidence": true,
+      "mountain_apply": false,
+      "action_auto_assign": false,
+      "why_this_site": {
+        "headline": "AOU-NJ-000010: provisional agriculture_aou suitability 83.8/100 (higher relative among components; ag_probability_norm=0.71) \u2014 expert_v1_provisional, not operational truth",
+        "drivers": [
+          "Agricultural probability (norm) available: 0.71 (weight 0.35).",
+          "Moisture proxy from inverse water_stress (NDMI-based): 0.83 \u2014 not soil moisture %.",
+          "Vigor proxy from inverse vigor_stress (NDVI-based): 0.83 \u2014 not fertilizer diagnosis.",
+          "Phenology / NDVI persistence fit: 1.00.",
+          "Geometry gate (area \u2265 2 ha): 1.00.",
+          "Weighted suitability_score=83.8 shown as components_only (Suitability \u2260 Confidence)."
+        ],
+        "cautions": [
+          "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
+          "Do not merge with Confidence or data_quality_confidence.",
+          "Mountain cells: mountain_apply=false \u2014 these weights must not be used.",
+          "action_ladder_suggestion remains null (manual enum only).",
+          "NDRE unavailable on this AOU observation.",
+          "No prior IoU (new or unmatched ID) \u2014 geometry gate (area \u2265 2 ha) only; not temporal stability / geometry stability.",
+          "Evidence gap: no_ndre",
+          "Evidence gap: no_field_visit",
+          "Evidence gap: no_historical_seasons",
+          "Evidence gap: no_prior_iou",
+          "Evidence gap: no_post_khareef_clear",
+          "Evidence gap: no_mpi_curve"
+        ],
+        "recommended_next_step": "Satellite decision: continue monitoring. A field visit is not required to use this output; optional additional field verification is last-resort only.",
+        "action_ladder_suggestion": null
+      },
+      "evidence_level": "satellite_only",
+      "product_stamp": "provisional_satellite_analytical_service",
+      "najd_model_validation": "not_validated",
+      "assessability": "assessable",
+      "observation_role": "current_observation",
+      "aggregate_id": "AOU-NJ-000010|2026-12-08|20261209T185936Z-41967e6d",
+      "persistence_feature": 1.0,
+      "n_dates_above_bare": 5,
+      "valid_area_fraction": 1.0,
+      "biotic_status": "not_flagged",
+      "discovery_status": "established",
+      "discovery_action": "mint"
+    },
+    {
+      "aou_id": "AOU-NJ-000011",
+      "suitability_domain": "agriculture_aou",
+      "status": "expert_v1_provisional",
+      "suitability_score": 77.01,
       "suitability_summary_label": "demoted_provisional_new",
       "suitability_components": {
         "moisture_proxy": 0.82,
         "vigor_proxy": 0.82,
         "phenology_fit": null,
         "terrain_constraint": 1.0,
-        "agricultural_probability_norm": 0.6435
+        "agricultural_probability_norm": 0.6545
       },
       "weights_used": {
         "agricultural_probability": 0.4375,
@@ -779,8 +863,8 @@
       },
       "cite_slots": {
         "formula_ref": "SCIENCE_LOCKS_v0.4_phase1_2.md\u00a7Phase3",
-        "observation_date": "2026-12-05",
-        "product_id": "S2A_MSIL2A_20261205T065311_R020_T39QYA_20261205T114419",
+        "observation_date": "2026-12-08",
+        "product_id": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
         "tile": "39QYA",
         "source": "Copernicus Sentinel-2 L2A (ESA) via Microsoft Planetary Computer"
       },
@@ -792,13 +876,13 @@
       "mountain_apply": false,
       "action_auto_assign": false,
       "why_this_site": {
-        "headline": "AOU-NJ-000010: provisional agriculture_aou suitability 76.5/100 (higher relative among components; ag_probability_norm=0.64) \u2014 expert_v1_provisional, not operational truth",
+        "headline": "AOU-NJ-000011: provisional agriculture_aou suitability 77.0/100 (higher relative among components; ag_probability_norm=0.65) \u2014 expert_v1_provisional, not operational truth",
         "drivers": [
-          "Agricultural probability (norm) available: 0.64 (weight 0.35).",
+          "Agricultural probability (norm) available: 0.65 (weight 0.35).",
           "Moisture proxy from inverse water_stress (NDMI-based): 0.82 \u2014 not soil moisture %.",
           "Vigor proxy from inverse vigor_stress (NDVI-based): 0.82 \u2014 not fertilizer diagnosis.",
           "Geometry gate (area \u2265 2 ha): 1.00.",
-          "Weighted suitability_score=76.5 shown as components_only (Suitability \u2260 Confidence)."
+          "Weighted suitability_score=77.0 shown as components_only (Suitability \u2260 Confidence)."
         ],
         "cautions": [
           "expert_v1_provisional \u2014 Agrofostery weight locks; not field-validated operational truth.",
@@ -815,7 +899,8 @@
           "Evidence gap: no_prior_iou",
           "Evidence gap: no_post_khareef_clear",
           "Evidence gap: no_mpi_curve",
-          "Evidence gap: window_series_stub_only"
+          "Evidence gap: window_series_stub_only",
+          "Evidence gap: low_data_quality"
         ],
         "recommended_next_step": "Satellite decision: continue monitoring. A field visit is not required to use this output; optional additional field verification is last-resort only.",
         "action_ladder_suggestion": "defer_insufficient_evidence"
@@ -825,10 +910,10 @@
       "najd_model_validation": "not_validated",
       "assessability": "assessable",
       "observation_role": "current_observation",
-      "aggregate_id": "AOU-NJ-000010|2026-12-05|20261206T142718Z-7ca5b619",
+      "aggregate_id": "AOU-NJ-000011|2026-12-08|20261209T185936Z-41967e6d",
       "persistence_feature": null,
       "n_dates_above_bare": 0,
-      "valid_area_fraction": 1.0,
+      "valid_area_fraction": 0.3392,
       "biotic_status": "unknown",
       "discovery_status": "provisional_new",
       "discovery_action": "mint",
