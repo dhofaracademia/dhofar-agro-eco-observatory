@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/language-shells.mjs && node scripts/feeds.mjs",
+    "build": "tsc -b && vite build && node scripts/language-shells.mjs && node scripts/feeds.mjs && node scripts/offline.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

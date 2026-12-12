@@ -1,0 +1,16 @@
+{
+  "ar": {
+    "save": "حفظ نسخة للبحث دون اتصال",
+    "saving": "جارٍ حفظ البيانات…",
+    "ready": "حُفظت بيانات البحث على هذا الجهاز.",
+    "offline": "أنت دون اتصال. تظهر آخر نسخة محفوظة، وقد تغيب خلفية الخريطة. يمكنك البحث بالإحداثيات.",
+    "error": "تعذّر الحفظ. تحقّق من الاتصال والمساحة المتاحة ثم أعد المحاولة."
+  },
+  "en": {
+    "save": "Save for offline lookup",
+    "saving": "Saving data…",
+    "ready": "Lookup data saved on this device.",
+    "offline": "Offline. Using the saved edition. Map tiles may be missing, but coordinate lookup still works.",
+    "error": "Could not save. Check your connection and available storage, then retry."
+  }
+}
