@@ -68,3 +68,35 @@ for (const locale of ['ar', 'en']) {
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBeTruthy();
   });
 }
+
+test('home to regional comparison survives language change and reload', async ({ page }, info) => {
+  await page.route('**/data/regions/observations.json', r => r.fulfill({ json: fixture }));
+  await page.goto('/ar');
+  await expect(page.getByRole('link', { name: 'جبال القرا' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await page.screenshot({ path: info.outputPath('home-ar.png') });
+  await page.getByRole('link', { name: 'جبال القرا' }).click();
+  const controls = page.getByRole('combobox');
+  await expect(controls.first()).toHaveValue('qara');
+  await controls.nth(1).selectOption('change');
+  await expect(page.getByText('زاد الاخضرار', { exact: false })).toBeVisible();
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page.getByText('Greenness increased', { exact: false })).toBeVisible();
+  await page.reload();
+  await expect(controls.first()).toHaveValue('qara');
+  await expect(controls.nth(1)).toHaveValue('change');
+  await page.getByText('Agricultural samples and restoration site maps').click();
+  await expect(page.locator('.leaflet-container')).toHaveCount(2);
+});
+
+test('missing comparison and unavailable status leave latest data usable', async ({ page }) => {
+  const regions = fixture.regions.map((r: any) => ({ ...r, previous_date: null }));
+  await page.route('**/data/regions/observations.json', r => r.fulfill({ json: { ...fixture, regions } }));
+  await page.route('**/data/regions/status.json', r => r.abort());
+  await page.goto('/en/map?region=najd&view=change');
+  await expect(page.getByText(/No comparable observations/)).toBeVisible();
+  await expect(page.getByText(/Update status is unavailable/)).toBeVisible();
+  await page.getByRole('button', { name: 'Show latest image' }).click();
+  await expect(page.getByText(/Moderate greenness/)).toContainText('1');
+  await expect(page.getByRole('combobox').first()).toHaveValue('najd');
+});

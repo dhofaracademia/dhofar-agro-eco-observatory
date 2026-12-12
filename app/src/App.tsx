@@ -45,7 +45,7 @@ function LocaleRoutes() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/en" replace />} />
+      <Route path="/" element={<Navigate to={navigator.language.startsWith("ar") ? "/ar" : "/en"} replace />} />
       <Route path="/:locale/*" element={<LocaleRoutes />} />
     </Routes>
   );
