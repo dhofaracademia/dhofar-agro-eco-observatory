@@ -10,12 +10,18 @@ def anomaly(current, prior):
     return (current-center)/max(1.4826*mad,.03)
 
 
-def comparison(current, prior, index):
+def comparison(current, prior, index, bounds=None):
     z = anomaly(current,prior) if current is not None else None
     change = ('insufficient' if z is None else 'greener' if z>=2
               else 'less' if z<=-2 else 'usual')
     if index=='ndvi' and change=='greener' and max(prior)<.15 and current>=.4:
         change='new_signal'
+    if bounds and change!='insufficient':
+        low,high=[anomaly(x,prior) for x in bounds]
+        if change=='new_signal' and bounds[0]<.4: change='insufficient'
+        elif change in ('greener','new_signal') and low<2: change='insufficient'
+        elif change=='less' and high>-2: change='insufficient'
+        elif change=='usual' and (low<=-2 or high>=2): change='insufficient'
     return {index+'_prior':median(prior) if len(prior)>=3 else None,
             index+'_current':current,index+'_change':change}
 
@@ -35,7 +41,10 @@ def describe(rows, month):
     result = dict(first_persistent=first_persistent([r for r in rows if r['month'] <= month]),
                   years=[int(m[:4]) for m in years], n_obs=next((r['n_obs'] for r in rows if r['month']==month),0))
     for index in ('ndvi','ndmi'):
-        result.update(comparison(now[index] if now else None,[series[m][index] for m in years],index))
+        result.update(comparison(now[index] if now else None,[series[m][index] for m in years],index,
+                                 now.get(index+'_interval90') if now else None))
+        result[index+'_interval90']=now.get(index+'_interval90') if now else None
+    result['pixel_observations']=series.get(month,{}).get('pixel_observations')
     result['change']=result['ndvi_change']
     return result
 
@@ -49,7 +58,7 @@ def monthly_anomalies(rows):
         prior = previous[key]
         item = row | {'n_prior_years': len(prior)}
         for name in ('ndvi','ndmi'):
-            item.update(comparison(row[name] if row['n_obs']>=2 else None,[p[name] for p in prior],name))
+            item.update(comparison(row[name] if row['n_obs']>=2 else None,[p[name] for p in prior],name,row.get(name+'_interval90')))
         output.append(item)
         if row['n_obs'] >= 2:
             prior.append(row)

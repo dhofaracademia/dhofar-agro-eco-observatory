@@ -113,14 +113,29 @@ def reconcile(ledger,archive):
             if r[field]!=other[field]:raise ValueError(f'{k}: {field} mismatch')
 
 
+def interval(values):
+    if len(values)<2:return None
+    rng=np.random.default_rng(20261212)
+    medians=np.median(rng.choice(values,(2000,len(values))),axis=1)
+    return np.quantile(medians,[.05,.95]).round(6).tolist()
+
+
 def aggregate(records):
     from collections import defaultdict
-    groups = defaultdict(list)
-    for d, values in records.items():
-        for key, pair in values.items():
-            groups[key,d[:7]].append((pair["ndvi"],pair["ndmi"]))
-    return [dict(id=k,month=m,n_obs=len(v),ndvi=median(p[0] for p in v),ndmi=median(p[1] for p in v))
-            for (k,m),v in sorted(groups.items())]
+    groups=defaultdict(list)
+    for day in sorted(records):
+        for key,item in records[day].items():
+            groups[key,day[:7]].append(item)
+    result=[]
+    for (key,month),items in sorted(groups.items()):
+        row=dict(id=key,month=month,n_obs=len(items),
+                 pixel_observations=sum(r['valid_pixels'] for r in items))
+        for name in ('ndvi','ndmi'):
+            values=[r[name] for r in items]
+            row[name]=median(values)
+            row[name+'_interval90']=interval(values)
+        result.append(row)
+    return result
 
 
 def year_catalog(year, fetch=requests.get):

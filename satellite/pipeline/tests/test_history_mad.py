@@ -41,6 +41,10 @@ class Baseline(unittest.TestCase):
             self.assertEqual(result['through'],'2026-12-08')
             self.assertEqual(result['units']['keep']['n_obs'],1)
 
+    def test_interval(self):
+        from engines.history import comparison
+        self.assertEqual(comparison(.6,[.1]*3,'ndvi',[.14,.8])['ndvi_change'],'insufficient')
+
     def test_guard(self):
         self.assertIsNone(anomaly(.7,[.2,.4]))
         self.assertEqual(anomaly(.2,[.2,.2,.2]),0)
