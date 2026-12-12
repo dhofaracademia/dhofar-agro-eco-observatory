@@ -8,6 +8,7 @@ for (const lang of ['ar','en']) test('mountain radar '+lang,async ({page},info)=
   await page.getByRole('button',{name:mode,exact:true}).click();
   const cards=page.getByTestId('radar');
   await expect(cards).toHaveCount(5);
+  await expect(page.getByText('no_scl_clear_claim_pending_stac',{exact:true}).first()).not.toBeVisible();
   await cards.first().locator('summary').click();
   await expect(cards.first()).toContainText('VH/VV');
   await cards.first().evaluate(e=>e.scrollIntoView({block:'center'}));

@@ -47,7 +47,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
   const change = useMemo(() => comparison(unit?.observations || []), [unit]);
   const currentRejected = feature?.properties.assessability !== 'assessable' || feature?.properties.observation_role === 'retained_last_good';
   const reason = currentRejected ? 'quality' : change.reason;
-  const label = (id: string) => t('explore.unit', { number: Number(id.split('-').at(-1)) });
+  const label = (id: string) => t('explore.unit', { number: new Intl.NumberFormat(i18n.language === 'ar' ? 'ar-OM-u-nu-arab' : 'en-GB',{useGrouping:false}).format(Number(id.split('-').at(-1))) });
   const choose = (id: string) => { onSelect(id); setPoint(null); setMessage(''); };
   const locate = (p: [number, number]) => {
     setPoint(p);
@@ -78,7 +78,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
       <form onSubmit={e => { e.preventDefault(); search(); }} className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1 basis-64">
           <label htmlFor={`${uid}-search`} className="block text-sm font-semibold">{t('explore.searchLabel')}</label>
-          <input id={`${uid}-search`} list={`${uid}-places`} value={query} onChange={e => setQuery(e.target.value)} placeholder={t('explore.placeholder')} className="mt-2 w-full rounded-xl border border-sand-300 p-3" />
+          <input dir="auto" id={`${uid}-search`} list={`${uid}-places`} value={query} onChange={e => setQuery(e.target.value)} placeholder={t('explore.placeholder')} className="mt-2 w-full rounded-xl border border-sand-300 p-3" />
           <datalist id={`${uid}-places`}>{hubs.hubs.map(h => <option key={h.id} value={i18n.language === 'ar' ? h.name_ar : h.name_en} />)}</datalist>
         </div>
         <button className="rounded-full bg-crop-700 px-5 py-3 font-semibold text-white" type="submit">{t('explore.search')}</button>
