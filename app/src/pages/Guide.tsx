@@ -1,3 +1,4 @@
+import { StaleWarning } from '../components/RadarEvidence';
 import { useEffect, useState } from 'react';
 import { COLORS } from '../lib/alertColors';
 import { publicUrl } from '../lib/publicUrl';
@@ -64,6 +65,7 @@ export default function Guide() {
             ? t('simple.mountainCompare.hold', {date: format(tracker.asof_date)})
             : t('simple.mountainCompare.check')}
         </p>
+        {tracker && <StaleWarning date={tracker.asof_date} />}
         <Link className="inline-flex min-h-11 items-center rounded-xl bg-white px-4 font-semibold text-crop-700" to={`/${locale}/map?region=qara&view=change`}>{t('simple.mountainCompare.link')}</Link>
       </section>
       <section>

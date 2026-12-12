@@ -64,6 +64,14 @@ jobs:
           path.parent.mkdir(parents=True, exist_ok=True)
           path.write_text(json.dumps(old, indent=2) + '\n')
           PYCODE
+      - name: Check independent radar (keep last good series on failure)
+        id: radar
+        continue-on-error: true
+        run: python satellite/pipeline/radar.py
+      - name: Refresh mountain calendar even without new optical scenes
+        env:
+          KHAREEF_STATUS_OUT: app/public/data/khareef
+        run: python satellite/pipeline/run_khareef_status.py
       - name: Save complete release or check status
         if: always() && !cancelled()
         run: |
@@ -78,5 +86,5 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Surface failed refresh (last-good retained)
-        if: steps.refresh.outcome == 'failure'
+        if: steps.refresh.outcome == 'failure' || steps.radar.outcome == 'failure'
         run: exit 1
