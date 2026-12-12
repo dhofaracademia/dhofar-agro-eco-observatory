@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'science/a3-v2' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'science/c3-v2' && github.event.pull_request.head.repo.full_name == github.repository)
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -61,6 +61,7 @@ jobs:
           cp -r years/dates-*/* samples/
           python satellite/pipeline/history_store.py --cache samples --export snapshots --require-complete
           python satellite/pipeline/engines/history.py snapshots/*/
+          python satellite/pipeline/reproduce.py snapshots/*/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: historical-baseline

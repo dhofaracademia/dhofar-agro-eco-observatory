@@ -129,6 +129,10 @@ def aggregate(records):
     result=[]
     for (key,month),items in sorted(groups.items()):
         row=dict(id=key,month=month,n_obs=len(items),
+                 last_date=max(d for d in records if d[:7]==month and key in records[d]),
+                 last_green_fraction=items[-1].get('green_fraction'),
+                 last_valid_pixels=items[-1].get('valid_pixels'),
+                 footprint_pixels=items[-1].get('footprint_pixels'),
                  pixel_observations=sum(r['valid_pixels'] for r in items))
         for name in ('ndvi','ndmi'):
             values=[r[name] for r in items]
