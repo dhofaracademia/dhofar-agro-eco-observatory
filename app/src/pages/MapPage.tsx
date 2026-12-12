@@ -39,19 +39,22 @@ export default function MapPage() {
   const { locale = "en" } = useParams();
   const { hubs, bbox } = hubsData;
   const analysisWindow = "analysis_window" in hubsData ? hubsData.analysis_window : null;
+  const [expanded, setExpanded] = useState(false);
   const [mode, setMode] = useState<ObservatoryMode>("agricultural");
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-sand-900">{t("map.title")}</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-sand-800/90">{t("map.blurb")}</p>
       </div>
-
-      <p className="rounded-xl border border-sand-200 bg-white p-4 text-sm leading-relaxed">{t("simple.mapHelp")} <Link className="font-semibold text-crop-700 underline" to={`/${locale}/guide`}>{t("simple.learn")}</Link></p>
-      <Link to={`/${locale}/analysis`} className="inline-block rounded-full bg-crop-700 px-5 py-3 font-semibold text-white">{t("explore.start")}</Link>
       <RegionalMap />
-      <h2 className="text-lg font-bold">{i18n.language.startsWith("ar") ? "عينات الرصد السابقة والتفاصيل المتخصصة" : "Historical monitoring samples and specialist details"}</h2>
+      <div className="flex flex-wrap gap-3 font-semibold text-crop-700">
+        <Link to={`/${locale}/analysis`} className="rounded-xl border border-crop-700 px-4 py-3">{t("explore.start")}</Link>
+        <Link to={`/${locale}/guide`} className="px-4 py-3 underline">{t("simple.learn")}</Link>
+      </div>
+      <details onToggle={e => setExpanded(e.currentTarget.open)} className="rounded-2xl border border-sand-200 bg-white p-4">
+        <summary className="cursor-pointer font-bold text-crop-700">{i18n.language.startsWith("ar") ? "خرائط العينات الزراعية ومواقع استعادة الغطاء النباتي" : "Agricultural samples and restoration site maps"}</summary>
+        {expanded && <div className="mt-4 space-y-5">
       <ObservatoryModeToggle mode={mode} onChange={setMode} />
       <KhareefCalendar />
 
@@ -143,6 +146,8 @@ export default function MapPage() {
         </div>
         </details>
       )}
+        </div>}
+      </details>
     </div>
   );
 }

@@ -8,57 +8,54 @@ export default function Home() {
   const { t, i18n } = useTranslation();
   const { locale = "en" } = useParams();
   const base = `/${locale}`;
-  const archiveNote = i18n.language?.startsWith("ar")
-    ? "صورة أرشيفية، وليست القراءة الحية."
-    : "Archive image, not the live reading.";
-
+  const ar = i18n.language.startsWith("ar");
+  const text = (a: string, e: string) => ar ? a : e;
+  const areas = [
+    ["salalah-plain", "سهل صلالة", "Salalah plain"],
+    ["qara", "جبال القرا", "Jabal Qara"],
+    ["najd", "النجد", "Najd"],
+  ];
   return (
-    <div className="space-y-10">
-      <section className="rounded-2xl bg-crop-700 p-5 text-white sm:p-8">
-        <p className="text-sm">{t("simple.noExpertise")}</p>
-        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{t("simple.startTitle")}</h1>
-        <p className="mt-2 max-w-2xl leading-relaxed">{t("simple.startIntro")}</p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link to={`${base}/map`} className="rounded-full bg-white px-5 py-3 font-semibold text-crop-700">{t("simple.startMap")}</Link>
-          <Link to={`${base}/analysis`} className="rounded-full border border-white px-5 py-3 font-semibold">{t("explore.start")}</Link>
-          <Link to={`${base}/guide`} className="rounded-full border border-white px-5 py-3 font-semibold">{t("simple.learn")}</Link>
+    <div className="space-y-6">
+      <section className="grid overflow-hidden rounded-3xl bg-crop-700 text-white md:grid-cols-[1.2fr_1fr]">
+        <div className="self-center p-6 sm:p-10">
+          <h1 className="text-3xl font-bold leading-snug sm:text-4xl">
+            {text("أين يزداد اخضرار ظفار؟", "Where is Dhofar getting greener?")}
+          </h1>
+          <p className="mt-3 leading-7 text-green-50">
+            {text("اختر منطقة لعرض آخر صورة متاحة على الخريطة، ثم قارنها بالصورة السابقة لترى أين زاد الاخضرار أو انخفض.",
+              "Choose an area to see its latest greenness map. Compare it with the previous image to see where vegetation became greener or less green.")}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {areas.map(([id, a, e]) => <Link key={id} to={base + "/map?region=" + id}
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-4 font-bold text-crop-700 hover:bg-green-100 focus-visible:outline-white">
+              {text(a,e)} <span aria-hidden="true">{ar ? "←" : "→"}</span>
+            </Link>)}
+          </div>
+          <p className="mt-4 text-sm text-green-100">{text("الرصد يشمل أجزاءً من هذه المناطق فقط.", "Study areas cover parts of these regions only.")}</p>
         </div>
+        <figure className="relative min-h-40">
+          <img src={publicUrl("previews/39QZV_20260313_truecolor_wheatseason_Thumrait.png")}
+            alt={t("home.naturalImage")} className="absolute inset-0 h-full w-full object-cover" />
+          <figcaption className="absolute bottom-3 start-3 rounded-lg bg-black/75 px-3 py-2 text-xs">
+            {text("ثمريت · صورة أرشيفية · ١٣ مارس ٢٠٢٦", "Thumrait · Archive image · 13 Mar 2026")}
+          </figcaption>
+        </figure>
       </section>
-      <ReadingStatus />
-      <section className="space-y-3">
-        <p className="text-sm text-sand-800/70">{t("home.previewNote")}</p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <figure className="overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm sm:col-span-2">
-            <img
-              src={publicUrl("previews/39QZV_20260313_truecolor_wheatseason_Thumrait.png")}
-              alt={t('home.naturalImage')}
-              className="h-48 w-full object-cover sm:h-56"
-            />
-            <figcaption className="px-3 py-2 text-xs text-sand-800/70">
-              {t('home.naturalImage')} · 2026-03-13 · {archiveNote}
-            </figcaption>
-          </figure>
-          <figure className="overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm">
-            <img
-              src={publicUrl("previews/39QZV_20260313_NDVI_Thumrait.png")}
-              alt={t('home.greennessImage')}
-              className="h-36 w-full object-cover"
-            />
-            <figcaption className="px-3 py-2 text-xs text-sand-800/70">{t('home.greennessImage')} · 2026-03-13 · {archiveNote}</figcaption>
-          </figure>
-          <figure className="overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-sm">
-            <img
-              src={publicUrl("previews/39QZV_20260904_truecolor_Thumrait.png")}
-              alt={t('home.lateSummerImage')}
-              className="h-36 w-full object-cover"
-            />
-            <figcaption className="px-3 py-2 text-xs text-sand-800/70">
-              {t('home.lateSummerImage')} · 2026-09-04 · {archiveNote}
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
+      <nav aria-label={text("طرق الاستكشاف", "Explore the observatory")} className="grid gap-3 sm:grid-cols-3">
+        {[
+          ["analysis", text("هل موقعي مشمول؟", "Is my site covered?"), text("أدخل الإحداثيات للتحقق من تغطية عينات الرصد الزراعي.", "Check a point against the agricultural monitoring samples.")],
+          ["guide", text("كيف أفهم النتائج؟", "How do I read the results?"), text("تعرّف على الألوان ومتى لا تكفي الصورة للحكم.", "Learn the colors and when an image is inconclusive.")],
+          ["gallery", text("تصفّح صور الأقمار", "Browse satellite images"), text("شاهد صورًا من تواريخ مختلفة واطّلع على مصادرها.", "Explore images from different dates and their sources.")],
+        ].map(([path, title, note]) => <Link key={path} to={base + "/" + path} className="rounded-2xl border border-sand-200 bg-white p-5 hover:border-crop-600">
+          <span className="flex justify-between gap-2 text-lg font-bold text-crop-700">{title}<span aria-hidden="true">{ar ? "←" : "→"}</span></span>
+          <span className="mt-1 block text-sm leading-6 text-sand-800">{note}</span>
+        </Link>)}
+      </nav>
+      <details className="rounded-2xl border border-sand-200 bg-white px-5 py-2">
+        <summary className="cursor-pointer font-semibold text-crop-700">{text("متى تحدّثت عينات الرصد الزراعي؟", "When were the agricultural samples updated?")}</summary>
+        <ReadingStatus />
+      </details>
       <KhareefCalendar />
 
       <section className="grid gap-4 md:grid-cols-2">

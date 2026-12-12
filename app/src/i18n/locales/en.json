@@ -3,7 +3,7 @@
   "subtitle": "Following agriculture and vegetation in Dhofar, Oman",
   "nav": {
     "home": "Overview",
-    "map": "Sites",
+    "map": "Map",
     "gallery": "Imagery",
     "analysis": "Readings & explanations",
     "about": "About"
@@ -389,7 +389,7 @@
       "Mountain seeding Hold — post-khareef MPI (2026-09-15–2026-10-31) plus Agrofostery SHA is required before seeding recommendations. Status view is allowed now. This is not an official planting plan and not EA-approved."
     ]
   },
-  "footer": "Dhofar Agro & Eco Observatory · open-data observatory MVP · satellite-first decisions; field visit is last-resort optional verification",
+  "footer": "These readings support exploration. Verify crop conditions in the field.",
   "live": {
     "source": "Source",
     "date": "Acquisition date",
@@ -553,7 +553,7 @@
     "nextStep": "Suggested next step:",
     "shortHistory": "There are too few observations to establish a reliable trend. Compare with a later usable observation.",
     "explainNumbers": "Explain the numbers",
-    "colours": "Understand the map labels",
+    "colours": "What do the agricultural sample labels mean?",
     "commonQuestions": "Your questions, explained",
     "technicalDetails": "Technical details and coverage",
     "skip": "Skip to main content",

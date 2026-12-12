@@ -338,10 +338,10 @@ export default function Analysis() {
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-sand-800/90">{t("analysis.blurb")}</p>
       </div>
 
-      <ReadingStatus />
       {loading && <p role="status">{t("live.loading")}</p>}
       {error && <p role="alert" className="rounded-xl bg-amber-50 p-4">{t("explore.loadError")} <button type="button" onClick={() => window.location.reload()} className="underline">{t("explore.retry")}</button></p>}
       {!loading && !error && <SiteExplorer features={aouRegistry} units={aouObs} selectedId={selectedAou} onSelect={setSelectedAou} />}
+      <ReadingStatus />
       <details onToggle={e => setAdvanced(e.currentTarget.open)} className="rounded-2xl border border-sand-200 p-4">
         <summary className="cursor-pointer font-semibold text-crop-700">{t("explore.advanced")}</summary>
         {advanced && <div className="mt-5 space-y-8">
