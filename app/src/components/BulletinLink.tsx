@@ -10,5 +10,5 @@ export function BulletinLink() {
   const [id,set]=useState('');
   useEffect(()=>{void getRelease().then(r=>set(r?.release_id??'')).catch(()=>{});},[]);
   return id ? <a data-testid="bulletin" className="inline-block rounded-xl bg-crop-700 px-5 py-3 font-semibold text-white"
-      href={publicUrl('data/bulletins/'+id+'/'+lang+'.html')}>{copy[lang].link}</a> : null;
+      href={publicUrl('bulletins/'+id+'/'+lang+'.html')}>{copy[lang].link}</a> : null;
 }
