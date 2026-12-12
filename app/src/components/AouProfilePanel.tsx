@@ -10,6 +10,8 @@ import {
   type AouFeature,
 } from "../lib/aou";
 
+import Coordinates from "./Coordinates";
+
 export default function AouProfilePanel({
   feature,
   onClose,
@@ -17,7 +19,9 @@ export default function AouProfilePanel({
   feature: AouFeature | null;
   onClose?: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const format = new Intl.NumberFormat(i18n.language === 'ar' ? 'ar-OM-u-nu-arab' : 'en-GB', {maximumFractionDigits:4});
+  const number = (value?:number|null) => value == null ? '—' : format.format(value);
   if (!feature) {
     return (
       <aside className="rounded-2xl border border-dashed border-sand-300 bg-sand-50 p-5 text-sm text-sand-800/70">
@@ -61,23 +65,23 @@ export default function AouProfilePanel({
         <div><dt>{t('explore.identifier')}</dt><dd className="break-all font-mono">{id}</dd></div>
         <div>
           <dt className="text-xs font-semibold uppercase tracking-wide text-sand-800/50">{t("aou.area")}</dt>
-          <dd>{area.toFixed(2)} ha <span className="text-xs text-sand-800/50">({t("aou.estimated")})</span></dd>
+          <dd>{number(area)} {t("coords.area")} <span className="text-xs text-sand-800/50">({t("aou.estimated")})</span></dd>
         </div>
         <div>
           <dt className="text-xs font-semibold uppercase tracking-wide text-sand-800/50">{t("aou.coords")}</dt>
-          <dd className="font-mono text-xs">{lat.toFixed(4)}°, {lon.toFixed(4)}°</dd>
+          <dd className="font-mono text-xs"><Coordinates key={id} lat={lat} lon={lon} /></dd>
         </div>
         <div>
           <dt className="text-xs font-semibold uppercase tracking-wide text-sand-800/50">NDVI</dt>
-          <dd>{p.ndvi ?? "—"}</dd>
+          <dd>{number(p.ndvi)}</dd>
         </div>
         <div>
           <dt className="text-xs font-semibold uppercase tracking-wide text-sand-800/50">NDMI</dt>
-          <dd>{p.ndmi ?? "—"}</dd>
+          <dd>{number(p.ndmi)}</dd>
         </div>
         <div>
           <dt className="text-xs font-semibold uppercase tracking-wide text-sand-800/50">NDRE</dt>
-          <dd>{p.ndre_available ? (p.ndre ?? "—") : "—"}</dd>
+          <dd>{p.ndre_available ? (number(p.ndre)) : "—"}</dd>
         </div>
         {typeof p.agricultural_probability === "number" && (
           <div>

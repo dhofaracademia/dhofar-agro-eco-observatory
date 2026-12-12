@@ -1,6 +1,7 @@
 {
   "appName": "Dhofar Agro & Eco Observatory",
   "subtitle": "Following agriculture and vegetation in Dhofar, Oman",
+  "coords": {"copy": "Copy coordinates", "copied": "Copied", "manual": "Select and copy the coordinates manually", "area": "ha"},
   "nav": {
     "home": "Overview",
     "map": "Map",
