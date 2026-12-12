@@ -51,6 +51,7 @@
     }
   ],
   "functions": {
+    "api/observations.js": { "includeFiles": "app/public/data/releases/*/aou/aou_observations.json" },
     "api/satellite-scenes.js": {
       "maxDuration": 30
     }
