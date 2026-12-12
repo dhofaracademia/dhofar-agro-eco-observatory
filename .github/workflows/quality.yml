@@ -40,3 +40,16 @@ jobs:
         with:
           name: browser-test-results
           path: app/test-results
+      - name: Check main bundle and simulated mobile LCP
+        working-directory: app
+        run: |
+          node scripts/budget.mjs
+          npm run preview -- --host 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for lang in ar en; do
+            for trial in 1 2 3; do
+              npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/$lang --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=/tmp/$lang-$trial.json --quiet
+            done
+            node scripts/budget.mjs /tmp/$lang-*.json
+          done
