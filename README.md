@@ -163,3 +163,25 @@ Artifacts: `satellite/pipeline/artifacts/learning/` (not `app/public/`).
 
 Joins Decision/Seed ids to Field Loop `SE-` / `FO-` samples. Eligible pairs only (`LP-`). Counts only — no published %. Ledger stays `frozen_expert_v1`. Mountain UI Hold. No Learning UI.
 
+
+## What the platform can and cannot tell you
+
+Satellite observations describe vegetation, not ownership, crop identity, irrigation
+decisions or certified field conditions. All extra evidence is provisional and
+not_validated. Suitability, confidence and data quality remain separate.
+
+### Historical replay
+Install satellite/pipeline/requirements-history.txt. From the repo root run
+`python satellite/pipeline/history_store.py --cache /tmp/observations` (resumable,
+optional `--year YYYY` workers), then repeat with `--export /tmp/snapshots`.
+Every snapshot is identified by the SHA-256 of its source IDs, geometry, method
+and observations. Keep old snapshots immutable. Publish the JSON/Parquet pair
+from the same snapshot under app/public/data/history. Do not mix geometry versions.
+The first public snapshot covers December only (`--month 12`), up to the latest
+pinned acquisition. An incomplete month is not a full season.
+
+One fixed Sentinel-2 L2A tile (39QYA), one pinned product per date, same SCL
+mask, 20 m polygon sampling, at least 50 pixels and half the footprint clear.
+Medians use each clear date once. Reflectance uses the product's scale and offset
+before index calculation. Compare within this series, not against the live grid
+estimator (different spatial aggregation and radiometry). No class is recomputed.
