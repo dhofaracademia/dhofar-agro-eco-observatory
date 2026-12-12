@@ -4,3 +4,4 @@
 - A4 · فصل التراجع غير المؤكد ونشر نسب تداخل الدوائر / Separate unconfirmed drops and publish pivot overlaps
 - A5 · تقدير فترات الثقة الشهرية وحجب المقارنة إذا تداخلت الحدود / Bootstrap monthly medians and withhold threshold-crossing comparisons
 - B1 · تجهيز استقبال الترميز المستقل دون اختلاق نتائج / Prepare independent benchmark intake and Cohen kappa checks; labels pending
+- B2 · حجب نسب الاتفاق للعينة الصغيرة وحساب فترات الثقة عند توفر أدلة / Suppress small-sample agreement percentages and add Wilson benchmark metrics

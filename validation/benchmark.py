@@ -33,3 +33,26 @@ def assess(rows):
     observed=sum(p[a]==p[b] for p in points.values())/n
     return dict(n=n,status='needs_adjudication' if n>=300 and set(x)==set(y)==STRATA else 'pending',
                 kappa=(observed-expected)/(1-expected) if expected<1 else None)
+
+
+def ratio(k,n):
+    if not n:return None
+    z=1.959964
+    p=k/n
+    m=1+z*z/n
+    center=(p+z*z/(2*n))/m
+    width=z*(p*(1-p)/n+z*z/(4*n*n))**.5/m
+    return dict(n=n,value=p,lower=max(0,center-width),upper=min(1,center+width))
+
+
+def metrics(pairs,classes):
+    counts=Counter(pairs)
+    if any(a not in classes or b not in classes for a,b in counts):
+        raise ValueError('Invalid reference class')
+    n=sum(counts.values())
+    if n<30:return dict(status='too_few_comparisons',n=n)
+    return dict(n=n,confusion={a:{b:counts[a,b] for b in classes} for a in classes},
+                accuracy=ratio(sum(counts[c,c] for c in classes),n),
+                classes={c:dict(precision=ratio(counts[c,c],sum(counts[x,c] for x in classes)),
+                                recall=ratio(counts[c,c],sum(counts[c,x] for x in classes)))
+                         for c in classes})
