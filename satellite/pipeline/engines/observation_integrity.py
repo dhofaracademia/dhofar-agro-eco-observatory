@@ -707,6 +707,11 @@ def verify_release_ids_match(
                 continue
             failures.append(f"missing:{rel}")
             continue
+        if rel == "history/daily.parquet":
+            # The binary archive is checked against the ledger before promotion.
+            from canonical import check
+            check(root)
+            continue
         try:
             doc = json.loads(p.read_text())
         except Exception as e:

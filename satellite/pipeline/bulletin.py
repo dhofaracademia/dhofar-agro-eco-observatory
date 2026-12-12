@@ -20,7 +20,7 @@ def counts(ledger, registry, end):
         if first and 0 <= (end-date.fromisoformat(first)).days < 14:
             result['new'] += 1
         by_date = {r['date']:r for r in units.get(unit['aou_id'],[])
-                   if r.get('series_scope')=='aou_members_aggregate'
+                   if r.get('series_scope') in ('aou_members_aggregate','aou_pixel_median')
                    and r.get('assessability')=='assessable'
                    and r.get('observation_role') in ('current_observation','historical_observation')
                    and (r.get('valid_area_fraction') or 0)>=.2 and r.get('ndvi') is not None

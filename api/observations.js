@@ -51,8 +51,8 @@ module.exports = async function observations(req,res) {
     if(data.release_id!==release_id) return error(409,'release_mismatch');
     const units=data.units.filter(u=>!aou_id||aou_id===u.aou_id).map(u=>({
       aou_id:u.aou_id, decision_tier:1, prohibited:["enforcement","subsidies","disputes"],
-      observations:u.observations.map(({date,ndvi,ndmi,ag_class,assessability,observation_role})=>
-        ({date,ndvi,ndmi,ag_class,assessability,observation_role})),
+      observations:u.observations.map(({date,ndvi,ndmi,ndvi_iqr,ndmi_iqr,valid_pixels,footprint_pixels,green_pixels,green_fraction,product_id,tile,ag_class,assessability,observation_role})=>
+        ({date,ndvi,ndmi,ndvi_iqr,ndmi_iqr,valid_pixels,footprint_pixels,green_pixels,green_fraction,product_id,tile,ag_class,assessability,observation_role})),
     }));
     if(!units.length) return error(404,'unit_not_found');
     res.setHeader('X-Release-Id',release_id);

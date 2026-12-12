@@ -245,3 +245,24 @@ not substituted. A zero-clear-pixel scene counts as processed, never as NDVI 0.
 
 ### Optical replay
 Install satellite/pipeline/requirements-history.txt and run `make reproduce RELEASE=20261209T185936Z-41967e6d` at this revision. Requires Planetary Computer access. Uses 603 pinned IDs; decoded snapshot rows must match exactly after stored rounding. Ledger reconciliation allows 0.02 index units, no missing dates or count differences. This reproduces the optical archive, not the legacy alert model or radar.
+
+### AOU-NJ-000007 · 2026-12-08
+
+[True colour](app/public/evidence/AOU-NJ-000007-2026-12-08/true-colour.png) ·
+[NDVI](app/public/evidence/AOU-NJ-000007-2026-12-08/ndvi.png) ·
+[GeoTIFF](app/public/evidence/AOU-NJ-000007-2026-12-08/pixels.tif) ·
+[Measurement and STAC product](app/public/evidence/AOU-NJ-000007-2026-12-08/measurement.json)
+
+The cyan outline lies outside the sampled footprint. The 30-pixel context margin is excluded.
+The old four-cell aggregate was 0.2517. The median of the 2,500 valid pixel NDVI values
+is 0.823074 (IQR 0.137268), with 2,225 at or above 0.4. This checks a satellite
+measurement and does not establish land use. Fixed registry units use tile 39QYA, SCL
+4/5, positive red, NIR and SWIR reflectances, and at least 50 valid pixels covering
+at least half of the footprint. Coarser B11 and SCL are nearest-neighbour samples.
+The live ledger starts 2026-08-17. Earlier observations, controls and reference cells
+are archived separately from the live unit view. The monthly baseline retains its frozen
+cutoff. Geometry changes require a new archive replay.
+
+Run `python satellite/pipeline/tests/test_published_ledger.py` offline to compare
+the release pointer, mirrors, daily Parquet rows and chip. Re-fetch the chip with
+`python satellite/pipeline/evidence_chip.py`. The sealed previous release remains available.

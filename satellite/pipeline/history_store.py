@@ -198,7 +198,7 @@ def main():
         rows=monthly_anomalies(rows)
         doc=dict(geometry_hash=digest(geoms),geometry_by_id={k:digest(v) for k,v in geoms.items()},
                  method=key,processed=list(records),expected=len(scope),through=max(records),complete=len(records)==len(scope),
-                 release_id=json.loads((ROOT/'latest_release.json').read_text())['release_id'],
+                 release_id=json.loads((ROOT/'history/aou_monthly.json').read_text())['release_id'],
                  source_ids=[IDS[d] for d in records],rows=rows,provisional=True,validation='not_validated')
         out=args.export/digest(doc)
         out.mkdir(parents=True,exist_ok=False)

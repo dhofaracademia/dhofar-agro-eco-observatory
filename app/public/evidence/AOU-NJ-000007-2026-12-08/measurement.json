@@ -1,0 +1,52 @@
+{
+  "aou_id": "AOU-NJ-000007",
+  "date": "2026-12-08",
+  "source": "S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
+  "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20261208T065259_R020_T39QYA_20261208T090959",
+  "valid_pixels": 2500,
+  "footprint_pixels": 2500,
+  "tile": "39QYA",
+  "ndvi": 0.823074,
+  "ndvi_iqr": 0.137268,
+  "green_pixels": 2225,
+  "green_fraction": 0.89,
+  "ndmi": 0.22298,
+  "ndmi_iqr": 0.118199,
+  "reflectance": "DN * 0.0001 - 0.1",
+  "mask": "footprint=1, SCL 4/5, positive red/NIR/SWIR",
+  "grid": "EPSG:32639, 10 m. B11 and SCL resampled from 20 m by nearest neighbour.",
+  "outline": "cyan outside unit",
+  "invalid_ndvi": "grey",
+  "ndvi_palette": {
+    "0": [
+      126,
+      73,
+      40
+    ],
+    ".2": [
+      224,
+      183,
+      119
+    ],
+    ".4": [
+      251,
+      239,
+      169
+    ],
+    ".6": [
+      148,
+      201,
+      103
+    ],
+    ".8": [
+      34,
+      139,
+      70
+    ],
+    "1": [
+      0,
+      65,
+      46
+    ]
+  }
+}

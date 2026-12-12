@@ -78,7 +78,7 @@ def compare(series, year):
 def seasonal_unit(unit, year, reference):
     # One sample per date, same aggregation method and tile; exclude retained snapshots.
     eligible = [r for r in unit["observations"] if
-                r.get("series_scope") == "aou_members_aggregate" and r.get("assessability") == "assessable"
+                r.get("series_scope") in ("aou_members_aggregate","aou_pixel_median") and r.get("assessability") == "assessable"
                 and r.get("observation_role") in ("current_observation", "historical_observation")
                 and (r.get("valid_area_fraction") or 0) >= .2 and r.get("tile")
                 and r.get("ndvi") is not None and math.isfinite(r["ndvi"])

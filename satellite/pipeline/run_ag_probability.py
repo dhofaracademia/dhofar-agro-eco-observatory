@@ -1391,6 +1391,8 @@ def main() -> int:
     )
     args = parser.parse_args()
     out = out_data_dir()
+    if (out / 'history/daily.parquet').exists():
+        raise RuntimeError('Grid enrichment is stage-only. Publish AOUs via refresh_monitor.py')
     alerts_path = args.alerts or (out / "latest_alerts.geojson")
     ts_path = out / "timeseries.json"
     aou_dir = out / "aou"
