@@ -43,8 +43,10 @@
     }
   ],
   "rewrites": [
-    { "source": "/ar/:path*", "destination": "/ar/index.html" },
-    { "source": "/en/:path*", "destination": "/en/index.html" },
+    { "source": "/ar", "destination": "/ar/index.html" },
+    { "source": "/ar/:path*", "destination": "/ar/route.html" },
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/:path*", "destination": "/en/route.html" },
     {
       "source": "/((?!api/|sw.js|manifest.webmanifest|bulletins/|brand/|\\.|validation/|data/|previews/|leaflet/|assets/|robots.txt|sitemap.xml|favicon.svg|favicon.ico).*)",
       "destination": "/index.html"

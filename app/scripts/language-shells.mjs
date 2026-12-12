@@ -1,6 +1,19 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
+import { createServer } from 'vite';
+
+// Render the same React tree as the browser, without running live data effects.
+const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null },
+  resolve: { alias: { 'react-router-dom': 'react-router' } }, appType: 'custom', optimizeDeps: { noDiscovery: true } });
+const homes = {};
+try {
+  const { renderHome } = await vite.ssrLoadModule('/scripts/render-home.jsx');
+  for (const lang of ['ar', 'en']) homes[lang] = await renderHome(lang);
+} finally {
+  await vite.close();
+}
+
 const shell = await readFile('dist/index.html', 'utf8');
 for (const lang of ['ar', 'en']) {
   const ar = lang === 'ar';
@@ -19,5 +32,8 @@ for (const lang of ['ar', 'en']) {
     assert.ok(html.includes(token), 'Missing localized shell metadata: ' + token);
   }
   await mkdir('dist/' + lang, {recursive:true});
-  await writeFile(`dist/${lang}/index.html`, html);
+  await writeFile(`dist/${lang}/route.html`, html);
+  const home = html.replace('<div id="root"></div>', () => `<div id="root">${homes[lang]}</div>`);
+  assert.ok(home.includes('<h1') && home.includes('thumrait-20260313.webp'));
+  await writeFile(`dist/${lang}/index.html`, home);
 }
