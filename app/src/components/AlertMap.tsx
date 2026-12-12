@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import hubsData from "../data/hubs.json";
 import SourceCitation from "./SourceCitation";
 import type { SourceInfo } from "./SourceCitation";
+import { ControlLayer } from "./SeasonEvidence";
 import AouProfilePanel from "./AouProfilePanel";
 import { aouIdFromFeature, type AouFeature, type AlertKind } from "../lib/aou";
 import NajdSeasonalChip from "./NajdSeasonalChip";
@@ -84,6 +85,7 @@ export default function AlertMap({
   const { t, i18n } = useTranslation();
   const [data, setData] = useState<AlertFC | null>(null);
   const [error, setError] = useState(false);
+  const [controls, setControls] = useState(false);
   const [hideBare, setHideBare] = useState(true);
   const [showDebugGrid, setShowDebugGrid] = useState(false);
   const [selected, setSelected] = useState<AlertFeature | null>(null);
@@ -218,6 +220,7 @@ export default function AlertMap({
           />
         )}
         {filtered && <FitAouLayer features={filtered.features} active={!showDebugGrid} />}
+        <ControlLayer visible={controls} />
         {hubs.map((h) => {
           const inWindow = Boolean(h.covered_by_current_window);
           const inAoi = Boolean(h.within_satellite_aoi);
@@ -252,6 +255,10 @@ export default function AlertMap({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
+        <label className="flex items-center gap-2 text-sm text-sand-800">
+          <input type="checkbox" checked={controls} onChange={e => setControls(e.target.checked)} />
+          {i18n.language === 'ar' ? 'إظهار المراجع الصحراوية (بنفسجي، ليست مزارع)' : 'Show desert controls (purple, not farms)'}
+        </label>
         <label className="flex items-center gap-2 text-sm text-sand-800">
           <input type="checkbox" checked={hideBare} onChange={(e) => setHideBare(e.target.checked)} />
           {t("map.hideBare")}

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MapContainer, TileLayer, GeoJSON, CircleMarker, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import hubs from '../data/hubs.json';
+import { SeasonEvidence } from './SeasonEvidence';
 import ReadingExplanation from './ReadingExplanation';
 import { comparison, containsPoint, parseCoordinates, type Observation } from '../lib/siteInsights';
 import type { AouFeature } from '../lib/aou';
@@ -65,6 +66,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
     <section className="space-y-4 rounded-2xl border border-sand-200 bg-white p-4 sm:p-6" aria-labelledby={`${uid}-title`}>
       <h2 id={`${uid}-title`} className="text-xl font-bold text-crop-700">{t('explore.title')}</h2>
       <p className="text-sm leading-relaxed">{t('explore.intro', { count: features.length })}</p>
+      <SeasonEvidence />
       <form onSubmit={e => { e.preventDefault(); search(); }} className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1 basis-64">
           <label htmlFor={`${uid}-search`} className="block text-sm font-semibold">{t('explore.searchLabel')}</label>
@@ -99,6 +101,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
       {!feature ? <p className="rounded-xl bg-sand-50 p-4 text-sm">{t('explore.selectHint')}</p> : <article className="space-y-4" aria-live="polite">
         <h3 className="text-lg font-semibold">{label(selectedId)}</h3>
         <p className="text-sm">{t('simple.observed')}: <strong>{formatDate(feature.properties.date)}</strong></p>
+        <SeasonEvidence id={selectedId} />
         <ReadingExplanation reading={{ ...feature.properties, n_clear_dates: feature.properties.n_clear_dates ?? unit?.observations.length }} />
         <div className="rounded-xl border border-sand-200 p-4">
           <h4 className="font-semibold text-crop-700">{t('explore.changeTitle')}</h4>

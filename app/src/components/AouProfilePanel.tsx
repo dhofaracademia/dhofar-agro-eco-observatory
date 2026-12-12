@@ -1,3 +1,4 @@
+import { SeasonEvidence } from "./SeasonEvidence";
 import ReadingExplanation from "./ReadingExplanation";
 import { useTranslation } from "react-i18next";
 import {
@@ -54,6 +55,7 @@ export default function AouProfilePanel({
       </div>
 
       <ReadingExplanation reading={p} />
+      <SeasonEvidence id={id} />
       <details><summary className="cursor-pointer text-sm font-semibold text-crop-700">{t("simple.technicalDetails")}</summary>
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div><dt>{t('explore.identifier')}</dt><dd className="break-all font-mono">{id}</dd></div>
