@@ -1,3 +1,4 @@
+import { RadarEvidence } from './RadarEvidence';
 import { HistoricalContext } from './HistoricalContext';
 import { SeasonEvidence } from "./SeasonEvidence";
 import ReadingExplanation from "./ReadingExplanation";
@@ -62,6 +63,7 @@ export default function AouProfilePanel({
       <ReadingExplanation reading={p} />
       <SeasonEvidence id={id} />
         {id && <HistoricalContext id={id} />}
+        {id && <RadarEvidence id={id} />}
       <details><summary className="cursor-pointer text-sm font-semibold text-crop-700">{t("simple.technicalDetails")}</summary>
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div><dt>{t('explore.identifier')}</dt><dd className="break-all font-mono">{id}</dd></div>

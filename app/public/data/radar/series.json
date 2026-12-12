@@ -40,7 +40,8 @@
       "vv_db": -13.444,
       "vh_db": -18.203,
       "vh_vv": 0.3343,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000002",
@@ -51,7 +52,8 @@
       "vv_db": -13.239,
       "vh_db": -18.198,
       "vh_vv": 0.31921,
-      "pixels": 10020
+      "pixels": 10020,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000003",
@@ -62,7 +64,8 @@
       "vv_db": -12.088,
       "vh_db": -17.059,
       "vh_vv": 0.31835,
-      "pixels": 5004
+      "pixels": 5004,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000004",
@@ -73,7 +76,8 @@
       "vv_db": -11.249,
       "vh_db": -16.385,
       "vh_vv": 0.30648,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000005",
@@ -84,7 +88,8 @@
       "vv_db": -12.991,
       "vh_db": -17.252,
       "vh_vv": 0.37487,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000006",
@@ -95,7 +100,8 @@
       "vv_db": -12.676,
       "vh_db": -17.733,
       "vh_vv": 0.31206,
-      "pixels": 5006
+      "pixels": 5006,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000007",
@@ -106,7 +112,8 @@
       "vv_db": -12.286,
       "vh_db": -15.752,
       "vh_vv": 0.45025,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000008",
@@ -117,7 +124,8 @@
       "vv_db": -12.532,
       "vh_db": -17.394,
       "vh_vv": 0.32638,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000009",
@@ -128,7 +136,8 @@
       "vv_db": -12.619,
       "vh_db": -17.168,
       "vh_vv": 0.35076,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000010",
@@ -139,7 +148,8 @@
       "vv_db": -12.17,
       "vh_db": -16.658,
       "vh_vv": 0.35578,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000011",
@@ -150,7 +160,8 @@
       "vv_db": -12.432,
       "vh_db": -16.613,
       "vh_vv": 0.38187,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "mirbat_mughsayl",
@@ -216,7 +227,8 @@
       "vv_db": -13.261,
       "vh_db": -18.515,
       "vh_vv": 0.29824,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000002",
@@ -227,7 +239,8 @@
       "vv_db": -12.765,
       "vh_db": -17.87,
       "vh_vv": 0.30867,
-      "pixels": 10020
+      "pixels": 10020,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000003",
@@ -238,7 +251,8 @@
       "vv_db": -12.141,
       "vh_db": -17.637,
       "vh_vv": 0.28206,
-      "pixels": 5004
+      "pixels": 5004,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000004",
@@ -249,7 +263,8 @@
       "vv_db": -11.612,
       "vh_db": -16.819,
       "vh_vv": 0.30154,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": false
     },
     {
       "id": "AOU-NJ-000005",
@@ -260,7 +275,8 @@
       "vv_db": -13.877,
       "vh_db": -17.688,
       "vh_vv": 0.41578,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000006",
@@ -271,7 +287,8 @@
       "vv_db": -12.835,
       "vh_db": -18.191,
       "vh_vv": 0.2913,
-      "pixels": 5006
+      "pixels": 5006,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000007",
@@ -282,7 +299,8 @@
       "vv_db": -11.428,
       "vh_db": -16.128,
       "vh_vv": 0.33879,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": false
     },
     {
       "id": "AOU-NJ-000008",
@@ -293,7 +311,8 @@
       "vv_db": -13.348,
       "vh_db": -18.115,
       "vh_vv": 0.33359,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000009",
@@ -304,7 +323,8 @@
       "vv_db": -13.578,
       "vh_db": -18.414,
       "vh_vv": 0.32843,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000010",
@@ -315,7 +335,8 @@
       "vv_db": -12.511,
       "vh_db": -17.13,
       "vh_vv": 0.34522,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000011",
@@ -326,7 +347,8 @@
       "vv_db": -12.22,
       "vh_db": -16.971,
       "vh_vv": 0.33491,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "mirbat_mughsayl",
@@ -392,7 +414,8 @@
       "vv_db": -13.533,
       "vh_db": -18.178,
       "vh_vv": 0.34318,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000002",
@@ -403,7 +426,8 @@
       "vv_db": -12.485,
       "vh_db": -17.461,
       "vh_vv": 0.318,
-      "pixels": 10020
+      "pixels": 10020,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000003",
@@ -414,7 +438,8 @@
       "vv_db": -12.36,
       "vh_db": -17.141,
       "vh_vv": 0.33257,
-      "pixels": 5004
+      "pixels": 5004,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000004",
@@ -425,7 +450,8 @@
       "vv_db": -11.493,
       "vh_db": -16.705,
       "vh_vv": 0.30113,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": false
     },
     {
       "id": "AOU-NJ-000005",
@@ -436,7 +462,8 @@
       "vv_db": -12.805,
       "vh_db": -17.177,
       "vh_vv": 0.36548,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000006",
@@ -447,7 +474,8 @@
       "vv_db": -12.524,
       "vh_db": -17.855,
       "vh_vv": 0.293,
-      "pixels": 5006
+      "pixels": 5006,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000007",
@@ -458,7 +486,8 @@
       "vv_db": -11.185,
       "vh_db": -15.789,
       "vh_vv": 0.3464,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000008",
@@ -469,7 +498,8 @@
       "vv_db": -14.818,
       "vh_db": -18.622,
       "vh_vv": 0.41644,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000009",
@@ -480,7 +510,8 @@
       "vv_db": -14.418,
       "vh_db": -18.998,
       "vh_vv": 0.34833,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000010",
@@ -491,7 +522,8 @@
       "vv_db": -13.124,
       "vh_db": -17.256,
       "vh_vv": 0.38612,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000011",
@@ -502,7 +534,8 @@
       "vv_db": -13.018,
       "vh_db": -17.257,
       "vh_vv": 0.37676,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "mirbat_mughsayl",
@@ -568,7 +601,8 @@
       "vv_db": -15.155,
       "vh_db": -19.394,
       "vh_vv": 0.37676,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000002",
@@ -579,7 +613,8 @@
       "vv_db": -13.817,
       "vh_db": -18.521,
       "vh_vv": 0.33855,
-      "pixels": 10020
+      "pixels": 10020,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000003",
@@ -590,7 +625,8 @@
       "vv_db": -13.853,
       "vh_db": -18.13,
       "vh_vv": 0.37354,
-      "pixels": 5004
+      "pixels": 5004,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000004",
@@ -601,7 +637,8 @@
       "vv_db": -11.917,
       "vh_db": -17.128,
       "vh_vv": 0.30122,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000005",
@@ -612,7 +649,8 @@
       "vv_db": -12.524,
       "vh_db": -17.405,
       "vh_vv": 0.32499,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000006",
@@ -623,7 +661,8 @@
       "vv_db": -12.715,
       "vh_db": -18.115,
       "vh_vv": 0.2884,
-      "pixels": 5006
+      "pixels": 5006,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000007",
@@ -634,7 +673,8 @@
       "vv_db": -11.894,
       "vh_db": -16.219,
       "vh_vv": 0.36946,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000008",
@@ -645,7 +685,8 @@
       "vv_db": -14.113,
       "vh_db": -17.935,
       "vh_vv": 0.41481,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000009",
@@ -656,7 +697,8 @@
       "vv_db": -13.681,
       "vh_db": -18.406,
       "vh_vv": 0.33688,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000010",
@@ -667,7 +709,8 @@
       "vv_db": -14.507,
       "vh_db": -17.912,
       "vh_vv": 0.45653,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000011",
@@ -678,7 +721,8 @@
       "vv_db": -14.506,
       "vh_db": -18.02,
       "vh_vv": 0.44523,
-      "pixels": 2548
+      "pixels": 2548,
+      "possible_irrigation": null
     },
     {
       "id": "mirbat_mughsayl",

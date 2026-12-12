@@ -5,7 +5,8 @@
     "stale": "مرّ أكثر من أسبوع على هذه البيانات. راجع التاريخ قبل استخدامها.",
     "empty": "لا توجد قراءة رادار كافية.",
     "details": "قراءات المسار نفسه",
-    "orbit": "المسار"
+    "orbit": "المسار",
+    "wetting": "ارتفعت الإشارة فوق تربة قليلة الغطاء. قد يكون السبب ريًا أو مطرًا أو تغيرًا في السطح. لا تتخذ قرار ري من هذه القراءة وحدها."
   },
   "en": {
     "title": "What did radar see?",
@@ -13,6 +14,7 @@
     "stale": "These data are over a week old. Check the date before using them.",
     "empty": "No usable radar reading.",
     "details": "Same-orbit readings",
-    "orbit": "Orbit"
+    "orbit": "Orbit",
+    "wetting": "The signal rose over nearly bare soil. Irrigation, rain or surface changes could explain this. Do not schedule irrigation from this signal alone."
   }
 }

@@ -1,3 +1,4 @@
+import { RadarEvidence } from './RadarEvidence';
 import { HistoricalContext } from './HistoricalContext';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -107,6 +108,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
         <p className="text-sm">{t('simple.observed')}: <strong>{formatDate(feature.properties.date)}</strong></p>
         <SeasonEvidence id={selectedId} />
         {selectedId && <HistoricalContext id={selectedId} />}
+        {selectedId && <RadarEvidence id={selectedId} />}
         <ReadingExplanation reading={{ ...feature.properties, n_clear_dates: feature.properties.n_clear_dates ?? unit?.observations.length }} />
         <div className="rounded-xl border border-sand-200 p-4">
           <h4 className="font-semibold text-crop-700">{t('explore.changeTitle')}</h4>
