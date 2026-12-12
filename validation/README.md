@@ -27,3 +27,13 @@ No independent judgments have been collected in this change. P1 remains open unt
 `app/src/data/qualityPolicy.json` is shared by Python and the browser. The existing processing gate is 50 valid pixels (2% of a nominal 2,500-pixel cell); this is an engineering minimum, not an empirically calibrated accuracy threshold. Missing/invalid cloud coverage or fewer than 50 valid pixels produces an insufficient-quality score of zero. Scene clarity can no longer inflate the score above the percentage of locally observed pixels. A 50-pixel cell is capped at 2/100 and maps to unclear, rather than a healthy/stress label. UI explains insufficient evidence instead of displaying a positive confidence percentage.
 
 The score remains a provisional image-quality heuristic, not a probability of a correct diagnosis. Quality flags and model accuracy must remain separate. Existing high-coverage readings may be unchanged after reprocessing; that is expected.
+
+## Benchmark v1 — pending / بانتظار الترميز المستقل
+Zero reviewed points. No published accuracy or external endorsement.
+Draw at least 60 spatially separated points per stratum (pivot, other cropland,
+fallow, desert, settlement) independently of model outputs. Two independent
+non-builders must separately inspect dated open very-high-resolution imagery.
+Record source, license and IDs in benchmark_v1/labels.csv. Compute unweighted
+Cohen's kappa before adjudicating disagreements. Land cover alone cannot label
+activity or month-to-month departures: these require separate temporal labels.
+Freeze only after provenance and independence review.

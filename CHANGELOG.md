@@ -3,3 +3,4 @@
 - A3 · سحب عينة مرجعية مستقلة والإفصاح عن تحيز الاختيار / Freeze 30 stratified reference cells and run a full candidate replay
 - A4 · فصل التراجع غير المؤكد ونشر نسب تداخل الدوائر / Separate unconfirmed drops and publish pivot overlaps
 - A5 · تقدير فترات الثقة الشهرية وحجب المقارنة إذا تداخلت الحدود / Bootstrap monthly medians and withhold threshold-crossing comparisons
+- B1 · تجهيز استقبال الترميز المستقل دون اختلاق نتائج / Prepare independent benchmark intake and Cohen kappa checks; labels pending
