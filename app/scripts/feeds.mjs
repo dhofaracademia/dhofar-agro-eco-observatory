@@ -1,6 +1,6 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const data='dist/data/';
+const data=process.argv.includes('--publish')?'public/data/':'dist/data/';
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 const release=await read(data+'latest_release.json');
 assert(/^releases\/[\w-]+$/.test(release.path) && release.path==='releases/'+release.release_id);

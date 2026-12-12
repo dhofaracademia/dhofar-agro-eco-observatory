@@ -76,6 +76,9 @@ jobs:
         run: |
           python -m pip install Pillow==12.2.0
           python satellite/pipeline/bulletin.py
+      - name: Publish RSS and JSON alongside the public satellite data
+        working-directory: app
+        run: node scripts/feeds.mjs --publish
       - name: Save complete release or check status
         if: always() && !cancelled()
         run: |
