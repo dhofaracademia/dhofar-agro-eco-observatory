@@ -32,8 +32,8 @@ for (const lang of ['ar','en']) test('season evidence and optional controls ' + 
 
 test('all components keep bilingual copy in locale files', async () => {
   const {readdirSync} = await import('node:fs');
-  for (const file of readdirSync('src/components').filter(f => f.endsWith('.tsx'))) {
-    const source = readFileSync('src/components/' + file,'utf8');
+  for (const dir of ['src/components','src/pages']) for (const file of readdirSync(dir).filter(f => f.endsWith('.tsx'))) {
+    const source = readFileSync(dir+'/' + file,'utf8');
     expect(source.match(/[\u0621-\u064a]|>\s*[A-Za-z]+ [A-Za-z]+[^{}<>]*<\//g),file).toBeNull();
   }
 });

@@ -1,0 +1,38 @@
+{
+  "ar": {
+    "plain": "سهل صلالة",
+    "qara": "جبال القرا",
+    "najd": "النجد",
+    "title": "أين يزداد اخضرار ظفار؟",
+    "intro": "اختر منطقة لعرض آخر صورة متاحة على الخريطة، ثم قارنها بالصورة السابقة لترى أين زاد الاخضرار أو انخفض.",
+    "scope": "الرصد يشمل أجزاءً من هذه المناطق فقط.",
+    "archive": "ثمريت · صورة أرشيفية · ١٣ مارس ٢٠٢٦",
+    "explore": "طرق الاستكشاف",
+    "site": "هل موقعي مشمول؟",
+    "siteHelp": "أدخل الإحداثيات للتحقق من تغطية عينات الرصد الزراعي.",
+    "guide": "كيف أفهم النتائج؟",
+    "guideHelp": "تعرّف على الألوان ومتى لا تكفي الصورة للحكم.",
+    "gallery": "تصفّح صور الأقمار",
+    "galleryHelp": "شاهد صورًا من تواريخ مختلفة واطّلع على مصادرها.",
+    "updated": "متى تحدّثت عينات الرصد الزراعي؟",
+    "maps": "خرائط العينات الزراعية ومواقع استعادة الغطاء النباتي"
+  },
+  "en": {
+    "plain": "Salalah plain",
+    "qara": "Jabal Qara",
+    "najd": "Najd",
+    "title": "Where is Dhofar getting greener?",
+    "intro": "Choose an area to see its latest greenness map. Compare it with the previous image to see where vegetation became greener or less green.",
+    "scope": "Study areas cover parts of these regions only.",
+    "archive": "Thumrait · Archive image · 13 Mar 2026",
+    "explore": "Explore the observatory",
+    "site": "Is my site covered?",
+    "siteHelp": "Check a point against the agricultural monitoring samples.",
+    "guide": "How do I read the results?",
+    "guideHelp": "Learn the colors and when an image is inconclusive.",
+    "gallery": "Browse satellite images",
+    "galleryHelp": "Explore images from different dates and their sources.",
+    "updated": "When were the agricultural samples updated?",
+    "maps": "Agricultural samples and restoration site maps"
+  }
+}

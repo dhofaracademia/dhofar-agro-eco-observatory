@@ -1,3 +1,4 @@
+import copy from "../i18n/locales/Landing.json";
 import RegionalMap from "../components/RegionalMap";
 import ReadingStatus from "../components/ReadingStatus";
 import { Link, useParams } from "react-router-dom";
@@ -53,7 +54,7 @@ export default function MapPage() {
         <Link to={`/${locale}/guide`} className="px-4 py-3 underline">{t("simple.learn")}</Link>
       </div>
       <details onToggle={e => setExpanded(e.currentTarget.open)} className="rounded-2xl border border-sand-200 bg-white p-4">
-        <summary className="cursor-pointer font-bold text-crop-700">{i18n.language.startsWith("ar") ? "خرائط العينات الزراعية ومواقع استعادة الغطاء النباتي" : "Agricultural samples and restoration site maps"}</summary>
+        <summary className="cursor-pointer font-bold text-crop-700">{i18n.language.startsWith("ar") ? copy.ar.maps : copy.en.maps}</summary>
         {expanded && <div className="mt-4 space-y-5">
       <ObservatoryModeToggle mode={mode} onChange={setMode} />
       <KhareefCalendar />
