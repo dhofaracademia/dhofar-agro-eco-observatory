@@ -9,3 +9,4 @@
 - B4 · توضيح منهج المراجعة وحالتها المعلّقة / Publish review protocol and disclose pending independent review
 - C4 · عرض آخر تحديث ناجح وعدد الصور والتنبيه بعد ٧٢ ساعة / Show refresh status and alert after 72 hours without success
 - C5 · اختبار حجم التطبيق وسرعة ظهور المحتوى بالعربية والإنجليزية / Enforce a 450 kB entry and median mobile LCP of 2.5 seconds
+- C2 · فحص بصمات ملفات الإصدار قبل عرضها / Verify immutable release files before using their contents

@@ -16,5 +16,19 @@
     "decision/run_meta.json"
   ],
   "pointer_semantics": "immutable_release_dir_plus_current",
-  "atomic_claim": false
+  "atomic_claim": true,
+  "sha256": {
+    "latest_alerts.geojson": "4e1fa09f7ce3f3542e29ab05ccf2e57c522885391c8ed57370ef8e24101d303c",
+    "timeseries.json": "b8187d81b109c948a1269113b2b8813390f07b20fbd8190a0583819a75f0029b",
+    "aou/aou_observations.json": "f0e2f8af03d7fdd7bba426bc3710e67435096eda437a43d09f9840688b0da1dd",
+    "aou/aou_registry.geojson": "bb11263539f5ad7d4cf1e329ec92653339efd2cb03f1d2d300b6cd41efcc356a",
+    "aou/aou_registry.json": "23d72fa61760fbe4e91ace6303b3b2604dc6efd9327ca30e7d85ca0739c3204a",
+    "meta/last_refresh.json": "9beb47b0ecfb98fd957356243e6f5ae86d6f0c35bef828e2e856556eb002e47e",
+    "meta/run_meta.json": "9beb47b0ecfb98fd957356243e6f5ae86d6f0c35bef828e2e856556eb002e47e",
+    "decision/aou_suitability_components.json": "b5179bea23ad4857abdd796f0eb4309f5d1d9ecb58195845e0afc28f95a70031",
+    "decision/aou_confidence.json": "754a177ea9ed32ca40aab2a2b6653af172a8fb6809d1e82852a11bba8c5c33bc",
+    "decision/aou_evidence_gaps.json": "c51145414f5ea4dad9bb52b92217283a8617b433d43823217f6a2275444b75ab",
+    "decision/action_ladder.stubs.json": "1af6f90d97eb3dcd0bd72665c8e2f2924b007960ec3c628a9ca4f3edb3dca03a",
+    "decision/run_meta.json": "b2b6541e942fb11c056c59dfefcbf0250a45895879ca3ab09f8828a0d2f845ca"
+  }
 }
