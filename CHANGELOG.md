@@ -1,3 +1,4 @@
 - A1 · توحيد شبكة إعادة المعالجة واختبار مطابقة السجل بالأرشيف اليومي / Build native 10 m daily replay with pixel statistics and a ledger reconciliation gate
 - A2 · تثبيت مقياس التباين وعرض الوسيط بدل القيم المتطرفة / Floor robust dispersion and expose medians instead of raw z in replay outputs
 - A3 · سحب عينة مرجعية مستقلة والإفصاح عن تحيز الاختيار / Freeze 30 stratified reference cells and run a full candidate replay
+- A4 · فصل التراجع غير المؤكد ونشر نسب تداخل الدوائر / Separate unconfirmed drops and publish pivot overlaps
