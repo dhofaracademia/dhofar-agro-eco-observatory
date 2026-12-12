@@ -1,3 +1,5 @@
+import { PivotLayer } from './PivotLayer';
+import pivots from '../i18n/locales/PivotLayer.json';
 import { COLORS } from "../lib/alertColors";
 import { fetchReleaseData } from "../lib/releaseData";
 import { useEffect, useMemo, useState } from "react";
@@ -78,6 +80,7 @@ export default function AlertMap({
   const { t, i18n } = useTranslation();
   const [data, setData] = useState<AlertFC | null>(null);
   const [error, setError] = useState(false);
+  const [survey,setSurvey] = useState(false);
   const [controls, setControls] = useState(false);
   const [hideBare, setHideBare] = useState(true);
   const [showDebugGrid, setShowDebugGrid] = useState(false);
@@ -213,6 +216,7 @@ export default function AlertMap({
           />
         )}
         {filtered && <FitAouLayer features={filtered.features} active={!showDebugGrid} />}
+        {survey && <PivotLayer />}
         <ControlLayer visible={controls} />
         {hubs.map((h) => {
           const inWindow = Boolean(h.covered_by_current_window);
@@ -248,6 +252,10 @@ export default function AlertMap({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
+        <label className="flex items-center gap-2 text-sm text-sand-800">
+          <input data-testid="pivots" type="checkbox" checked={survey} onChange={e=>setSurvey(e.target.checked)} />
+          {pivots[i18n.language.startsWith('ar')?'ar':'en'].toggle}
+        </label>
         <label className="flex items-center gap-2 text-sm text-sand-800">
           <input type="checkbox" checked={controls} onChange={e => setControls(e.target.checked)} />
           {t('evidence.showDesertControlsPurpleNotFarms')}
