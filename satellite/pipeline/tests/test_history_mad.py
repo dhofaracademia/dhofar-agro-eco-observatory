@@ -1,8 +1,14 @@
 import sys, unittest, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from engines.history import anomaly, describe
+from engines.history import anomaly, describe, first_persistent
 class Baseline(unittest.TestCase):
+    def test_year_boundary(self):
+        rows = [dict(month=m,n_obs=2,ndvi=.5) for m in ('2021-11','2021-12','2022-01')]
+        self.assertEqual(first_persistent(rows),2021)
+        rows[1]['n_obs']=1
+        self.assertIsNone(first_persistent(rows))
+
     def test_guard(self):
         self.assertIsNone(anomaly(.7,[.2,.4]))
         self.assertIsNone(anomaly(.7,[.2,.2,.2]))

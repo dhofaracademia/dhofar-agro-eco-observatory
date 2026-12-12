@@ -7,6 +7,7 @@
   "validation": "not_validated",
   "units": {
     "AOU-NJ-000001": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -22,6 +23,7 @@
       "change": "insufficient"
     },
     "AOU-NJ-000002": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -37,6 +39,7 @@
       "change": "greener"
     },
     "AOU-NJ-000003": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -52,6 +55,7 @@
       "change": "usual"
     },
     "AOU-NJ-000004": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -67,6 +71,7 @@
       "change": "usual"
     },
     "AOU-NJ-000005": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -82,6 +87,7 @@
       "change": "greener"
     },
     "AOU-NJ-000006": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -97,6 +103,7 @@
       "change": "greener"
     },
     "AOU-NJ-000007": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -112,6 +119,7 @@
       "change": "greener"
     },
     "AOU-NJ-000008": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -127,6 +135,7 @@
       "change": "insufficient"
     },
     "AOU-NJ-000009": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -142,6 +151,7 @@
       "change": "greener"
     },
     "AOU-NJ-000010": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -157,6 +167,7 @@
       "change": "greener"
     },
     "AOU-NJ-000011": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -172,6 +183,7 @@
       "change": "insufficient"
     },
     "CTRL-01": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -187,6 +199,7 @@
       "change": "less"
     },
     "CTRL-02": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -202,6 +215,7 @@
       "change": "less"
     },
     "CTRL-03": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -217,6 +231,7 @@
       "change": "usual"
     },
     "CTRL-04": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -232,6 +247,7 @@
       "change": "less"
     },
     "CTRL-05": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,
@@ -247,6 +263,7 @@
       "change": "less"
     },
     "CTRL-06": {
+      "first_persistent": null,
       "years": [
         2019,
         2020,

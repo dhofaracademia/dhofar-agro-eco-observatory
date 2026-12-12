@@ -12,12 +12,20 @@ def anomaly(current, prior):
     return round((current-center)/mad, 4)
 
 
+def first_persistent(rows):
+    # Three consecutive qualifying months, not a lone bright observation.
+    months = {12*int(r['month'][:4])+int(r['month'][5:])-1 for r in rows
+              if r['n_obs'] >= 2 and r['ndvi'] >= .4}
+    return next((m//12 for m in sorted(months) if {m+1,m+2} <= months), None)
+
+
 def describe(rows, month):
     # One median per calendar year, at least two clear dates per median.
     series = {r['month']: r for r in rows if r['n_obs'] >= 2}
     years = sorted(m for m in series if m < month and m[5:] == month[5:])
     now = series.get(month)
-    result = dict(years=[int(m[:4]) for m in years], n_obs=now['n_obs'] if now else 0)
+    result = dict(first_persistent=first_persistent([r for r in rows if r['month'] <= month]),
+                  years=[int(m[:4]) for m in years], n_obs=now['n_obs'] if now else 0)
     for index in ('ndvi','ndmi'):
         result[index+'_z'] = anomaly(now[index],[series[m][index] for m in years]) if now else None
     z = result['ndvi_z']
