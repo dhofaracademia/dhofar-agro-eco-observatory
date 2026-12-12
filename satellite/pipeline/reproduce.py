@@ -12,6 +12,14 @@ def verify(snapshot):
         if f == 'baseline.json' and 'snapshot_release_id' in expected:
             expected['release_id'] = expected.pop('snapshot_release_id')
             expected.pop('run_id',None)
+            # The site shows registered units only. Control/reference summaries
+            # still have to match the entire frozen monthly input.
+            from engines.history import summary
+            full = summary(json.loads((ref/'aou_monthly.json').read_text()))
+            if actual != full:
+                raise ValueError('Changed full baseline')
+            keys = {u['aou_id'] for u in json.loads((ROOT/'aou/aou_registry.json').read_text())['units']}
+            actual['units'] = {k:actual['units'][k] for k in keys}
         if actual!=expected:
             raise ValueError('Changed '+f)
     for f in ('daily.parquet','aou_monthly.parquet'):

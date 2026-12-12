@@ -20,6 +20,7 @@ for (const lang of ['ar','en']) test('season evidence and optional controls ' + 
   const pivots=page.getByTestId('pivots');
   await expect(pivots).not.toBeChecked();
   await pivots.check();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
   const candidates=JSON.parse(readFileSync('public/data/events/pivot_candidates.geojson','utf8'));
   await expect(page.locator('.pivot-candidate')).toHaveCount(candidates.features.length);
   await page.locator('.pivot-candidate').first().evaluate(e=>e.closest('.leaflet-container')?.scrollIntoView({block:'center'}));
