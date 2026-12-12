@@ -19,3 +19,4 @@
 - C5b · عرض الرئيسية بالعربية والإنجليزية قبل تشغيل جافاسكربت وتخزين صورها للعمل دون اتصال / Prerender both home pages and cache their images for offline use
 - C4b · احتساب عمر الرصد وفق أيام مسقط وتصحيح صيغة المدة باللغتين / Calculate observation age by Muscat calendar day with localized relative dates
 - A1 live · توحيد السجل المنشور والأرشيف بوسيط بكسلات ١٠ أمتار ونشر دليل الوحدة 007 / Publish native 10 m pixel medians, enforce archive parity and include unit 007 evidence.
+- D1 · توضيح حدود الاستدلال وفصل خلية الشبكة عن وحدة الرصد / Explain limits of inference and distinguish grid cells from monitoring units.
