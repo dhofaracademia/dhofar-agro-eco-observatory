@@ -30,19 +30,36 @@
       "activity": "unassessable",
       "matches": 0,
       "compared": 0,
-      "maps": {}
+      "maps": {},
+      "stability": {
+        "n_dates": 26,
+        "flip_rate": null,
+        "unstable": null
+      }
     },
     "AOU-NJ-000002": {
       "activity": "possible",
       "matches": 0,
       "compared": 0,
-      "maps": {}
+      "maps": {},
+      "stability": {
+        "n_dates": 25,
+        "flip_rate": 0.0,
+        "unstable": false,
+        "flips": 0
+      }
     },
     "AOU-NJ-000003": {
       "activity": "possible",
       "matches": 0,
       "compared": 0,
-      "maps": {}
+      "maps": {},
+      "stability": {
+        "n_dates": 25,
+        "flip_rate": 0.0,
+        "unstable": false,
+        "flips": 0
+      }
     },
     "AOU-NJ-000004": {
       "activity": "unlikely",
@@ -51,19 +68,37 @@
       "maps": {
         "esa-worldcover": true,
         "io-lulc-annual-v02": false
+      },
+      "stability": {
+        "n_dates": 31,
+        "flip_rate": 0.0,
+        "unstable": false,
+        "flips": 0
       }
     },
     "AOU-NJ-000005": {
       "activity": "possible",
       "matches": 0,
       "compared": 0,
-      "maps": {}
+      "maps": {},
+      "stability": {
+        "n_dates": 31,
+        "flip_rate": 0.032258,
+        "unstable": false,
+        "flips": 1
+      }
     },
     "AOU-NJ-000006": {
       "activity": "possible",
       "matches": 0,
       "compared": 0,
-      "maps": {}
+      "maps": {},
+      "stability": {
+        "n_dates": 31,
+        "flip_rate": 0.0,
+        "unstable": false,
+        "flips": 0
+      }
     },
     "AOU-NJ-000007": {
       "activity": "unlikely",
@@ -72,19 +107,36 @@
       "maps": {
         "esa-worldcover": true,
         "io-lulc-annual-v02": true
+      },
+      "stability": {
+        "n_dates": 30,
+        "flip_rate": 0.0,
+        "unstable": false,
+        "flips": 0
       }
     },
     "AOU-NJ-000008": {
       "activity": "unassessable",
       "matches": 0,
       "compared": 0,
-      "maps": {}
+      "maps": {},
+      "stability": {
+        "n_dates": 24,
+        "flip_rate": null,
+        "unstable": null
+      }
     },
     "AOU-NJ-000009": {
       "activity": "possible",
       "matches": 0,
       "compared": 0,
-      "maps": {}
+      "maps": {},
+      "stability": {
+        "n_dates": 25,
+        "flip_rate": 0.0,
+        "unstable": false,
+        "flips": 0
+      }
     },
     "AOU-NJ-000010": {
       "activity": "likely",
@@ -93,13 +145,24 @@
       "maps": {
         "esa-worldcover": false,
         "io-lulc-annual-v02": false
+      },
+      "stability": {
+        "n_dates": 5,
+        "flip_rate": 0.0,
+        "unstable": false,
+        "flips": 0
       }
     },
     "AOU-NJ-000011": {
       "activity": "possible",
       "matches": 0,
       "compared": 0,
-      "maps": {}
+      "maps": {},
+      "stability": {
+        "n_dates": 1,
+        "flip_rate": null,
+        "unstable": null
+      }
     }
   },
   "n_comparisons": 6,
