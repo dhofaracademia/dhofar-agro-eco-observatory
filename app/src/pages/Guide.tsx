@@ -37,7 +37,7 @@ export default function Guide() {
     <div className="mx-auto max-w-4xl space-y-8">
       <header><p className="text-sm font-semibold text-crop-700">{t('simple.noExpertise')}</p><h1 className="mt-2 text-3xl font-bold">{t('simple.guideTitle')}</h1><p className="mt-3 leading-relaxed">{t('simple.guideIntro')}</p><p className="mt-3 text-sm text-crop-700" role="status">{t('simple.freshness', {date: format(monitor?.observation_date), check: format(monitor?.last_checked_at, true)})}</p></header>
       <ol className="grid gap-4 sm:grid-cols-3">
-        {['choose', 'read', 'act'].map((step, index) => <li key={step} className="rounded-2xl border border-sand-200 bg-white p-5"><span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-crop-600 text-white">{new Intl.NumberFormat(locale).format(index + 1)}</span><h2 className="mt-3 font-semibold">{t(`simple.steps.${step}.title`)}</h2><p className="mt-2 text-sm leading-relaxed">{t(`simple.steps.${step}.body`)}</p></li>)}
+        {['choose', 'read', 'act'].map((step, index) => <li key={step} className="rounded-2xl border border-sand-200 bg-white p-5"><span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-crop-600 text-white">{new Intl.NumberFormat(locale === 'ar' ? 'ar-OM-u-nu-arab' : 'en-GB').format(index + 1)}</span><h2 className="mt-3 font-semibold">{t(`simple.steps.${step}.title`)}</h2><p className="mt-2 text-sm leading-relaxed">{t(`simple.steps.${step}.body`)}</p></li>)}
       </ol>
       <Link className="inline-block rounded-full bg-crop-600 px-6 py-3 font-semibold text-white" to={`/${locale}/analysis`}>{t('explore.start')}</Link>
       <section>

@@ -522,7 +522,6 @@
   },
   "simple": {
     "freshness": "Latest satellite observation: {{date}} · Last check (Oman): {{check}}",
-    "nextStep": "Next step:",
     "manifest": "Release manifest",
     "download": "Download observations",
     "licence": "Sentinel data licence",

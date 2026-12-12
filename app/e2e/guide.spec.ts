@@ -13,6 +13,7 @@ for (const lang of ['ar', 'en']) test('guide cards and activity ' + lang, async 
   await page.setViewportSize({width:375,height:812});
   await page.goto('/' + lang + '/guide');
   const copy = JSON.parse(readFileSync('src/i18n/locales/' + lang + '.json','utf8')).simple;
+  await expect(page.locator('main ol li span').first()).toHaveText(lang === 'ar' ? '١' : '1');
   for (const [key, hex] of Object.entries(COLORS)) {
     const swatch = page.locator('[data-status="' + key + '"]');
     const rgb = hex.slice(1).match(/../g)!.map(v => parseInt(v,16));
