@@ -45,6 +45,9 @@ def describe(rows, month):
                                  now.get(index+'_interval90') if now else None))
         result[index+'_interval90']=now.get(index+'_interval90') if now else None
     result['pixel_observations']=series.get(month,{}).get('pixel_observations')
+    latest=next((r for r in rows if r['month']==month),{})
+    for key in ('last_date','last_green_fraction','last_valid_pixels','footprint_pixels'):
+        result[key]=latest.get(key)
     result['change']=result['ndvi_change']
     return result
 

@@ -242,3 +242,6 @@ contains per-scene samples indexed by footprint hash. The full assembly uses
 `--require-complete` and produces a content-addressed archive. Annual catalog
 search results are filtered against the pinned list; replacement products are
 not substituted. A zero-clear-pixel scene counts as processed, never as NDVI 0.
+
+### Optical replay
+Install satellite/pipeline/requirements-history.txt and run `make reproduce RELEASE=20261209T185936Z-41967e6d` at this revision. Requires Planetary Computer access. Uses 603 pinned IDs; decoded snapshot rows must match exactly after stored rounding. Ledger reconciliation allows 0.02 index units, no missing dates or count differences. This reproduces the optical archive, not the legacy alert model or radar.

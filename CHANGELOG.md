@@ -15,3 +15,4 @@
 - E3 · تحسين الخط البديل واختبار التباين وتوثيق اختبار القراء المعلّق / Check bulletin contrast and document the pending reader test
 - D3 · تسجيل حدود القياس وتحيز الاختيار عند كل إصدار / Record sampling and selection limits for each release
 - C5a · تسريع تحميل صورة ثمريت وإزالة انتظار الخطوط الخارجية / Deliver a lightweight satellite preview and remove blocking remote fonts
+- C3 · إعادة إنتاج الأرشيف البصري من ٦٠٣ مشاهد ومقارنة المخرجات / Reproduce and compare the 603-scene optical archive
