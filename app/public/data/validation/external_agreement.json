@@ -1,0 +1,107 @@
+{
+  "release_id": "20261209T185936Z-41967e6d",
+  "provisional": true,
+  "validation": "not_validated",
+  "evidence": "satellite_only",
+  "tables": {
+    "esa-worldcover": {
+      "source": "ESA_WorldCover_10m_2021_v200_N18E051",
+      "year": 2021,
+      "both_positive": 0,
+      "both_negative": 2,
+      "map_only": 0,
+      "unit_only": 1,
+      "skipped": 8,
+      "agreement_pct": 66.67
+    },
+    "io-lulc-annual-v02": {
+      "source": "39Q-2023",
+      "year": 2023,
+      "both_positive": 0,
+      "both_negative": 1,
+      "map_only": 1,
+      "unit_only": 1,
+      "skipped": 8,
+      "agreement_pct": 33.33
+    }
+  },
+  "units": {
+    "AOU-NJ-000001": {
+      "activity": "unassessable",
+      "matches": 0,
+      "compared": 0,
+      "maps": {}
+    },
+    "AOU-NJ-000002": {
+      "activity": "possible",
+      "matches": 0,
+      "compared": 0,
+      "maps": {}
+    },
+    "AOU-NJ-000003": {
+      "activity": "possible",
+      "matches": 0,
+      "compared": 0,
+      "maps": {}
+    },
+    "AOU-NJ-000004": {
+      "activity": "unlikely",
+      "matches": 1,
+      "compared": 2,
+      "maps": {
+        "esa-worldcover": true,
+        "io-lulc-annual-v02": false
+      }
+    },
+    "AOU-NJ-000005": {
+      "activity": "possible",
+      "matches": 0,
+      "compared": 0,
+      "maps": {}
+    },
+    "AOU-NJ-000006": {
+      "activity": "possible",
+      "matches": 0,
+      "compared": 0,
+      "maps": {}
+    },
+    "AOU-NJ-000007": {
+      "activity": "unlikely",
+      "matches": 2,
+      "compared": 2,
+      "maps": {
+        "esa-worldcover": true,
+        "io-lulc-annual-v02": true
+      }
+    },
+    "AOU-NJ-000008": {
+      "activity": "unassessable",
+      "matches": 0,
+      "compared": 0,
+      "maps": {}
+    },
+    "AOU-NJ-000009": {
+      "activity": "possible",
+      "matches": 0,
+      "compared": 0,
+      "maps": {}
+    },
+    "AOU-NJ-000010": {
+      "activity": "likely",
+      "matches": 0,
+      "compared": 2,
+      "maps": {
+        "esa-worldcover": false,
+        "io-lulc-annual-v02": false
+      }
+    },
+    "AOU-NJ-000011": {
+      "activity": "possible",
+      "matches": 0,
+      "compared": 0,
+      "maps": {}
+    }
+  },
+  "n_comparisons": 6,
+  "agreement_pct": 50.0
+}

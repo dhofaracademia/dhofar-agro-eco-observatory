@@ -988,8 +988,10 @@ def main() -> int:
         old_controls = OUT_DATA / CONTROL_PATH
         previous = json.loads(old_controls.read_text()) if old_controls.exists() else {}
         publish_season(stage_root, control_rows, previous, WINDOW_BBOX, latest_date, run_id)
+        from engines.consistency import publish, OUTPUT as AGREEMENT
+        publish(stage_root, run_id)
         promote = [
-            CONTROL_PATH, SUMMARY_PATH,
+            AGREEMENT, CONTROL_PATH, SUMMARY_PATH,
             "latest_alerts.geojson",
             "timeseries.json",
             "aou/aou_observations.json",
