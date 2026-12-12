@@ -205,3 +205,24 @@ skip mixed, possible and unassessable cases. Old land cover and current activity
 are not interchangeable. Stability is separate: drop each date once, including
 the latest, and flag class changes in more than 20% of runs. A stable classification
 can still be wrong. These checks do not change the operational classifier.
+
+### Circular patterns, updates and reuse
+Run `python satellite/pipeline/pivot_survey.py` to replay three December windows
+on the covered part of tile 39QYA. Dashed circles are candidates, not cadastral
+boundaries. Repeated greenness need not be a new farm. Two sufficiently sampled
+bare windows can suggest inactivity, not prove abandonment.
+
+Each production build generates /data/feeds/<aou_id>.json and .rss. The Analysis
+page links to a release-specific bulletin. It compares two seven-day windows;
+each needs at least two same-tile readings. A gap is not a zero. Use
+`python satellite/pipeline/bulletin.py` with Pillow and optionally BULLETIN_FONT
+to render a new edition. Save for offline lookup on Analysis before travelling;
+external map tiles and live checks require a connection.
+
+GET /api/observations returns public satellite summaries. Pass an optional
+`release_id` (defaults to latest) and/or `aou_id`. Example:
+`/api/observations?release_id=20261209T185936Z-41967e6d&aou_id=AOU-NJ-000001`.
+Public CORS, no credentials. X-Evidence-Status is provisional / not_validated.
+The 60 requests per minute limit is per address per running instance, not a
+distributed quota. A 429 response carries Retry-After. Unversioned archives
+without a matching internal release ID are not served.
