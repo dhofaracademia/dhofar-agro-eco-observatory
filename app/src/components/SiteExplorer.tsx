@@ -1,3 +1,4 @@
+import { Offline } from './Offline';
 import { Feeds } from './Feeds';
 import { Consistency } from './Consistency';
 import { RadarEvidence } from './RadarEvidence';
@@ -72,6 +73,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
     <section className="space-y-4 rounded-2xl border border-sand-200 bg-white p-4 sm:p-6" aria-labelledby={`${uid}-title`}>
       <h2 id={`${uid}-title`} className="text-xl font-bold text-crop-700">{t('explore.title')}</h2>
       <p className="text-sm leading-relaxed">{t('explore.intro', { count: features.length })}</p>
+      <Offline />
       <SeasonEvidence />
       <form onSubmit={e => { e.preventDefault(); search(); }} className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1 basis-64">
