@@ -78,7 +78,7 @@ def render(folder,lang,s,stats,end,rid):
     body=''.join('<p>'+escape(v)+'</p>' for v in lines)
     html=f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title>
-<style>body{{background:#f7f4e8;color:#123f32;max-width:38rem;padding:1rem;margin:auto;font:18px/1.6 'Thmanyah Serif Display',sans-serif}}h1{{font-size:1.6rem}}p{{background:white;border-radius:1rem;padding:1rem;font-weight:700}}a{{color:inherit}}small{{display:block;margin:1rem 0}}</style>
+<style>body{{background:#f7f4e8;color:#123f32;max-width:38rem;padding:1rem;margin:auto;font:18px/1.6 'Thmanyah Serif Display','Noto Sans Arabic',Tahoma,system-ui,sans-serif}}h1{{font-size:1.6rem}}p{{background:white;border-radius:1rem;padding:1rem;font-weight:700}}a{{color:inherit}}small{{display:block;margin:1rem 0}}</style>
 <main><h1>{title}</h1>{body}<strong>{s['note']}</strong><small>{s['help']}</small>
 <a href="{lang}.png" download>{s['image']}</a><small dir="ltr">{rid}</small></main></html>"""
     (folder/(lang+'.html')).write_text(html)

@@ -12,3 +12,4 @@
 - C2 · فحص بصمات ملفات الإصدار قبل عرضها / Verify immutable release files before using their contents
 - E1 · مقارنة فترتين من ١٤ يومًا وعرض آخر قراءة صافية عند نقص البيانات / Compare two fortnights and show the last clear reading when comparison fails
 - C1 · نقل نصوص الرئيسية والخريطة إلى ملفات اللغات وفحص الصفحات / Move home and map copy into locales and check pages too
+- E3 · تحسين الخط البديل واختبار التباين وتوثيق اختبار القراء المعلّق / Check bulletin contrast and document the pending reader test
