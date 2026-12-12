@@ -226,3 +226,12 @@ Public CORS, no credentials. X-Evidence-Status is provisional / not_validated.
 The 60 requests per minute limit is per address per running instance, not a
 distributed quota. A 429 response carries Retry-After. Unversioned archives
 without a matching internal release ID are not served.
+
+### Replaying the frozen archive
+The Sentinel-2 historical replay workflow runs all eight years on manual dispatch.
+Its review check exercises 2019 and 2024 (the two failed year requests in the
+first catalog run); other years are not implied by that check. Each yearly bundle
+contains per-scene samples indexed by footprint hash. The full assembly uses
+`--require-complete` and produces a content-addressed archive. Annual catalog
+search results are filtered against the pinned list; replacement products are
+not substituted. A zero-clear-pixel scene counts as processed, never as NDVI 0.
