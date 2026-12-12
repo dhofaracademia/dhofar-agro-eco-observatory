@@ -56,3 +56,9 @@ def metrics(pairs,classes):
                 classes={c:dict(precision=ratio(counts[c,c],sum(counts[x,c] for x in classes)),
                                 recall=ratio(counts[c,c],sum(counts[c,x] for x in classes)))
                          for c in classes})
+
+def decision_tier(precision=None, *, published=False):
+    if (published and precision and precision.get('n',0)>=30
+            and 0.70<=precision['lower']<=precision['value']<=1 and precision['value']>=0.80):
+        return 2
+    return 1

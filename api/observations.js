@@ -50,7 +50,7 @@ module.exports = async function observations(req,res) {
     const data=JSON.parse(await readFile(file,'utf8'));
     if(data.release_id!==release_id) return error(409,'release_mismatch');
     const units=data.units.filter(u=>!aou_id||aou_id===u.aou_id).map(u=>({
-      aou_id:u.aou_id,
+      aou_id:u.aou_id, decision_tier:1, prohibited:["enforcement","subsidies","disputes"],
       observations:u.observations.map(({date,ndvi,ndmi,ag_class,assessability,observation_role})=>
         ({date,ndvi,ndmi,ag_class,assessability,observation_role})),
     }));
