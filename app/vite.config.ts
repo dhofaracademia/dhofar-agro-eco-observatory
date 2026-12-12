@@ -16,7 +16,8 @@ export default defineConfig({
         const path = req.url?.split("?")[0] || "";
         const locale = /^\/(ar|en)(?:\/|$)/.exec(path)?.[1];
         if (locale) {
-          const rule = config.rewrites.find((r: {source:string}) => r.source === "/" + locale + "/:path*");
+          const home = path === "/" + locale || path === "/" + locale + "/";
+          const rule = config.rewrites.find((r: {source:string}) => r.source === "/" + locale + (home ? "" : "/:path*"));
           if (rule) req.url = rule.destination;
         }
         next();
