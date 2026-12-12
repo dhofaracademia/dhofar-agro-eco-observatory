@@ -59,11 +59,14 @@ export function SeasonEvidence({id}: {id?:string}) {
   const ar = i18n.language === 'ar';
   const t = (a:string,e:string) => ar ? a : e;
   const num = (v:number) => v.toLocaleString(ar?'ar-OM':'en-GB',{maximumFractionDigits:4,useGrouping:false});
+  const date = (value:string, monthOnly=false) => new Intl.DateTimeFormat(ar ? 'ar-OM-u-nu-arab' : 'en-GB', {
+    month: 'short', year: 'numeric', day: monthOnly ? undefined : 'numeric', timeZone: 'Asia/Muscat',
+  }).format(new Date(monthOnly ? value + '-01' : value));
   if (!data) return data === null ? <p role="status">{t('ملخص الموسم غير متاح لهذا الإصدار.','No seasonal summary for this release.')}</p> : null;
   const strong = data.strong_current.length;
   const recent = data.strong_current.filter(key => data.new_units.includes(key)).length;
   if (!id) return <p className="rounded-xl bg-sand-50 p-3 text-sm leading-6" data-testid="season-note">
-    {t('رصد ', 'Observation ')}<bdi>{data.as_of}</bdi> · {t('وحدات ظهرت لأول مرة هذا الموسم: ', 'First detected this season: ')}{num(data.new_units.length)}.
+    {t('رصد ', 'Observation ')}<bdi>{date(data.as_of)}</bdi> · {t('وحدات ظهرت لأول مرة هذا الموسم: ', 'First detected this season: ')}{num(data.new_units.length)}.
     {data.majority_new && ' ' + t(
       `تأتي غالبية الإشارات القوية في آخر رصد من وحدات جديدة (${num(recent)} من ${num(strong)}). لا يثبت ذلك زيادة موسمية.`,
       `Most strong signals in the latest observation come from newly detected units (${num(recent)} of ${num(strong)}). This does not establish a seasonal increase.`)}
@@ -80,14 +83,14 @@ export function SeasonEvidence({id}: {id?:string}) {
     <p>{t('نحتاج إلى ثلاث مشاهدات واضحة على الأقل في كل فترة.','Each window needs at least three clear observations.')}</p>
     {u.drop && u.peak !== null && u.last !== null && <p>
       {t('من الذروة إلى آخر رصد واضح: ','Peak to last clear observation: ')}
-      <bdi dir="ltr">{num(u.peak)} → {num(u.last)}</bdi> ({u.peak_date} / {u.last_date}).
+      <bdi dir="ltr">{num(u.peak)} → {num(u.last)}</bdi> ({u.peak_date && date(u.peak_date)} / {u.last_date && date(u.last_date)}).
       {' '}{t('قد يرتبط الانخفاض بالحصاد أو توقف الري أو بتغيّر موسمي. قارن بالرصد القادم قبل الحكم.','Harvest, paused irrigation or seasonal change are possible. Compare the next observations before drawing conclusions.')}
     </p>}
     <details><summary className="cursor-pointer font-semibold">{t('الوسيط الشهري والمقارنة بالصحراء','Monthly medians and desert comparison')}</summary>
       <p>{t('تغيّر مؤشر الاخضرار مقارنةً بالمرجع الصحراوي في الأيام المشتركة: ','NDVI change minus desert change on shared dates: ')}
         {u.relative_delta === null ? labels.insufficient : <bdi>{num(u.relative_delta)}</bdi>}</p>
       <p>{t('القيمة الموجبة تعني أن التغيّر أعلى من المرجع. حدّ التغيّر الوصفي: ','Positive means more change toward green than the reference. Descriptive threshold: ')}±{num(.04)}</p>
-      {Object.entries(u.monthly).map(([month,m]) => <p key={month}><bdi>{month}</bdi> · {num(m.median)} · {t('عدد القراءات: ','Readings: ')}{num(m.n_obs)}</p>)}
+      {Object.entries(u.monthly).map(([month,m]) => <p key={month}><bdi>{date(month,true)}</bdi> · {num(m.median)} · {t('عدد القراءات: ','Readings: ')}{num(m.n_obs)}</p>)}
       <p>{t('تقدير تجريبي من الأقمار فقط، لم يُتحقق منه ميدانيًا.','Provisional, satellite only, not independently validated.')}</p>
     </details>
   </section>;
