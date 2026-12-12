@@ -7,6 +7,8 @@ import ReadingExplanation from './ReadingExplanation';
 import { comparison, containsPoint, parseCoordinates, type Observation } from '../lib/siteInsights';
 import type { AouFeature } from '../lib/aou';
 
+import Coordinates from './Coordinates';
+
 const KEY = 'dhofar.saved-observation-units.v1';
 type Unit = { aou_id: string; observations: Observation[] };
 function MapFocus({ point, feature }: { point: [number, number] | null; feature?: AouFeature }) {
@@ -84,6 +86,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
         {feature && <button type="button" aria-pressed={saved.includes(selectedId)} onClick={toggleSave} className="rounded-full border border-crop-700 px-5 py-3 text-sm font-semibold text-crop-700">{t(saved.includes(selectedId) ? 'explore.unsave' : 'explore.save')}</button>}
       </div>
       {saved.length > 0 && <div className="flex flex-wrap items-center gap-2"><span className="text-sm font-semibold">{t('explore.saved')}</span>{saved.map(id => features.some(f => f.properties.aou_id === id) ? <button key={id} type="button" onClick={() => choose(id)} className="rounded-full bg-sand-100 px-3 py-2 text-sm underline">{label(id)}</button> : <span key={id} className="text-xs">{label(id)} — {t('explore.missingSaved')} <button type="button" onClick={() => { const next = saved.filter(x => x !== id); try { localStorage.setItem(KEY, JSON.stringify(next)); setSaved(next); } catch { setMessage('saveError'); } }} className="underline">{t('explore.remove')}</button></span>)}</div>}
+      {point && <Coordinates key={point.join()} lat={point[0]} lon={point[1]} />}
       {message && <p role="status" aria-live="polite" className="rounded-xl bg-sand-100 p-3 text-sm leading-relaxed">{t(`explore.${message}`)}</p>}
       <div className="h-72 overflow-hidden rounded-xl border border-sand-200 sm:h-96">
         <MapContainer center={[18.02, 53.84]} zoom={11} scrollWheelZoom={false}>

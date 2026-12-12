@@ -11,3 +11,11 @@ for (const lang of ['ar','en']) test('language before JavaScript ' + lang, async
   await expect(page.locator('main h1')).toBeVisible();
   await page.screenshot({path:info.outputPath('shell-' + lang + '.png'), fullPage:true});
 });
+
+test('Arabic input keeps copyable decimal coordinates',async ({page})=>{
+  await page.goto('/ar/analysis');
+  await page.getByLabel('اسم منطقة معروفة أو إحداثيات الموقع').fill('١٨٫٠١، ٥٣٫٨٠');
+  await page.getByRole('button',{name:'افحص التغطية',exact:true}).click();
+  await expect(page.getByText('18.010000, 53.800000')).toBeVisible();
+  await expect(page.getByRole('button',{name:'نسخ الإحداثيات'})).toBeVisible();
+});
