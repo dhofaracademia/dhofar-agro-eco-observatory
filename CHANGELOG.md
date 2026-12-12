@@ -21,3 +21,4 @@
 - A1 live · توحيد السجل المنشور والأرشيف بوسيط بكسلات ١٠ أمتار ونشر دليل الوحدة 007 / Publish native 10 m pixel medians, enforce archive parity and include unit 007 evidence.
 - D1 · توضيح حدود الاستدلال وفصل خلية الشبكة عن وحدة الرصد / Explain limits of inference and distinguish grid cells from monitoring units.
 - D2 · ربط أرقام الوحدة بملفات الإصدار ومشهد القمر / Link unit metrics to their pinned release and source imagery.
+- E2 · تلخيص نسبة الاخضرار وتاريخ آخر قراءة صالحة لكل وحدة / Summarize green share and distinguish retained observations.

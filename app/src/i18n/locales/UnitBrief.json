@@ -1,0 +1,14 @@
+{
+  "ar":{
+    "current":"في {date}، بلغت نسبة البكسلات الخضراء {share} من البكسلات الصالحة داخل الوحدة.",
+    "retained":"آخر قراءة صالحة في {date} سجّلت {share} من البكسلات الصالحة خضراء، ولا تتوفر قراءة أحدث لهذه الوحدة.",
+    "missing":"لا تتوفر بيانات كافية لحساب نسبة الاخضرار داخل هذه الوحدة.",
+    "threshold":"يُعدّ البكسل أخضر عندما يبلغ مؤشر NDVI فيه ٠٫٤ أو أكثر."
+  },
+  "en":{
+    "current":"On {date}, {share} of valid pixels in this unit were green.",
+    "retained":"The last usable reading on {date} showed {share} of valid pixels were green. No newer reading is available for this unit.",
+    "missing":"There is insufficient evidence to report the green share of this unit.",
+    "threshold":"A pixel is counted as green when its NDVI is at least 0.4."
+  }
+}

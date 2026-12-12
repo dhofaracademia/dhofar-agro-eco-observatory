@@ -1,3 +1,4 @@
+import UnitBrief from './UnitBrief';
 import NumberSources from './NumberSources';
 import UnitScope from './UnitScope';
 import { Feeds } from './Feeds';
@@ -64,6 +65,7 @@ export default function AouProfilePanel({
         )}
       </div>
 
+      <UnitBrief reading={feature.properties} />
       <UnitScope />
       <NumberSources reading={p} />
       <ReadingExplanation reading={p} />
