@@ -8,7 +8,7 @@ permissions:
   actions: read
 concurrency:
   group: history-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   collect:
     if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'observatory/history-replay-ci' && github.event.pull_request.head.repo.full_name == github.repository)
@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        year: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+        year: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[2019,2020,2021,2022,2023,2024,2025,2026]' || '[2019,2024]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -31,6 +31,7 @@ jobs:
         run: |
           for attempt in 1 2 3; do
             if python satellite/pipeline/history_store.py --year ${{ matrix.year }} --cache samples; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep 30; fi
           done
           exit 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -40,6 +41,7 @@ jobs:
           path: samples/
           if-no-files-found: error
   assemble:
+    if: github.event_name == 'workflow_dispatch'
     needs: collect
     runs-on: ubuntu-latest
     timeout-minutes: 12

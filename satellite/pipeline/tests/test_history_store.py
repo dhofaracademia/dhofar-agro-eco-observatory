@@ -1,9 +1,21 @@
 import sys, unittest, json
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from history_store import aggregate, IDS, digest, footprints, ROOT
+from history_store import year_catalog, aggregate, IDS, digest, footprints, ROOT
 
 class History(unittest.TestCase):
+    def test_catalog_pages_filter_unpinned_products(self):
+        from unittest.mock import Mock
+        rows=list(IDS.values())
+        pages=[dict(features=[dict(id=rows[0]),dict(id='unlisted')],
+                    links=[dict(rel='next',href='https://planetarycomputer.microsoft.com/page2')]),
+               dict(features=[dict(id=rows[1])],links=[])]
+        def get(*args,**kwargs):
+            response=Mock()
+            response.json.return_value=pages.pop(0)
+            return response
+        self.assertEqual(set(year_catalog(2019,get)),set(rows[:2]))
+
     def test_months(self):
         rows = aggregate({'2020-01-01':{'a':[.2,.3]},'2020-01-02':{'a':[.4,.5]},
                           '2021-01-01':{'a':[.1,.6]},'2021-01-02':{}})

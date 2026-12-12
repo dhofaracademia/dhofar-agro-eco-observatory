@@ -89,6 +89,28 @@ def aggregate(records):
             for (k,m),v in sorted(groups.items())]
 
 
+def year_catalog(year, fetch=requests.get):
+    from urllib.parse import urlparse
+    year=int(year)
+    endpoint='https://planetarycomputer.microsoft.com/api/stac/v1/search'
+    params=dict(collections='sentinel-2-l2a',bbox='53.7,17.9,53.98,18.15',limit=100,
+                datetime=f'{year}-01-01T00:00:00Z/{year}-12-31T23:59:59Z')
+    result={}
+    selected={v for k,v in IDS.items() if k.startswith(str(year))}
+    seen=set()
+    while endpoint:
+        if endpoint in seen or urlparse(endpoint).hostname!='planetarycomputer.microsoft.com' or not endpoint.startswith('https://'):
+            raise ValueError('Invalid STAC pagination')
+        seen.add(endpoint)
+        response=fetch(endpoint,params=params,timeout=90)
+        response.raise_for_status()
+        doc=response.json()
+        result.update((f['id'],f) for f in doc['features'] if f['id'] in selected)
+        params=None
+        endpoint=next((link['href'] for link in doc['links'] if link['rel']=='next'),None)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--cache',type=Path,required=True)
@@ -133,6 +155,12 @@ def main():
         for file in args.catalog.glob('s2????.json'):
             for item in json.loads(file.read_text()):
                 items[item['id']]=item
+    else:
+        for year in sorted({d[:4] for d in selected[:args.limit] if not path(d).exists()}):
+            try:
+                items.update(year_catalog(year))
+            except requests.HTTPError as exc:
+                raise SystemExit(f'STAC catalog HTTP {exc.response.status_code}; retry later') from None
     def acquire(day):
         if path(day).exists():return True
         try:
@@ -150,7 +178,7 @@ def main():
             print(day,len(values),flush=True)
             return True
         except Exception as exc:
-            print(day,type(exc).__name__,flush=True)
+            print(day,type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',''),flush=True)
             return False
     selected=sorted(selected,key=lambda d:(d[5:7]!='12',abs(int(d[8:])-8),-int(d[:4])))
     with ThreadPoolExecutor(3) as pool:
