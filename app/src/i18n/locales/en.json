@@ -521,6 +521,18 @@
     }
   },
   "simple": {
+    "freshness": "Latest satellite observation: {{date}} · Last check (Oman): {{check}}",
+    "manifest": "Release manifest",
+    "download": "Download observations",
+    "licence": "Sentinel data licence",
+    "mountainCompare": {
+      "title": "Mountains & khareef (separate map, separate colours)",
+      "body": "In the latest image, dark green means high greenness. In comparison mode green means an increase, brown a decrease, and beige little change. Grey means insufficient data. Check both dates: the difference may be seasonal.",
+      "link": "Try a comparison in Jabal Qara",
+      "closed": "The post-khareef window closed on {{date}}.",
+      "hold": "Tracker dated {{date}}: seed timing remains deferred pending an approved clear scene.",
+      "check": "Check the khareef tracker before planning seeding."
+    },
     "guide": "Start here",
     "guideTitle": "Understand your land, one step at a time",
     "guideIntro": "Choose an area, check when it was observed, then read what the satellite suggests. You do not need to know the technical terms.",
@@ -573,15 +585,15 @@
     },
     "steps": {
       "choose": {
-        "title": "1. Find an area",
+        "title": "Find an area",
         "body": "Open the location checker. Search a known place, enter coordinates or select a monitoring area from the list."
       },
       "read": {
-        "title": "2. Read the observation",
+        "title": "Read the observation",
         "body": "Check the image date and evidence quality before interpreting a colour or a number."
       },
       "act": {
-        "title": "3. Follow up",
+        "title": "Follow up",
         "body": "Compare later observations. A satellite flag is a reason to investigate, not an automatic irrigation or pesticide instruction."
       }
     },
@@ -607,6 +619,26 @@
       "unclear": "Keep the last trusted observation in view and wait for a usable update."
     },
     "terms": {
+      "activity": {
+        "title": "What do the activity labels mean?",
+        "body": "Likely, possible and unlikely describe evidence of agricultural activity, not ownership. We need repeated clear observations. One very green image can still leave a site classified as possible."
+      },
+      "official": {
+        "title": "Can I use this as official evidence?",
+        "body": "Decision support only. These readings are not evidence for subsidy claims or disputes."
+      },
+      "frequency": {
+        "title": "How often are images available?",
+        "body": "Revisits are roughly every five days. Clouds can delay a usable observation despite daily checks."
+      },
+      "authors": {
+        "title": "Who analyzes the imagery?",
+        "body": "An automated pipeline processes the images. AI roles in development documents do not represent certified human sign-off."
+      },
+      "cite": {
+        "title": "How do I download and cite the data?",
+        "body": "Cite Dhofar Agro & Eco Observatory, the file’s release ID, observation date and Copernicus imagery. The linked terms cover Sentinel source data only."
+      },
       "aou": {
         "title": "What is a monitoring area?",
         "body": "An area grouped from satellite observations for repeated monitoring. It is not an official farm boundary, land title or ownership record. Technical abbreviation: AOU."

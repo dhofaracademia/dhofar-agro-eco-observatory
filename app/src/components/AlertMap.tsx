@@ -1,3 +1,4 @@
+import { COLORS } from "../lib/alertColors";
 import { fetchReleaseData } from "../lib/releaseData";
 import { useEffect, useMemo, useState } from "react";
 import { MapContainer, TileLayer, GeoJSON, Rectangle, Marker, Popup, useMap } from "react-leaflet";
@@ -56,14 +57,6 @@ type AlertFC = {
     note?: string;
     window_bbox?: number[];
   };
-};
-
-const COLORS: Record<string, string> = {
-  bare: "#d6c3a3",
-  healthy: "#2f6b3a",
-  water_attention: "#0284c7",
-  vigor_attention: "#d97706",
-  unclear: "#78716c",
 };
 
 const icon = L.divIcon({
