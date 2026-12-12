@@ -14,3 +14,4 @@
 - C1 · نقل نصوص الرئيسية والخريطة إلى ملفات اللغات وفحص الصفحات / Move home and map copy into locales and check pages too
 - E3 · تحسين الخط البديل واختبار التباين وتوثيق اختبار القراء المعلّق / Check bulletin contrast and document the pending reader test
 - D3 · تسجيل حدود القياس وتحيز الاختيار عند كل إصدار / Record sampling and selection limits for each release
+- C5a · تسريع تحميل صورة ثمريت وإزالة انتظار الخطوط الخارجية / Deliver a lightweight satellite preview and remove blocking remote fonts
