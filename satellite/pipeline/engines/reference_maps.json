@@ -1,0 +1,126 @@
+{
+  "esa-worldcover": {
+    "source": "ESA_WorldCover_10m_2021_v200_N18E051",
+    "year": 2021,
+    "code": 40,
+    "areas": {
+      "8ad49dd328118bb71f9c129ab87f12a2c9d4474379770c0b0d469e28987dc37e": {
+        "crop_fraction": 0.0,
+        "valid": 3051,
+        "total": 3051
+      },
+      "7e05bbcc6c9d41db8f5fce5b6e8e302a3fc58f00a5c30eefc237ddc0e379a941": {
+        "crop_fraction": 0.0,
+        "valid": 12326,
+        "total": 12326
+      },
+      "08401dc78575e443684bbd37b7d3f52b6a04a986482169e7839852825779c7f4": {
+        "crop_fraction": 0.7982,
+        "valid": 6104,
+        "total": 6104
+      },
+      "12eb79f2e76b5aed9f80a118c92370bf4f8f000b79870eb534005cc6d794e446": {
+        "crop_fraction": 0.0,
+        "valid": 3094,
+        "total": 3094
+      },
+      "a65e5ab8a347b8519ce8f8c5df509a2928928790c5c2f213b4811847d765d2eb": {
+        "crop_fraction": 0.0,
+        "valid": 3043,
+        "total": 3043
+      },
+      "aa1b75090f063c984b9994d1519c19eb0d14bfb2294d46ec09ac717b91d55783": {
+        "crop_fraction": 0.0,
+        "valid": 6158,
+        "total": 6158
+      },
+      "db3b0955ac1529aae5695f03af11b239c9ac94d9e55f8e468e6e35a260b81aa2": {
+        "crop_fraction": 0.0,
+        "valid": 3096,
+        "total": 3096
+      },
+      "866ab3fa876c95614e114179259dc1a990209d5458630c144941722188842fc7": {
+        "crop_fraction": 0.0,
+        "valid": 3047,
+        "total": 3047
+      },
+      "8390ef9e1fab59f485be47822b210aff1cda75c4186960b46eaeb64a683a781c": {
+        "crop_fraction": 0.0,
+        "valid": 3098,
+        "total": 3098
+      },
+      "4adb94c0cf818d13545075414acace8b09f7726503a495232f09f508370c0248": {
+        "crop_fraction": 0.0,
+        "valid": 3045,
+        "total": 3045
+      },
+      "fee256dad20bc8166ba28597e31fb28db5e6c599ddce3f05e365bc761d3300c2": {
+        "crop_fraction": 0.0,
+        "valid": 3098,
+        "total": 3098
+      }
+    }
+  },
+  "io-lulc-annual-v02": {
+    "source": "39Q-2023",
+    "year": 2023,
+    "code": 5,
+    "areas": {
+      "8ad49dd328118bb71f9c129ab87f12a2c9d4474379770c0b0d469e28987dc37e": {
+        "crop_fraction": 0.0,
+        "valid": 2500,
+        "total": 2500
+      },
+      "7e05bbcc6c9d41db8f5fce5b6e8e302a3fc58f00a5c30eefc237ddc0e379a941": {
+        "crop_fraction": 0.0,
+        "valid": 10000,
+        "total": 10000
+      },
+      "08401dc78575e443684bbd37b7d3f52b6a04a986482169e7839852825779c7f4": {
+        "crop_fraction": 0.9536,
+        "valid": 5000,
+        "total": 5000
+      },
+      "12eb79f2e76b5aed9f80a118c92370bf4f8f000b79870eb534005cc6d794e446": {
+        "crop_fraction": 0.6128,
+        "valid": 2500,
+        "total": 2500
+      },
+      "a65e5ab8a347b8519ce8f8c5df509a2928928790c5c2f213b4811847d765d2eb": {
+        "crop_fraction": 0.0,
+        "valid": 2500,
+        "total": 2500
+      },
+      "aa1b75090f063c984b9994d1519c19eb0d14bfb2294d46ec09ac717b91d55783": {
+        "crop_fraction": 0.0,
+        "valid": 5000,
+        "total": 5000
+      },
+      "db3b0955ac1529aae5695f03af11b239c9ac94d9e55f8e468e6e35a260b81aa2": {
+        "crop_fraction": 0.0,
+        "valid": 2500,
+        "total": 2500
+      },
+      "866ab3fa876c95614e114179259dc1a990209d5458630c144941722188842fc7": {
+        "crop_fraction": 0.0,
+        "valid": 2500,
+        "total": 2500
+      },
+      "8390ef9e1fab59f485be47822b210aff1cda75c4186960b46eaeb64a683a781c": {
+        "crop_fraction": 0.0,
+        "valid": 2500,
+        "total": 2500
+      },
+      "4adb94c0cf818d13545075414acace8b09f7726503a495232f09f508370c0248": {
+        "crop_fraction": 0.0,
+        "valid": 2500,
+        "total": 2500
+      },
+      "fee256dad20bc8166ba28597e31fb28db5e6c599ddce3f05e365bc761d3300c2": {
+        "crop_fraction": 0.0,
+        "valid": 2500,
+        "total": 2500
+      }
+    }
+  }
+}
