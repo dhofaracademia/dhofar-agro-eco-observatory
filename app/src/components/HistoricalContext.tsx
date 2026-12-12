@@ -26,6 +26,7 @@ export function HistoricalContext({id}:{id:string}) {
     {u?.first_persistent && <p>{s.first} {fmt.format(u.first_persistent)} · {s.limit}</p>}
     <p>{!u || u.change === 'insufficient' ? s.method : s.note}</p>
     <p className="font-bold">{s.tier}</p>
+    <p>{s.review}</p>
     <p>{s.selection}</p>
   </section>;
 }

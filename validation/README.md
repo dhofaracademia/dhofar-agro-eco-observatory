@@ -37,3 +37,9 @@ Record source, license and IDs in benchmark_v1/labels.csv. Compute unweighted
 Cohen's kappa before adjudicating disagreements. Land cover alone cannot label
 activity or month-to-month departures: these require separate temporal labels.
 Freeze only after provenance and independence review.
+
+## Independent review / المراجعة المستقلة
+Pending, not submitted. [Methods](methods.md) · [benchmark](benchmark_v1/) · [metrics code](benchmark.py).
+No adjudicated points, accuracy estimates, signed review or reviewer responses yet.
+Freeze the labelled dataset and matching code tag before sending; publish verbatim consented comments and responses with dates.
+لم تُرسل الحزمة بعد. لا توجد نتائج دقة مستقلة أو تعليقات منشورة.
