@@ -43,6 +43,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/ar/:path*", "destination": "/ar/index.html" },
+    { "source": "/en/:path*", "destination": "/en/index.html" },
     {
       "source": "/((?!api/|brand/|\\.|validation/|data/|previews/|leaflet/|assets/|robots.txt|sitemap.xml|favicon.svg|favicon.ico).*)",
       "destination": "/index.html"
