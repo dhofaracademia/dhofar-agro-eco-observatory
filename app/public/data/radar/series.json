@@ -264,7 +264,7 @@
       "vh_db": -16.819,
       "vh_vv": 0.30154,
       "pixels": 2548,
-      "possible_irrigation": false
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000005",
@@ -300,7 +300,7 @@
       "vh_db": -16.128,
       "vh_vv": 0.33879,
       "pixels": 2548,
-      "possible_irrigation": false
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000008",
@@ -451,7 +451,7 @@
       "vh_db": -16.705,
       "vh_vv": 0.30113,
       "pixels": 2548,
-      "possible_irrigation": false
+      "possible_irrigation": null
     },
     {
       "id": "AOU-NJ-000005",

@@ -6,3 +6,4 @@ A3: sites were selected by 2026 greenness. A new signal is not necessarily a new
 
 ## Releases
 - `20261209T185936Z-41967e6d`: compare only matching footprint methods; 2026 selection bias applies. Screening only. / قارن النطاقات المتطابقة فقط؛ تحيز اختيار ٢٠٢٦ قائم. للفرز فقط.
+- `20261212T141218Z-a1000007`: compare only matching footprint methods; 2026 selection bias applies. Screening only. / قارن النطاقات المتطابقة فقط؛ تحيز اختيار ٢٠٢٦ قائم. للفرز فقط.
