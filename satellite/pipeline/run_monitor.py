@@ -692,6 +692,10 @@ def main() -> int:
         return 2
 
     # Single classify pass for ALL dates → same classifier for map + timeseries
+    from engines.season import split_controls, publish_season, CONTROL_PATH, SUMMARY_PATH
+    all_features, control_rows = split_controls(all_features)
+    if not all_features:
+        return 2
     all_classified = classify_alerts(all_features)
     latest_date = max(f["properties"]["date"] for f in all_classified)
     latest_feats = [f for f in all_classified if f["properties"]["date"] == latest_date]
@@ -981,7 +985,11 @@ def main() -> int:
             return drc if drc else 5
 
         # Full-release atomic promote (R3-3): snapshot last-good + full rollback
+        old_controls = OUT_DATA / CONTROL_PATH
+        previous = json.loads(old_controls.read_text()) if old_controls.exists() else {}
+        publish_season(stage_root, control_rows, previous, WINDOW_BBOX, latest_date, run_id)
         promote = [
+            CONTROL_PATH, SUMMARY_PATH,
             "latest_alerts.geojson",
             "timeseries.json",
             "aou/aou_observations.json",

@@ -390,6 +390,79 @@
       "Mountain seeding Hold — post-khareef MPI (2026-09-15–2026-10-31) plus Agrofostery SHA is required before seeding recommendations. Status view is allowed now. This is not an official planting plan and not EA-approved."
     ]
   },
+  "evidence": {
+    "single": "The only strong signal comes from a newly detected unit. This does not establish a seasonal increase.",
+    "majority": "Most strong signals come from new units ({{recent}} of {{strong}}).",
+    "two": "New units among the two strong signals: {{recent}}.",
+    "releaseNote": "Starting with the first release containing controls, their cells are excluded from alert counts. Earlier totals may differ.",
+    "more": "More",
+    "switchLanguage": "العربية",
+    "source": "Contains modified Copernicus Sentinel data. Source: Microsoft Planetary Computer.",
+    "sensor": "Copernicus Sentinel-2 L2A / Microsoft Planetary Computer",
+    "noSeasonalSummaryForThisRelease": "No seasonal summary for this release.",
+    "observation": "Observation ",
+    "firstDetectedThisSeason": "First detected this season: ",
+    "greened": "Greened",
+    "stable": "Stable",
+    "declined": "Declined",
+    "notEnoughObservations": "Not enough observations",
+    "seasonVsEarlierWindow": "Season vs earlier window",
+    "september": "September",
+    "novemberDecember": "November–December",
+    "eachWindowNeedsAtLeastThree": "Each window needs at least three clear observations.",
+    "peakToLastClearObservation": "Peak to last clear observation: ",
+    "harvestPausedIrrigationOrSeasonalChange": "Harvest, paused irrigation or seasonal change are possible. Compare the next observations before drawing conclusions.",
+    "monthlyMediansAndDesertComparison": "Monthly medians and desert comparison",
+    "ndviChangeMinusDesertChangeOn": "NDVI change minus desert change on shared dates: ",
+    "positiveMeansMoreChangeTowardGreen": "Positive means more change toward green than the reference. Descriptive threshold: ",
+    "readings": "Readings: ",
+    "provisionalSatelliteOnlyNotIndependentlyValidated": "Provisional, satellite only, not independently validated.",
+    "showDesertControlsPurpleNotFarms": "Show desert controls (purple, not farms)",
+    "controlNotAFarm": "Control — not a farm",
+    "show500MDebugGrid": "Show 500 m debug grid",
+    "debugLayerOnlyAndALarge": "Debug layer only, and a large download. Cells without enough observations are shown as unclear, not as healthy or moisture stress.",
+    "regionalMonitoring": "Regional monitoring",
+    "chooseAnAreaAndAView": "Choose an area and a view, then tap a colored square to read its result.",
+    "studyArea": "Study area",
+    "whatWouldYouLikeToSee": "What would you like to see?",
+    "greennessInTheLatestImage": "Greenness in the latest image",
+    "changeBetweenTwoImages": "Change between two images",
+    "checkForUpdates": "Check for updates",
+    "loadingCoverage": "Loading coverage…",
+    "couldNotLoadReadingsMatchingThese": "Could not load readings matching these boundaries. Please retry.",
+    "studyAreaAddedItsFirstReading": "Study area added. Its first reading has not been published; displayed boundaries do not imply measurements are available.",
+    "theLastAutomaticUpdateFailedThe": "The last automatic update failed. The last published result is shown when available.",
+    "updateStatusIsUnavailableCheckThe": "Update status is unavailable. Check the image date.",
+    "noComparableObservationsGreyDoesNot": "No comparable observations. Grey does not mean greenness decreased.",
+    "showLatestImage": "Show latest image",
+    "thisImageIsOverTwoWeeks": "This image is over two weeks old and may not represent current conditions.",
+    "previousImage": "Previous image",
+    "latestImage": "Latest image",
+    "clearInLatestImage": "Clear in latest image",
+    "studyAreaLabel": "Study area",
+    "km": "km²",
+    "mapColorsAndSquareCounts": "Map colors and square counts",
+    "from": "From ",
+    "to": " to ",
+    "imageDate": "Image date: ",
+    "greennessIndexDifference": "Greenness index difference",
+    "greennessIndex": "Greenness index",
+    "clearInTheLatestImageHere": "Clear in the latest image here: ",
+    "outlinesCoverOnlyPartOfEach": "Outlines cover only part of each region. Counts refer to grid squares, not land area or farms.",
+    "imagesAreCheckedDailyThisButton": "Images are checked daily; this button retrieves published results, not a new satellite acquisition. Clouds or shadows may obscure parts of an area.",
+    "eachCellSummarizesPartOfThe": "Each cell summarizes part of the area, not a farm boundary. Lower greenness can be seasonal; it does not establish drought or crop damage.",
+    "howWasThisReadingCalculated": "How was this reading calculated?",
+    "sentinel2ImageryExcludingCloudsShadows": "Sentinel-2 imagery excluding clouds, shadows and water. Samples every 60 m are grouped into approximately 960 m cells clipped to the study boundary. Clear area is estimated from samples, not every native pixel. Changes use the same clear locations on both dates, requiring at least 50 samples and 50% coverage per cell. Change colors use a descriptive ±0.05 threshold, not statistical significance or an agricultural alert.",
+    "estimatedClearArea": "Estimated clear area",
+    "insufficientData": "Insufficient data",
+    "highGreenness": "High greenness",
+    "moderateGreenness": "Moderate greenness",
+    "lowGreenness": "Low greenness",
+    "veryLowGreenness": "Very low greenness",
+    "greennessIncreased": "Greenness increased",
+    "littleChange": "Little change",
+    "greennessDecreased": "Greenness decreased"
+  },
   "footer": "These readings support exploration. Verify crop conditions in the field.",
   "live": {
     "source": "Source",
@@ -522,6 +595,18 @@
     }
   },
   "simple": {
+    "freshness": "Latest satellite observation: {{date}} · Last check (Oman): {{check}}",
+    "manifest": "Release manifest",
+    "download": "Download observations",
+    "licence": "Sentinel data licence",
+    "mountainCompare": {
+      "title": "Mountains & khareef (separate map, separate colours)",
+      "body": "In the latest image, dark green means high greenness. In comparison mode green means an increase, brown a decrease, and beige little change. Grey means insufficient data. Check both dates: the difference may be seasonal.",
+      "link": "Try a comparison in Jabal Qara",
+      "closed": "The post-khareef window closed on {{date}}.",
+      "hold": "Tracker dated {{date}}: seed timing remains deferred pending an approved clear scene.",
+      "check": "Check the khareef tracker before planning seeding."
+    },
     "guide": "Start here",
     "guideTitle": "Understand your land, one step at a time",
     "guideIntro": "Choose an area, check when it was observed, then read what the satellite suggests. You do not need to know the technical terms.",
@@ -574,15 +659,15 @@
     },
     "steps": {
       "choose": {
-        "title": "1. Find an area",
+        "title": "Find an area",
         "body": "Open the location checker. Search a known place, enter coordinates or select a monitoring area from the list."
       },
       "read": {
-        "title": "2. Read the observation",
+        "title": "Read the observation",
         "body": "Check the image date and evidence quality before interpreting a colour or a number."
       },
       "act": {
-        "title": "3. Follow up",
+        "title": "Follow up",
         "body": "Compare later observations. A satellite flag is a reason to investigate, not an automatic irrigation or pesticide instruction."
       }
     },
@@ -608,6 +693,26 @@
       "unclear": "Keep the last trusted observation in view and wait for a usable update."
     },
     "terms": {
+      "activity": {
+        "title": "What do the activity labels mean?",
+        "body": "Likely, possible and unlikely describe evidence of agricultural activity, not ownership. We need repeated clear observations. One very green image can still leave a site classified as possible."
+      },
+      "official": {
+        "title": "Can I use this as official evidence?",
+        "body": "Decision support only. These readings are not evidence for subsidy claims or disputes."
+      },
+      "frequency": {
+        "title": "How often are images available?",
+        "body": "Revisits are roughly every five days. Clouds can delay a usable observation despite daily checks."
+      },
+      "authors": {
+        "title": "Who analyzes the imagery?",
+        "body": "An automated pipeline processes the images. AI roles in development documents do not represent certified human sign-off."
+      },
+      "cite": {
+        "title": "How do I download and cite the data?",
+        "body": "Cite Dhofar Agro & Eco Observatory, the file’s release ID, observation date and Copernicus imagery. The linked terms cover Sentinel source data only."
+      },
       "aou": {
         "title": "What is a monitoring area?",
         "body": "An area grouped from satellite observations for repeated monitoring. It is not an official farm boundary, land title or ownership record. Technical abbreviation: AOU."

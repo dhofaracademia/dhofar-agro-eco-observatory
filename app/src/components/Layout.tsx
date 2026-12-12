@@ -39,7 +39,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <NavLink to={base + "/map"} className={linkClass}>{t("nav.map")}</NavLink>
             <button type="button" className="min-h-11 px-2 text-sm font-bold text-crop-700 lg:hidden"
               aria-controls="more-links" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-              {locale === "ar" ? "المزيد" : "More"} <span aria-hidden="true">{menu ? "−" : "+"}</span>
+              {t('evidence.more')} <span aria-hidden="true">{menu ? "−" : "+"}</span>
             </button>
             <div id="more-links" className={`order-last w-full flex-wrap gap-1 lg:order-none lg:flex lg:w-auto ${menu ? "flex" : "hidden"}`}>
               {["analysis", "gallery", "guide", "about"].map(path =>
@@ -51,7 +51,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               to={{ pathname: location.pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${other}`), search: location.search, hash: location.hash }}
               className="inline-flex min-h-11 items-center rounded-full border border-sand-300 px-3 py-1.5 text-sm font-semibold text-sand-800 hover:bg-sand-100"
             >
-              {other === "ar" ? "العربية" : "English"}
+              {t('evidence.switchLanguage')}
             </Link>
           </nav>
         </div>

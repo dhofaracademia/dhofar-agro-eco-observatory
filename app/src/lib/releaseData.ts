@@ -1,6 +1,6 @@
 import { publicUrl } from './publicUrl';
 
-type Release = { release_id: string; path: string };
+type Release = { release_id: string; path: string; artifacts?: string[] };
 let release: Promise<Release | null> | undefined;
 
 /** Pin one immutable release for this page session; never mix per-file fallbacks. */
