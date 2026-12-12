@@ -116,8 +116,8 @@ def summarize(ledger, registry, controls, asof):
             new.append(u["aou_id"])
         if u.get("ag_class") in ("likely", "very_likely") and u.get("last_seen_date") == asof and asof[:4] == str(year):
             strong.append(u["aou_id"])
-    return {"year": year, "as_of": asof, "new_units": new, "strong_current": strong,
-            "majority_new": len(set(new).intersection(strong)) * 2 > len(strong),
+    return {"year": year, "as_of": asof, "controls_excluded_from_alerts": True, "new_units": new, "strong_current": strong,
+            "majority_new": len(strong) >= 3 and len(set(new).intersection(strong)) * 2 > len(strong),
             "units": [seasonal_unit(u, year, reference) for u in ledger["units"]],
             "verification": "satellite_only", "validation": "not_validated", "provisional": True}
 

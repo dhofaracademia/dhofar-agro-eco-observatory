@@ -257,7 +257,7 @@ export default function AlertMap({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="flex items-center gap-2 text-sm text-sand-800">
           <input type="checkbox" checked={controls} onChange={e => setControls(e.target.checked)} />
-          {i18n.language === 'ar' ? 'إظهار المراجع الصحراوية (بنفسجي، ليست مزارع)' : 'Show desert controls (purple, not farms)'}
+          {t('evidence.showDesertControlsPurpleNotFarms')}
         </label>
         <label className="flex items-center gap-2 text-sm text-sand-800">
           <input type="checkbox" checked={hideBare} onChange={(e) => setHideBare(e.target.checked)} />
@@ -265,11 +265,7 @@ export default function AlertMap({
         </label>
         <label className="flex items-center gap-2 text-sm text-sand-800">
           <input type="checkbox" checked={showDebugGrid} onChange={(e) => setShowDebugGrid(e.target.checked)} />
-          {t("map.showDebugGrid", {
-            defaultValue: i18n.language?.startsWith("ar")
-              ? "أظهر شبكة التصحيح 500 م"
-              : "Show 500 m debug grid",
-          })}
+          {t('evidence.show500MDebugGrid')}
         </label>
         <div className="flex flex-wrap gap-3 text-xs">
           {(["bare", "healthy", "water_attention", "vigor_attention", "unclear"] as const).map((k) => (
@@ -282,11 +278,7 @@ export default function AlertMap({
       </div>
       {showDebugGrid && (
         <p className="text-xs leading-relaxed text-amber-950">
-          {t("map.debugGridNote", {
-            defaultValue: i18n.language?.startsWith("ar")
-              ? "طبقة تصحيح فقط، والملف كبير. الخلايا التي لا تملك مشاهدات كافية تُعرض كدليل غير كافٍ، لا كحالة سليمة أو إجهاد رطوبة."
-              : "Debug layer only, and a large download. Cells without enough observations are shown as unclear, not as healthy or moisture stress.",
-          })}
+          {t('evidence.debugLayerOnlyAndALarge')}
         </p>
       )}
       <NajdSeasonalChip always />

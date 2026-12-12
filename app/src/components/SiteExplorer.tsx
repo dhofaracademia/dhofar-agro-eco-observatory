@@ -115,7 +115,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
         <details className="text-sm"><summary className="cursor-pointer font-semibold">{t('explore.evidence')}</summary><dl className="mt-3 grid gap-3 sm:grid-cols-2">
           <div><dt>{t('explore.clearArea')}</dt><dd>{typeof feature.properties.valid_area_fraction === 'number' ? `${Math.round(feature.properties.valid_area_fraction * 100)}%` : t('simple.unavailable')}</dd></div>
           <div><dt>{t('explore.observations')}</dt><dd>{feature.properties.n_clear_dates ?? t('simple.unavailable')}</dd></div>
-          <div><dt>{t('live.source')}</dt><dd>Copernicus Sentinel-2 L2A / Microsoft Planetary Computer</dd></div>
+          <div><dt>{t('live.source')}</dt><dd>{t('evidence.sensor')}</dd></div>
           <div><dt>{t('explore.identifier')}</dt><dd>{selectedId}</dd></div>
         </dl><p className="mt-3 leading-relaxed">{t('explore.limits')}</p></details>
       </article>}

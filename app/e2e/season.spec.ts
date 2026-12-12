@@ -21,3 +21,19 @@ for (const lang of ['ar','en']) test('season evidence and optional controls ' + 
   const controls = JSON.parse(readFileSync('public/data/controls/control_observations.json','utf8'));
   await expect(page.locator('.desert-control')).toHaveCount(controls.features.filter((f:any) => f.properties.active).length);
 });
+
+test('all components keep bilingual copy in locale files', async () => {
+  const {readdirSync} = await import('node:fs');
+  for (const file of readdirSync('src/components').filter(f => f.endsWith('.tsx'))) {
+    const source = readFileSync('src/components/' + file,'utf8');
+    expect(source.match(/[\u0621-\u064a]|>\s*[A-Za-z]+ [A-Za-z]+[^{}<>]*<\//g),file).toBeNull();
+  }
+});
+
+test('one new signal never becomes a majority claim', async ({page}) => {
+  const {release_id}=JSON.parse(readFileSync('public/data/latest_release.json','utf8'));
+  await page.route('**/season_summary.json',r=>r.fulfill({json:{release_id,as_of:'2026-12-08',strong_current:['one'],new_units:['one'],majority_new:true}}));
+  await page.goto('/en/analysis');
+  await expect(page.getByTestId('season-note')).toContainText('only strong signal');
+  await expect(page.getByTestId('season-note')).not.toContainText('Most strong');
+});
