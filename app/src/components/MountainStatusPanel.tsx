@@ -1,3 +1,4 @@
+import { RadarEvidence, StaleWarning } from './RadarEvidence';
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { publicUrl } from "../lib/publicUrl";
@@ -105,6 +106,7 @@ export default function MountainStatusPanel() {
         <p className="mb-3 text-xs text-sand-800/80">
           {ar ? data?.properties?.note_ar : data?.properties?.note_en}
         </p>
+        {data && <StaleWarning date={data.asof_date} />}
         {error && <p className="text-xs text-red-700">{t("khareefStatus.loadError")}</p>}
         {!data && !error && <p className="text-xs text-sand-800/60">{t("khareefStatus.loading")}</p>}
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -133,6 +135,7 @@ export default function MountainStatusPanel() {
                     {p.product_kind ?? "insufficient"}
                   </span>
                 </div>
+                <RadarEvidence id={p.segment_id} />
                 <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-sand-800/80">
                   <dt>NDVI</dt>
                   <dd>{p.ndvi == null ? t("khareefStatus.nullProxy") : p.ndvi.toFixed(3)}</dd>

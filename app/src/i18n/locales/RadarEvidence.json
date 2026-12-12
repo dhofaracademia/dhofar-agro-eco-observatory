@@ -1,0 +1,18 @@
+{
+  "ar": {
+    "title": "ماذا رصد الرادار؟",
+    "note": "إشارة أولية تتأثر بالنبات والرطوبة وخشونة السطح، ولا تثبت وجود ماء أو زراعة.",
+    "stale": "مرّ أكثر من أسبوع على هذه البيانات. راجع التاريخ قبل استخدامها.",
+    "empty": "لا توجد قراءة رادار كافية.",
+    "details": "قراءات المسار نفسه",
+    "orbit": "المسار"
+  },
+  "en": {
+    "title": "What did radar see?",
+    "note": "Provisional proxy affected by vegetation, moisture and surface roughness. It cannot establish water availability or cultivation.",
+    "stale": "These data are over a week old. Check the date before using them.",
+    "empty": "No usable radar reading.",
+    "details": "Same-orbit readings",
+    "orbit": "Orbit"
+  }
+}

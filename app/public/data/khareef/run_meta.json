@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-09-19T11:37:08.525795+00:00",
-  "asof_date": "2026-09-19",
+  "generated_at": "2026-12-12T01:48:31.563009+00:00",
+  "asof_date": "2026-12-12",
   "timezone_note": "asof_date is Asia/Muscat calendar date",
   "status": "pilot_unverified",
   "layer": "khareef_status_tracker",
@@ -9,8 +9,8 @@
   "provisional": true,
   "product_stamp": "provisional_satellite_analytical_service",
   "product_kind": "onset_window_dry_mpi_provisional",
-  "khareef_stage": "late_khareef",
-  "stage_method": "calendar_heuristic_post_window_pending_clear_scene",
+  "khareef_stage": "insufficient",
+  "stage_method": "calendar_heuristic",
   "stage_enum": [
     "pre_khareef",
     "onset",
@@ -115,6 +115,7 @@
   "post_khareef_gate": {
     "window_start": "2026-09-15",
     "window_end": "2026-10-31",
+    "closed": true,
     "requires": [
       "ge1_clear_S2_L2A_SCL",
       "product_kind_post_khareef_or_insufficient",
@@ -145,5 +146,16 @@
     "experimental_seeding_toggle"
   ],
   "ai_pipeline_role": true,
-  "human_review": "pending"
+  "human_review": "pending",
+  "radar_evidence": {
+    "path": "radar/series.json",
+    "validation": "not_validated",
+    "latest_by_segment": {
+      "sarfait": "2026-12-03",
+      "qamar": "2026-12-03",
+      "qara": "2026-12-10",
+      "samhan": "2026-12-10",
+      "mirbat_mughsayl": "2026-12-10"
+    }
+  }
 }

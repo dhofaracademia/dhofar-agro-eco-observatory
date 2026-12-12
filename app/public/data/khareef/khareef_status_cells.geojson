@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "name": "khareef_status_cells",
-  "generated_at": "2026-09-19T11:37:08.525772+00:00",
-  "asof_date": "2026-09-19",
+  "generated_at": "2026-12-12T01:48:31.562989+00:00",
+  "asof_date": "2026-12-12",
   "domain": "fog_escarpment",
   "properties": {
     "note_en": "Khareef status — vegetation and moisture indicators. Not a seeding recommendation.",
@@ -10,8 +10,8 @@
     "version": "0.4-status-1",
     "product_kind": "onset_window_dry_mpi_provisional",
     "product_stamp": "provisional_satellite_analytical_service",
-    "khareef_stage": "late_khareef",
-    "stage_method": "calendar_heuristic_post_window_pending_clear_scene",
+    "khareef_stage": "insufficient",
+    "stage_method": "calendar_heuristic",
     "timing": "deferred",
     "seeding_recommendation": "hold",
     "partner_surface": "status_only",
@@ -19,7 +19,7 @@
     "post_khareef_window": {
       "start": "2026-09-15",
       "end": "2026-10-31",
-      "open_for_post_stamp": true,
+      "open_for_post_stamp": false,
       "post_stamp_allowed": false,
       "reason": "Requires ≥1 SCL-clear S2 L2A in window + product_kind post_khareef_mpi + pipeline Approve SHA"
     },
@@ -73,12 +73,23 @@
         "action": null,
         "mpi": null,
         "scene_cite": null,
-        "asof_date": "2026-09-19",
+        "asof_date": "2026-12-12",
         "why": [
           "Status cell only — vegetation/moisture indicators, not a plant-here site.",
           "Seeding-rec Hold (3.B) until post-khareef MPI window + pipeline Approve.",
           "Fog species catalog is list-only — not mixed onto this cell as a rec."
-        ]
+        ],
+        "radar_proxy": {
+          "id": "sarfait",
+          "date": "2026-12-03",
+          "source": "S1D_IW_GRDH_1SDV_20261203T143826_20261203T143851_005742_00B0A0_rtc",
+          "orbit": 101,
+          "direction": "ascending",
+          "vv_db": -5.842,
+          "vh_db": -12.039,
+          "vh_vv": 0.24005,
+          "pixels": 9022
+        }
       }
     },
     {
@@ -121,12 +132,23 @@
         "action": null,
         "mpi": null,
         "scene_cite": null,
-        "asof_date": "2026-09-19",
+        "asof_date": "2026-12-12",
         "why": [
           "Status cell only — vegetation/moisture indicators, not a plant-here site.",
           "Seeding-rec Hold (3.B) until post-khareef MPI window + pipeline Approve.",
           "Fog species catalog is list-only — not mixed onto this cell as a rec."
-        ]
+        ],
+        "radar_proxy": {
+          "id": "qamar",
+          "date": "2026-12-03",
+          "source": "S1D_IW_GRDH_1SDV_20261203T143826_20261203T143851_005742_00B0A0_rtc",
+          "orbit": 101,
+          "direction": "ascending",
+          "vv_db": -6.79,
+          "vh_db": -13.173,
+          "vh_vv": 0.23,
+          "pixels": 8987
+        }
       }
     },
     {
@@ -151,8 +173,8 @@
           17.22
         ],
         "optional_segment": false,
-        "khareef_stage": "late_khareef",
-        "stage_method": "calendar_heuristic_post_window_pending_clear_scene",
+        "khareef_stage": "insufficient",
+        "stage_method": "calendar_heuristic",
         "ndvi": null,
         "ndmi": null,
         "ndre": null,
@@ -182,12 +204,23 @@
           "cloud_cover": null,
           "note": "Cited from mountain_pilot mpi_run_meta (onset T0); not a live peak/post claim."
         },
-        "asof_date": "2026-09-19",
+        "asof_date": "2026-12-12",
         "why": [
           "Status cell only — vegetation/moisture indicators, not a plant-here site.",
           "Seeding-rec Hold (3.B) until post-khareef MPI window + pipeline Approve.",
           "Fog species catalog is list-only — not mixed onto this cell as a rec."
-        ]
+        ],
+        "radar_proxy": {
+          "id": "qara",
+          "date": "2026-12-10",
+          "source": "S1D_IW_GRDH_1SDV_20261210T143015_20261210T143044_005844_00B434_rtc",
+          "orbit": 28,
+          "direction": "ascending",
+          "vv_db": -8.386,
+          "vh_db": -15.067,
+          "vh_vv": 0.21476,
+          "pixels": 8959
+        }
       }
     },
     {
@@ -230,12 +263,23 @@
         "action": null,
         "mpi": null,
         "scene_cite": null,
-        "asof_date": "2026-09-19",
+        "asof_date": "2026-12-12",
         "why": [
           "Status cell only — vegetation/moisture indicators, not a plant-here site.",
           "Seeding-rec Hold (3.B) until post-khareef MPI window + pipeline Approve.",
           "Fog species catalog is list-only — not mixed onto this cell as a rec."
-        ]
+        ],
+        "radar_proxy": {
+          "id": "samhan",
+          "date": "2026-12-10",
+          "source": "S1D_IW_GRDH_1SDV_20261210T143015_20261210T143044_005844_00B434_rtc",
+          "orbit": 28,
+          "direction": "ascending",
+          "vv_db": -5.926,
+          "vh_db": -12.205,
+          "vh_vv": 0.23556,
+          "pixels": 9011
+        }
       }
     },
     {
@@ -278,12 +322,23 @@
         "action": null,
         "mpi": null,
         "scene_cite": null,
-        "asof_date": "2026-09-19",
+        "asof_date": "2026-12-12",
         "why": [
           "Status cell only — vegetation/moisture indicators, not a plant-here site.",
           "Seeding-rec Hold (3.B) until post-khareef MPI window + pipeline Approve.",
           "Fog species catalog is list-only — not mixed onto this cell as a rec."
-        ]
+        ],
+        "radar_proxy": {
+          "id": "mirbat_mughsayl",
+          "date": "2026-12-10",
+          "source": "S1D_IW_GRDH_1SDV_20261210T143015_20261210T143044_005844_00B434_rtc",
+          "orbit": 28,
+          "direction": "ascending",
+          "vv_db": -26.768,
+          "vh_db": -27.141,
+          "vh_vv": 0.91772,
+          "pixels": 8981
+        }
       }
     }
   ]
