@@ -17,6 +17,14 @@ for (const lang of ['ar','en']) test('season evidence and optional controls ' + 
   const toggle = page.getByRole('checkbox',{name:lang === 'ar' ? /المراجع الصحراوية/ : /Show desert controls/});
   await expect(toggle).not.toBeChecked();
   await expect(page.locator('.desert-control')).toHaveCount(0);
+  const pivots=page.getByTestId('pivots');
+  await expect(pivots).not.toBeChecked();
+  await pivots.check();
+  const candidates=JSON.parse(readFileSync('public/data/events/pivot_candidates.geojson','utf8'));
+  await expect(page.locator('.pivot-candidate')).toHaveCount(candidates.features.length);
+  await page.locator('.pivot-candidate').first().evaluate(e=>e.closest('.leaflet-container')?.scrollIntoView({block:'center'}));
+  await page.screenshot({path:info.outputPath('pivots-'+lang+'.png')});
+  await pivots.uncheck();
   await toggle.check();
   const controls = JSON.parse(readFileSync('public/data/controls/control_observations.json','utf8'));
   await expect(page.locator('.desert-control')).toHaveCount(controls.features.filter((f:any) => f.properties.active).length);

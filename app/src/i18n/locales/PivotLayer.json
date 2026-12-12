@@ -1,0 +1,10 @@
+{
+  "ar": {
+    "toggle": "إظهار دوائر رصد محتملة في جزء من النجد",
+    "label": "نمط دائري محتمل، لا يثبت وجود مزرعة أو حدود ملكية. سنوات الرصد:"
+  },
+  "en": {
+    "toggle": "Show possible circular fields in part of Najd",
+    "label": "Possible circular pattern, not proof of a farm or property boundary. Detection years:"
+  }
+}
