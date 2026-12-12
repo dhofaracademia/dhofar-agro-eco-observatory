@@ -5,3 +5,4 @@
 - A5 · تقدير فترات الثقة الشهرية وحجب المقارنة إذا تداخلت الحدود / Bootstrap monthly medians and withhold threshold-crossing comparisons
 - B1 · تجهيز استقبال الترميز المستقل دون اختلاق نتائج / Prepare independent benchmark intake and Cohen kappa checks; labels pending
 - B2 · حجب نسب الاتفاق للعينة الصغيرة وحساب فترات الثقة عند توفر أدلة / Suppress small-sample agreement percentages and add Wilson benchmark metrics
+- B3 · قصر استخدام القراءات على الفرز الأولي حتى نشر أدلة الأداء / Limit unit readings to screening pending published precision
