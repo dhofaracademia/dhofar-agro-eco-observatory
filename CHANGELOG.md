@@ -1,0 +1,1 @@
+- A1 · توحيد شبكة إعادة المعالجة واختبار مطابقة السجل بالأرشيف اليومي / Build native 10 m daily replay with pixel statistics and a ledger reconciliation gate
