@@ -1,3 +1,4 @@
+import { Feeds } from './Feeds';
 import { Consistency } from './Consistency';
 import { RadarEvidence } from './RadarEvidence';
 import { HistoricalContext } from './HistoricalContext';
@@ -110,6 +111,7 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
         <SeasonEvidence id={selectedId} />
         {selectedId && <HistoricalContext id={selectedId} />}
         {selectedId && <RadarEvidence id={selectedId} />}
+        {selectedId && <Feeds id={selectedId} />}
         {selectedId && <Consistency id={selectedId} />}
         <ReadingExplanation reading={{ ...feature.properties, n_clear_dates: feature.properties.n_clear_dates ?? unit?.observations.length }} />
         <div className="rounded-xl border border-sand-200 p-4">

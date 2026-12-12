@@ -1,3 +1,4 @@
+import { Feeds } from './Feeds';
 import { Consistency } from './Consistency';
 import { RadarEvidence } from './RadarEvidence';
 import { HistoricalContext } from './HistoricalContext';
@@ -65,6 +66,7 @@ export default function AouProfilePanel({
       <SeasonEvidence id={id} />
         {id && <HistoricalContext id={id} />}
         {id && <RadarEvidence id={id} />}
+        {id && <Feeds id={id} />}
         {id && <Consistency id={id} />}
       <details><summary className="cursor-pointer text-sm font-semibold text-crop-700">{t("simple.technicalDetails")}</summary>
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
