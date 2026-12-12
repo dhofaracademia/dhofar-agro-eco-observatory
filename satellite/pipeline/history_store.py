@@ -24,7 +24,8 @@ BANDS = ('B04','B08','B11','SCL')
 def footprints(root):
     units = json.loads((root / 'aou/aou_registry.json').read_text())['units']
     controls = json.loads((HERE / 'engines/najd_controls.geojson').read_text())['features']
-    return {**{u['aou_id']: u['geometry'] for u in units},
+    reference=json.loads((root/'history/sample_units.json').read_text())['cells']
+    return {**reference,**{u['aou_id']: u['geometry'] for u in units},
             **{f['properties']['id']: f['geometry'] for f in controls}}
 
 

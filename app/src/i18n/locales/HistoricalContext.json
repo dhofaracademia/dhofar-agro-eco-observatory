@@ -14,7 +14,8 @@
     "count": "القراءات الصافية للشهر المعروض",
     "new_signal": "اخضرار جديد محتمل، لا يثبت إنشاء حقل",
     "prior": "وسيط السنوات السابقة",
-    "now": "وسيط الشهر"
+    "now": "وسيط الشهر",
+    "selection": "اختيرت الوحدات بسبب اخضرارها في ٢٠٢٦. لذلك قد يبالغ تاريخ أول اخضرار في إظهار نمو حديث. العينة العشوائية مستقلة عن هذا الاختيار وتغطي الصورة جزءًا منها فقط."
   },
   "en": {
     "title": "How green is it compared with past years?",
@@ -31,6 +32,7 @@
     "count": "Clear readings for this month",
     "new_signal": "Possible new green area, not proof of a new field",
     "prior": "Earlier median",
-    "now": "Monthly median"
+    "now": "Monthly median",
+    "selection": "Units were selected for 2026 greenness. This favours recent first detections. Random cells were drawn independently and only part of the sample is covered by this tile."
   }
 }

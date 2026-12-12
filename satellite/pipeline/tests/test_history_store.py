@@ -16,6 +16,16 @@ class History(unittest.TestCase):
             return response
         self.assertEqual(set(year_catalog(2019,get)),set(rows[:2]))
 
+    def test_reference(self):
+        from reference_sample import draw
+        doc=json.loads((ROOT/'history/sample_units.json').read_text())
+        self.assertEqual(draw(),doc)
+        self.assertEqual(len(doc['cells']),30)
+        for key,g in doc['cells'].items():
+            self.assertTrue(key.startswith('REF-'))
+            for x,y in g['coordinates'][0]:
+                self.assertTrue(53.7<=x<=53.98 and 17.9<=y<=18.15)
+
     def test_pixels(self):
         import numpy as np
         red=np.array([3,3,3,9,9,9])
