@@ -1,0 +1,14 @@
+{
+  "ar": {
+    "title": "تابع هذه المنطقة",
+    "note": "قراءة قمرية أولية دون تحقق مستقل",
+    "help": "انسخ رابط المتابعة إلى قارئ الأخبار لتصلك القراءات الجديدة.",
+    "download": "تنزيل القراءات"
+  },
+  "en": {
+    "title": "Follow this unit",
+    "note": "Provisional satellite reading · not independently checked",
+    "help": "Copy the feed link to your news reader to receive new readings.",
+    "download": "Download observations"
+  }
+}
