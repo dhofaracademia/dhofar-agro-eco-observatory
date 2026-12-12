@@ -185,3 +185,23 @@ mask, 20 m polygon sampling, at least 50 pixels and half the footprint clear.
 Medians use each clear date once. Reflectance uses the product's scale and offset
 before index calculation. Compare within this series, not against the live grid
 estimator (different spatial aggregation and radiometry). No class is recomputed.
+
+### Interpreting the additional evidence
+Run `python satellite/pipeline/engines/history.py` after exporting the monthly pair.
+Two dates per median, three previous years and nonzero MAD are mandatory. Raw MAD
+departures of ±2 describe unusual greenness, not statistical significance. The first
+three consecutive monthly NDVI medians ≥0.40 are a proxy for sustained vegetation.
+
+The daily mountain check and each Sentinel-1 observation have different dates.
+RTC series compare the same relative orbit and direction. VH and VH/VV respond
+to vegetation, terrain and moisture. A 3 dB VV rise in ≤15 days after a recent
+bare optical reading could be irrigation, rain or a surface change. It cannot
+unlock a seeding decision. Broad mountain envelopes use a 96×96 sample.
+
+In satellite/pipeline, run `python -m engines.consistency --refresh` to update
+geometry-keyed WorldCover 2021 and IO 2023 samples. Changed footprints abstain
+until re-sampled. Compare likely/very_likely and unlikely to majority cropland;
+skip mixed, possible and unassessable cases. Old land cover and current activity
+are not interchangeable. Stability is separate: drop each date once, including
+the latest, and flag class changes in more than 20% of runs. A stable classification
+can still be wrong. These checks do not change the operational classifier.

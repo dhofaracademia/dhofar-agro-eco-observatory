@@ -1,0 +1,28 @@
+{
+  "ar": {
+    "title": "ما مدى اتساق الإشارة؟",
+    "maps": "التوافق مع الخرائط",
+    "stability": "ثبات التصنيف",
+    "high": "مرتفع",
+    "low": "حساس لتغيّر القراءات",
+    "missing": "بيانات غير كافية",
+    "more": "كيف نقرأ النتيجة؟",
+    "note": "تقارن الخرائط الأقدم وجود الزراعة بالنشاط المرصود الآن. قد تتغير الأرض بين الفترتين. نستبعد التصنيفات الملتبسة. هذا فحص اتساق أولي فقط.",
+    "flip": "نسبة تغيّر التصنيف عند حذف تاريخ واحد كل مرة",
+    "yes": "متوافق",
+    "no": "مختلف"
+  },
+  "en": {
+    "title": "How consistent is the signal?",
+    "maps": "Map agreement",
+    "stability": "Stability",
+    "high": "high",
+    "low": "sensitive to observations",
+    "missing": "insufficient data",
+    "more": "How to read this",
+    "note": "Older maps show cropland, while current signals show activity. Land may have changed. Ambiguous classes are excluded. This is a provisional consistency check only.",
+    "flip": "Class changes when one date at a time is removed",
+    "yes": "agrees",
+    "no": "differs"
+  }
+}
