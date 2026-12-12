@@ -1,3 +1,4 @@
+import NumberSources from './NumberSources';
 import UnitScope from './UnitScope';
 import { Feeds } from './Feeds';
 import { Consistency } from './Consistency';
@@ -64,6 +65,7 @@ export default function AouProfilePanel({
       </div>
 
       <UnitScope />
+      <NumberSources reading={p} />
       <ReadingExplanation reading={p} />
       <SeasonEvidence id={id} />
         {id && <HistoricalContext id={id} />}
