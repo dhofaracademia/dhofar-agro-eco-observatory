@@ -7,6 +7,24 @@ type Status = { last_success_at?:string; candidate_count?:number; status?: strin
 type Stamp = { observation_date?: string; scene_capture_date?: string; last_updated?: string };
 const states = new Set(['updated', 'no_new_scenes', 'no_scenes', 'no_new_clear_observation', 'failed', 'checking']);
 
+// Oman observes UTC+4 year-round. Keep the age in sync even when
+// a dashboard stays open overnight, without re-fetching satellite data.
+const dayMs = 86400000;
+const muscatOffset = 4 * 3600000;
+function muscatDay(ms: number) {
+  return Math.floor((ms + muscatOffset) / dayMs);
+}
+
+function useMuscatDay() {
+  const [today, setToday] = useState(() => muscatDay(Date.now()));
+  useEffect(() => {
+    const midnight = (today + 1) * dayMs - muscatOffset;
+    const timer = window.setTimeout(() => setToday(muscatDay(Date.now())), Math.max(0, midnight - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [today]);
+  return today;
+}
+
 export default function ReadingStatus() {
   const { t, i18n } = useTranslation();
   const [stamp, setStamp] = useState<Stamp>({});
@@ -58,7 +76,10 @@ export default function ReadingStatus() {
     }).format(d);
   };
   const obs = stamp.observation_date || stamp.scene_capture_date;
-  const age = obs ? Math.floor((Date.now() - new Date(`${obs.slice(0, 10)}T00:00:00Z`).getTime()) / 86400000) : null;
+  const today = useMuscatDay();
+  const observed = obs ? new Date(obs) : null;
+  const age = observed && Number.isFinite(observed.getTime())
+    ? today - muscatDay(observed.getTime()) : null;
   const lastAttempt = status.last_attempt_at || status.last_checked_at;
   const overdue = lastAttempt && Date.now() - Date.parse(lastAttempt) > 48 * 3600000;
   return (
@@ -78,7 +99,9 @@ export default function ReadingStatus() {
         {error ? t('simple.statusError') : newRelease ? t('simple.newRelease') : checked ? t(`simple.statuses.${states.has(status.status || '') ? status.status : 'unconfigured'}`) : t('simple.checking')}
       </p>
       {newRelease && <button type="button" onClick={() => window.location.reload()} className="mt-2 rounded-full bg-crop-600 px-4 py-2 text-sm text-white">{t('simple.loadRelease')}</button>}
-      {age != null && age > 0 && <p className="mt-2 text-sm text-sand-800">{t('simple.age', { count: age })}</p>}
+      {age != null && age > 0 && <p className="mt-2 text-sm text-sand-800">{t('simple.age', {
+        when: new Intl.RelativeTimeFormat(i18n.language === 'ar' ? 'ar-OM-u-nu-arab' : 'en-GB').format(-age, 'day'),
+      })}</p>}
       {status.last_success_at && <p className="mt-2 text-sm">{t('simple.successAt')}: {date(status.last_success_at,true)} · {t('simple.candidates')}: {status.candidate_count?.toLocaleString(i18n.language) ?? '—'}</p>}
       {overdue && <p role="status" className="mt-3 rounded-lg bg-amber-50 p-3 text-sm">{t("simple.staleCheck")}</p>}
       <details className="mt-3 text-sm">
