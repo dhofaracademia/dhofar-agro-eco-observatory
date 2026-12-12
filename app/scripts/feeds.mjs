@@ -1,4 +1,4 @@
-import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import {cp,mkdir, readFile, writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const data=process.argv.includes('--publish')?'public/data/':'dist/data/';
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
@@ -24,4 +24,10 @@ for(const {aou_id,observations} of ledger.units) {
     '</title><link>'+url+aou_id+'.json</link><description>'+desc+' · '+xml(release.release_id)+
     '</description>'+items.join('')+'</channel></rss>';
   await writeFile(data+'feeds/'+aou_id+'.rss',rss);
+}
+
+// The data mirror serves HTML as plain text. Serve the bulletin from the web build.
+if(data==='dist/data/') {
+  const edition='bulletins/'+release.release_id;
+  await cp(data+edition,'dist/'+edition,{recursive:true});
 }
