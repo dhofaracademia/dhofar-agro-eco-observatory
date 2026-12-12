@@ -163,3 +163,82 @@ Artifacts: `satellite/pipeline/artifacts/learning/` (not `app/public/`).
 
 Joins Decision/Seed ids to Field Loop `SE-` / `FO-` samples. Eligible pairs only (`LP-`). Counts only — no published %. Ledger stays `frozen_expert_v1`. Mountain UI Hold. No Learning UI.
 
+
+## What the platform can and cannot tell you
+
+Satellite observations describe vegetation, not ownership, crop identity, irrigation
+decisions or certified field conditions. All extra evidence is provisional and
+not_validated. Suitability, confidence and data quality remain separate.
+
+### Historical replay
+Install satellite/pipeline/requirements-history.txt. From the repo root run
+`python satellite/pipeline/history_store.py --cache /tmp/observations` (resumable,
+optional `--year YYYY` workers), then repeat with `--export /tmp/snapshots`.
+Every snapshot is identified by the SHA-256 of its source IDs, geometry, method
+and observations. Keep old snapshots immutable. Publish the JSON/Parquet pair
+from the same snapshot under app/public/data/history. Do not mix geometry versions.
+The first full snapshot (4d9b4ff2c811f4f1f325144288da9616616b7bb6029f87f37bf1d822504eda8a)
+covers January 2019 to 8 December 2026. Of 603 distinct pinned acquisition
+dates, 580 contributed at least one usable polygon and 23 contributed none.
+There are 1,632 month/footprint rows across 11 units and 6 controls.
+Completeness describes processing, not cloud-free coverage. December 2026
+is partial. First sustained green year is limited by the start of the archive;
+it cannot date establishment. New releases may reuse this explicitly dated
+baseline only on matching footprints. Run the historical workflow after adding
+new pinned acquisitions to advance the cutoff.
+
+One fixed Sentinel-2 L2A tile (39QYA), one pinned product per date, same SCL
+mask, 20 m polygon sampling, at least 50 pixels and half the footprint clear.
+Medians use each clear date once. Reflectance uses the product's scale and offset
+before index calculation. Compare within this series, not against the live grid
+estimator (different spatial aggregation and radiometry). No class is recomputed.
+
+### Interpreting the additional evidence
+Run `python satellite/pipeline/engines/history.py` after exporting the monthly pair.
+Two dates per median, three previous years and nonzero MAD are mandatory. Raw MAD
+departures of ±2 describe unusual greenness, not statistical significance. The first
+three consecutive monthly NDVI medians ≥0.40 are a proxy for sustained vegetation.
+
+The daily mountain check and each Sentinel-1 observation have different dates.
+RTC series compare the same relative orbit and direction. VH and VH/VV respond
+to vegetation, terrain and moisture. A 3 dB VV rise in ≤15 days after a recent
+bare optical reading could be irrigation, rain or a surface change. It cannot
+unlock a seeding decision. Broad mountain envelopes use a 96×96 sample.
+
+In satellite/pipeline, run `python -m engines.consistency --refresh` to update
+geometry-keyed WorldCover 2021 and IO 2023 samples. Changed footprints abstain
+until re-sampled. Compare likely/very_likely and unlikely to majority cropland;
+skip mixed, possible and unassessable cases. Old land cover and current activity
+are not interchangeable. Stability is separate: drop each date once, including
+the latest, and flag class changes in more than 20% of runs. A stable classification
+can still be wrong. These checks do not change the operational classifier.
+
+### Circular patterns, updates and reuse
+Run `python satellite/pipeline/pivot_survey.py` to replay three December windows
+on the covered part of tile 39QYA. Dashed circles are candidates, not cadastral
+boundaries. Repeated greenness need not be a new farm. Two sufficiently sampled
+bare windows can suggest inactivity, not prove abandonment.
+
+Each production build generates /data/feeds/<aou_id>.json and .rss. The Analysis
+page links to a release-specific bulletin. It compares two seven-day windows;
+each needs at least two same-tile readings. A gap is not a zero. Use
+`python satellite/pipeline/bulletin.py` with Pillow and optionally BULLETIN_FONT
+to render a new edition. Save for offline lookup on Analysis before travelling;
+external map tiles and live checks require a connection.
+
+GET /api/observations returns public satellite summaries. Pass an optional
+`release_id` (defaults to latest) and/or `aou_id`. Example:
+`/api/observations?release_id=20261209T185936Z-41967e6d&aou_id=AOU-NJ-000001`.
+Public CORS, no credentials. X-Evidence-Status is provisional / not_validated.
+The 60 requests per minute limit is per address per running instance, not a
+distributed quota. A 429 response carries Retry-After. Unversioned archives
+without a matching internal release ID are not served.
+
+### Replaying the frozen archive
+The Sentinel-2 historical replay workflow runs all eight years on manual dispatch.
+Its review check exercises 2019 and 2024 (the two failed year requests in the
+first catalog run); other years are not implied by that check. Each yearly bundle
+contains per-scene samples indexed by footprint hash. The full assembly uses
+`--require-complete` and produces a content-addressed archive. Annual catalog
+search results are filtered against the pinned list; replacement products are
+not substituted. A zero-clear-pixel scene counts as processed, never as NDVI 0.

@@ -1,0 +1,16 @@
+{
+  "name": "مرصد ظفار الزراعي البيئي | Dhofar Observatory",
+  "short_name": "ظفار · Dhofar",
+  "start_url": "./ar/analysis",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4e8",
+  "theme_color": "#123f32",
+  "icons": [
+    {
+      "src": "brand/observatory.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -33,8 +33,8 @@ MPI_META = (
 DOMAIN = "fog_escarpment"
 PRODUCT_STAMP = "provisional_satellite_analytical_service"
 SCIENCE_LOCK = "SCIENCE_LOCKS_v0.4_khareef_status_tracker.md"
-POST_WINDOW_START = date(2026, 9, 15)
-POST_WINDOW_END = date(2026, 10, 31)
+
+
 
 # Documented WGS84 bboxes [W, S, E, N] — seaward escarpment / monsoon woodland.
 # Envelope ~ lon 53.0–55.0, lat 16.55–17.45. Exclude Najd leeward plateau.
@@ -214,8 +214,8 @@ def segment_status(
 
     # Absolute gate: never post_khareef before window + clear + approve
     if khareef_stage == "post_khareef":
-        khareef_stage = "late_khareef" if asof < POST_WINDOW_START else "insufficient"
-    if product_kind == "post_khareef_mpi" and asof < POST_WINDOW_START:
+        khareef_stage = "late_khareef" if asof < date(asof.year, 9, 15) else "insufficient"
+    if product_kind == "post_khareef_mpi" and asof < date(asof.year, 9, 15):
         product_kind = "onset_window_dry_mpi_provisional"
 
     lon, lat = seg["centroid"]
@@ -303,7 +303,7 @@ def build(dry_run: bool = False) -> dict[str, Any]:
     asof = asof_muscat()
     cal_stage, stage_method = calendar_stage(asof)
     # Binding: today must not be post_khareef
-    if asof < POST_WINDOW_START and cal_stage == "post_khareef":
+    if asof < date(asof.year, 9, 15) and cal_stage == "post_khareef":
         cal_stage = "late_khareef"
         stage_method = "calendar_heuristic_clamped_pre_post_window"
 
@@ -327,7 +327,7 @@ def build(dry_run: bool = False) -> dict[str, Any]:
     corridor_pk = "insufficient"
     if qara_mpi:
         corridor_pk = qara_mpi.get("product_kind") or "onset_window_dry_mpi_provisional"
-        if corridor_pk == "post_khareef_mpi" and asof < POST_WINDOW_START:
+        if corridor_pk == "post_khareef_mpi" and asof < date(asof.year, 9, 15):
             corridor_pk = "onset_window_dry_mpi_provisional"
 
     cells_fc = {
@@ -349,9 +349,9 @@ def build(dry_run: bool = False) -> dict[str, Any]:
             "partner_surface": "status_only",
             "mountain_3b_hold": True,
             "post_khareef_window": {
-                "start": POST_WINDOW_START.isoformat(),
-                "end": POST_WINDOW_END.isoformat(),
-                "open_for_post_stamp": asof >= POST_WINDOW_START,
+                "start": date(asof.year, 9, 15).isoformat(),
+                "end": date(asof.year, 10, 31).isoformat(),
+                "open_for_post_stamp": date(asof.year, 9, 15) <= asof <= date(asof.year, 10, 31),
                 "post_stamp_allowed": False,
                 "reason": "Requires ≥1 SCL-clear S2 L2A in window + product_kind post_khareef_mpi + pipeline Approve SHA",
             },
@@ -412,8 +412,9 @@ def build(dry_run: bool = False) -> dict[str, Any]:
             "not_post_khareef_persistence": True,
         },
         "post_khareef_gate": {
-            "window_start": POST_WINDOW_START.isoformat(),
-            "window_end": POST_WINDOW_END.isoformat(),
+            "window_start": date(asof.year, 9, 15).isoformat(),
+            "window_end": date(asof.year, 10, 31).isoformat(),
+            "closed": asof > date(asof.year, 10, 31),
             "requires": [
                 "ge1_clear_S2_L2A_SCL",
                 "product_kind_post_khareef_or_insufficient",
@@ -447,6 +448,18 @@ def build(dry_run: bool = False) -> dict[str, Any]:
         "human_review": "pending",
     }
 
+    # Satellite proxy only. Never change the optical gate or seeding status.
+    series = REPO_ROOT / 'app/public/data/radar/series.json'
+    if series.exists():
+        rows = json.loads(series.read_text())['rows']
+        for feature in cells_fc['features']:
+            props = feature['properties']
+            candidates = [r for r in rows if r['id'] == props['segment_id'] and r['date'] <= asof.isoformat()]
+            if candidates:
+                props['radar_proxy'] = max(candidates, key=lambda r: r['date'])
+        run_meta['radar_evidence'] = {'path':'radar/series.json','validation':'not_validated',
+                                      'latest_by_segment':{f['properties']['segment_id']:
+                                      f['properties'].get('radar_proxy',{}).get('date') for f in cells_fc['features']}}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     write_json(OUT_DIR / "run_meta.json", run_meta)
     write_json(OUT_DIR / "khareef_status_cells.geojson", cells_fc)

@@ -1,0 +1,21 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+for(const lang of ['ar','en'])test('offline polygon lookup '+lang,async({page,context},info)=>{
+  test.setTimeout(60000);
+  await page.setViewportSize({width:375,height:812});
+  const text=JSON.parse(readFileSync('src/i18n/locales/Offline.json','utf8'))[lang];
+  await page.goto('/'+lang+'/analysis');
+  await page.getByTestId('offline').getByRole('button').click();
+  await expect(page.getByTestId('offline')).toContainText(text.ready,{timeout:30000});
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.getByTestId('offline')).toContainText(text.offline);
+  const {centroid_lat:lat,centroid_lon:lon}=JSON.parse(readFileSync('public/data/aou/aou_registry.json','utf8')).units[0];
+  const input=page.locator('input[id$="-search"]');
+  await input.fill(lat+', '+lon);
+  await input.press('Enter');
+  const labels=JSON.parse(readFileSync('src/i18n/locales/'+lang+'.json','utf8')).explore;
+  await expect(page.getByText(labels.covered,{exact:true})).toBeVisible();
+  await page.getByTestId('offline').evaluate(el=>el.scrollIntoView({block:'start'}));
+  await page.screenshot({path:info.outputPath('offline-'+lang+'.png')});
+});

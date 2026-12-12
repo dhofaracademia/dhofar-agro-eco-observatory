@@ -46,11 +46,12 @@
     { "source": "/ar/:path*", "destination": "/ar/index.html" },
     { "source": "/en/:path*", "destination": "/en/index.html" },
     {
-      "source": "/((?!api/|brand/|\\.|validation/|data/|previews/|leaflet/|assets/|robots.txt|sitemap.xml|favicon.svg|favicon.ico).*)",
+      "source": "/((?!api/|sw.js|manifest.webmanifest|brand/|\\.|validation/|data/|previews/|leaflet/|assets/|robots.txt|sitemap.xml|favicon.svg|favicon.ico).*)",
       "destination": "/index.html"
     }
   ],
   "functions": {
+    "api/observations.js": { "includeFiles": "app/public/data/releases/*/aou/aou_observations.json" },
     "api/satellite-scenes.js": {
       "maxDuration": 30
     }

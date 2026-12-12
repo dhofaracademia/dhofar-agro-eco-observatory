@@ -1,0 +1,69 @@
+name: Sentinel-2 historical replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/history.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: history-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'observatory/history-replay-ci' && github.event.pull_request.head.repo.full_name == github.repository)
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        year: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[2019,2020,2021,2022,2023,2024,2025,2026]' || '[2019,2024]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: pip install -r satellite/pipeline/requirements.txt
+      - name: Read the pinned products, retry only missing scenes
+        run: |
+          for attempt in 1 2 3; do
+            if python satellite/pipeline/history_store.py --year ${{ matrix.year }} --cache samples; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep 30; fi
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dates-${{ matrix.year }}
+          path: samples/
+          if-no-files-found: error
+  assemble:
+    if: github.event_name == 'workflow_dispatch'
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: pip install -r satellite/pipeline/requirements-history.txt
+      - name: Assemble and verify full replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --pattern 'dates-*' --dir years
+          mkdir samples
+          cp -r years/dates-*/* samples/
+          python satellite/pipeline/history_store.py --cache samples --export snapshots --require-complete
+          python satellite/pipeline/engines/history.py snapshots/*/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-baseline
+          path: snapshots/
+          if-no-files-found: error

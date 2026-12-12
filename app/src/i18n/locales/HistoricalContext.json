@@ -1,0 +1,30 @@
+{
+  "ar": {
+    "title": "كيف يبدو الاخضرار مقارنةً بالسنوات السابقة؟",
+    "greener": "أكثر اخضرارًا من المعتاد",
+    "usual": "ضمن المعتاد",
+    "less": "أقل اخضرارًا من المعتاد",
+    "insufficient": "لا يكفي السجل للمقارنة",
+    "years": "سنوات المقارنة",
+    "note": "قراءة أولية من الأقمار فقط، بلا تحقق مستقل. نقارن الشهر حتى التاريخ المعروض بأشهر سابقة كاملة. قد تتغير النتيجة مع اكتمال الشهر.",
+    "method": "نحتاج إلى قراءتين صافيتين لكل شهر وثلاث سنوات سابقة على الأقل، مع تباين يسمح بالمقارنة.",
+    "first": "أول اخضرار مستمر رصدناه نحو عام",
+    "limit": "ثلاثة أشهر متتالية، ولا يثبت تاريخ بدء الزراعة.",
+    "archive": "هذه مقارنة أرشيفية حتى التاريخ أعلاه. قد توجد قراءات أحدث في الخريطة.",
+    "count": "القراءات الصافية للشهر المعروض"
+  },
+  "en": {
+    "title": "How green is it compared with past years?",
+    "greener": "Greener than usual",
+    "usual": "As usual",
+    "less": "Less green than usual",
+    "insufficient": "Not enough history",
+    "years": "Comparison years",
+    "note": "Provisional satellite evidence, not independently checked. This month through the date shown is compared with earlier full months. The result may change as the month fills in.",
+    "method": "We need two clear readings each month, at least three earlier years and enough variation for a comparison.",
+    "first": "First sustained greenness observed around",
+    "limit": "Three consecutive months, not proof of when cultivation began.",
+    "archive": "Archived comparison through the date above. The map may have newer observations.",
+    "count": "Clear readings for this month"
+  }
+}
