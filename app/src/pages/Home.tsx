@@ -1,3 +1,4 @@
+import copy from "../i18n/locales/Landing.json";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { publicUrl } from "../lib/publicUrl";
@@ -11,20 +12,19 @@ export default function Home() {
   const ar = i18n.language.startsWith("ar");
   const text = (a: string, e: string) => ar ? a : e;
   const areas = [
-    ["salalah-plain", "سهل صلالة", "Salalah plain"],
-    ["qara", "جبال القرا", "Jabal Qara"],
-    ["najd", "النجد", "Najd"],
+    ["salalah-plain", copy.ar.plain, copy.en.plain],
+    ["qara", copy.ar.qara, copy.en.qara],
+    ["najd", copy.ar.najd, copy.en.najd],
   ];
   return (
     <div className="space-y-6">
       <section className="grid overflow-hidden rounded-3xl bg-crop-700 text-white md:grid-cols-[1.2fr_1fr]">
         <div className="self-center p-6 sm:p-10">
           <h1 className="text-3xl font-bold leading-snug sm:text-4xl">
-            {text("أين يزداد اخضرار ظفار؟", "Where is Dhofar getting greener?")}
+            {text(copy.ar.title, copy.en.title)}
           </h1>
           <p className="mt-3 leading-7 text-green-50">
-            {text("اختر منطقة لعرض آخر صورة متاحة على الخريطة، ثم قارنها بالصورة السابقة لترى أين زاد الاخضرار أو انخفض.",
-              "Choose an area to see its latest greenness map. Compare it with the previous image to see where vegetation became greener or less green.")}
+            {text(copy.ar.intro, copy.en.intro)}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {areas.map(([id, a, e]) => <Link key={id} to={base + "/map?region=" + id}
@@ -32,28 +32,28 @@ export default function Home() {
               {text(a,e)} <span aria-hidden="true">{ar ? "←" : "→"}</span>
             </Link>)}
           </div>
-          <p className="mt-4 text-sm text-green-100">{text("الرصد يشمل أجزاءً من هذه المناطق فقط.", "Study areas cover parts of these regions only.")}</p>
+          <p className="mt-4 text-sm text-green-100">{text(copy.ar.scope, copy.en.scope)}</p>
         </div>
         <figure className="relative min-h-40">
           <img src={publicUrl("previews/39QZV_20260313_truecolor_wheatseason_Thumrait.png")}
             alt={t("home.naturalImage")} className="absolute inset-0 h-full w-full object-cover" />
           <figcaption className="absolute bottom-3 start-3 rounded-lg bg-black/75 px-3 py-2 text-xs">
-            {text("ثمريت · صورة أرشيفية · ١٣ مارس ٢٠٢٦", "Thumrait · Archive image · 13 Mar 2026")}
+            {text(copy.ar.archive, copy.en.archive)}
           </figcaption>
         </figure>
       </section>
-      <nav aria-label={text("طرق الاستكشاف", "Explore the observatory")} className="grid gap-3 sm:grid-cols-3">
+      <nav aria-label={text(copy.ar.explore, copy.en.explore)} className="grid gap-3 sm:grid-cols-3">
         {[
-          ["analysis", text("هل موقعي مشمول؟", "Is my site covered?"), text("أدخل الإحداثيات للتحقق من تغطية عينات الرصد الزراعي.", "Check a point against the agricultural monitoring samples.")],
-          ["guide", text("كيف أفهم النتائج؟", "How do I read the results?"), text("تعرّف على الألوان ومتى لا تكفي الصورة للحكم.", "Learn the colors and when an image is inconclusive.")],
-          ["gallery", text("تصفّح صور الأقمار", "Browse satellite images"), text("شاهد صورًا من تواريخ مختلفة واطّلع على مصادرها.", "Explore images from different dates and their sources.")],
+          ["analysis", text(copy.ar.site, copy.en.site), text(copy.ar.siteHelp, copy.en.siteHelp)],
+          ["guide", text(copy.ar.guide, copy.en.guide), text(copy.ar.guideHelp, copy.en.guideHelp)],
+          ["gallery", text(copy.ar.gallery, copy.en.gallery), text(copy.ar.galleryHelp, copy.en.galleryHelp)],
         ].map(([path, title, note]) => <Link key={path} to={base + "/" + path} className="rounded-2xl border border-sand-200 bg-white p-5 hover:border-crop-600">
           <span className="flex justify-between gap-2 text-lg font-bold text-crop-700">{title}<span aria-hidden="true">{ar ? "←" : "→"}</span></span>
           <span className="mt-1 block text-sm leading-6 text-sand-800">{note}</span>
         </Link>)}
       </nav>
       <details className="rounded-2xl border border-sand-200 bg-white px-5 py-2">
-        <summary className="cursor-pointer font-semibold text-crop-700">{text("متى تحدّثت عينات الرصد الزراعي؟", "When were the agricultural samples updated?")}</summary>
+        <summary className="cursor-pointer font-semibold text-crop-700">{text(copy.ar.updated, copy.en.updated)}</summary>
         <ReadingStatus />
       </details>
       <KhareefCalendar />
