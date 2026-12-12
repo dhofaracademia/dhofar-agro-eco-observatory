@@ -68,6 +68,8 @@ def compare(units, refs, release_id):
 
 def publish(root, rid):
     doc = compare(registry(root),json.loads(REF.read_text()),rid)
+    from engines.stability import append
+    append(root,doc)
     path = root/OUTPUT
     path.parent.mkdir(exist_ok=True,parents=True)
     path.write_text(json.dumps(doc,indent=2)+'\n')
