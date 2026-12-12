@@ -35,7 +35,7 @@ export default function Home() {
           <p className="mt-4 text-sm text-green-100">{text(copy.ar.scope, copy.en.scope)}</p>
         </div>
         <figure className="relative min-h-40">
-          <img src={publicUrl("previews/39QZV_20260313_truecolor_wheatseason_Thumrait.png")}
+          <img fetchPriority="high" src={publicUrl("previews/thumrait-20260313.webp")}
             alt={t("home.naturalImage")} className="absolute inset-0 h-full w-full object-cover" />
           <figcaption className="absolute bottom-3 start-3 rounded-lg bg-black/75 px-3 py-2 text-xs">
             {text(copy.ar.archive, copy.en.archive)}
