@@ -43,7 +43,7 @@ export default function Guide() {
       <section>
         <h2 className="mb-4 text-xl font-semibold">{t('simple.colours')}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          {Object.keys(COLORS).map(key => <article key={key} className="rounded-xl border border-sand-200 bg-white p-4">
+          {['healthy','water_attention','vigor_attention','bare','unclear'].map(key => <article key={key} className="rounded-xl border border-sand-200 bg-white p-4">
             <h3 className="flex items-center gap-3 font-semibold">
               <span aria-hidden="true" data-status={key} className="size-5 rounded border border-black/10" style={{background: COLORS[key]}}/>
               {t(`simple.labels.${key}`)}

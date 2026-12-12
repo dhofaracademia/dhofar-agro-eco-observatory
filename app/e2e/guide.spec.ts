@@ -14,6 +14,9 @@ for (const lang of ['ar', 'en']) test('guide cards and activity ' + lang, async 
   await page.goto('/' + lang + '/guide');
   const copy = JSON.parse(readFileSync('src/i18n/locales/' + lang + '.json','utf8')).simple;
   await expect(page.locator('main ol li span').first()).toHaveText(lang === 'ar' ? '١' : '1');
+  await expect(page.locator('[data-status]')).toHaveCount(5);
+  expect(await page.locator('[data-status]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-status'))))
+    .toEqual(['healthy','water_attention','vigor_attention','bare','unclear']);
   for (const [key, hex] of Object.entries(COLORS)) {
     const swatch = page.locator('[data-status="' + key + '"]');
     const rgb = hex.slice(1).match(/../g)!.map(v => parseInt(v,16));
