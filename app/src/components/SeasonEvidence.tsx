@@ -15,7 +15,7 @@ type Summary = {year:number; as_of:string; units:Unit[]; strong_current:string[]
 type Controls = FeatureCollection<Geometry, {active:boolean; id:string}>;
 const cache = new Map<string,Promise<unknown>>();
 
-function useEvidence<T>(path:string, enabled=true) {
+export function useEvidence<T>(path:string, enabled=true) {
   const [result, set] = useState<T|null>();
   useEffect(() => {
     if (!enabled) return;

@@ -1,0 +1,25 @@
+import { useTranslation } from 'react-i18next';
+import strings from '../i18n/locales/HistoricalContext.json';
+import { useEvidence } from './SeasonEvidence';
+
+type Baseline = { through:string; units:Record<string, {
+  change:'greener'|'usual'|'less'|'insufficient'; years:number[];
+}> };
+
+export function HistoricalContext({id}:{id:string}) {
+  const {i18n} = useTranslation();
+  const ar = i18n.language.startsWith('ar');
+  const s = strings[ar?'ar':'en'];
+  const locale = ar?'ar-OM-u-nu-arab':'en-GB';
+  const data = useEvidence<Baseline>('history/baseline.json');
+  const u = data?.units[id];
+  const fmt = new Intl.NumberFormat(locale,{useGrouping:false});
+  if (data === undefined) return null;
+  return <section data-testid="baseline" className="my-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-6">
+    <h4 className="font-semibold">{s.title}</h4>
+    <p className="font-bold text-crop-700">{s[u?.change ?? 'insufficient']}
+      {data && ' · ' + new Date(data.through).toLocaleDateString(locale,{month:'long',day:'numeric',year:'numeric',timeZone:'Asia/Muscat'})}</p>
+    {!!u?.years.length && <p>{s.years}: {u.years.map(y => fmt.format(y)).join(' · ')}</p>}
+    <p>{!u || u.change === 'insufficient' ? s.method : s.note}</p>
+  </section>;
+}
