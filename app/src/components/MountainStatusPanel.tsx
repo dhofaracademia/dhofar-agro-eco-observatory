@@ -45,6 +45,8 @@ const STAGE_CHIP: Record<string, string> = {
 export default function MountainStatusPanel() {
   const { t, i18n } = useTranslation();
   const ar = i18n.language?.startsWith("ar");
+  const locale = ar ? 'ar-OM-u-nu-arab' : 'en-GB';
+  const fmt = new Intl.NumberFormat(locale, {maximumFractionDigits:3});
   const [data, setData] = useState<StatusFC | null>(null);
   const [error, setError] = useState(false);
 
@@ -68,7 +70,7 @@ export default function MountainStatusPanel() {
 
   const features = useMemo(() => data?.features ?? [], [data]);
   const corridorStage = data?.properties?.khareef_stage ?? "insufficient";
-  const corridorPk = data?.properties?.product_kind ?? "insufficient";
+
 
   return (
     <div className="space-y-3">
@@ -88,9 +90,7 @@ export default function MountainStatusPanel() {
           <span className={`rounded-full border px-2 py-0.5 ${STAGE_CHIP[corridorStage] ?? STAGE_CHIP.insufficient}`}>
             {t(`khareefStatus.stages.${corridorStage}`, { defaultValue: corridorStage })}
           </span>
-          <span className="rounded-full border border-amber-400 bg-white px-2 py-0.5 normal-case">
-            {corridorPk}
-          </span>
+
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export default function MountainStatusPanel() {
           <h3 className="text-sm font-semibold text-crop-700">{t("khareefStatus.corridorTitle")}</h3>
           {data?.asof_date && (
             <span className="text-[10px] text-sand-800/60">
-              {t("khareefStatus.asof")}: {data.asof_date}
+              {t("khareefStatus.asof")}: {new Date(data.asof_date).toLocaleDateString(locale, {dateStyle:'medium',timeZone:'Asia/Muscat'})}
             </span>
           )}
         </div>
@@ -131,26 +131,30 @@ export default function MountainStatusPanel() {
                   <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${STAGE_CHIP[stage] ?? STAGE_CHIP.insufficient}`}>
                     {t(`khareefStatus.stages.${stage}`, { defaultValue: stage })}
                   </span>
-                  <span className="rounded-full border border-sand-300 bg-white px-2 py-0.5 text-[10px]">
-                    {p.product_kind ?? "insufficient"}
-                  </span>
+
                 </div>
+                <p className="mt-2 text-sm">{t(p.product_kind === 'onset_window_dry_mpi_provisional'
+                  ? 'khareefStatus.earlierOptical' : 'khareefStatus.noOptical')}</p>
                 <RadarEvidence id={p.segment_id} />
+                <details className="break-words text-xs">
+                <summary className="cursor-pointer font-semibold text-crop-700">{t('simple.technicalDetails')}</summary>
+                <bdi>{p.product_kind}</bdi>
                 <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] text-sand-800/80">
                   <dt>NDVI</dt>
-                  <dd>{p.ndvi == null ? t("khareefStatus.nullProxy") : p.ndvi.toFixed(3)}</dd>
+                  <dd>{p.ndvi == null ? t("khareefStatus.nullProxy") : fmt.format(p.ndvi)}</dd>
                   <dt>NDMI</dt>
-                  <dd>{p.ndmi == null ? t("khareefStatus.nullProxy") : p.ndmi.toFixed(3)}</dd>
+                  <dd>{p.ndmi == null ? t("khareefStatus.nullProxy") : fmt.format(p.ndmi)}</dd>
                   <dt>{t("khareefStatus.nClear")}</dt>
-                  <dd>{p.n_clear ?? 0}</dd>
+                  <dd>{p.n_clear == null ? '—' : fmt.format(p.n_clear)}</dd>
                   <dt>{t("khareefStatus.evidence")}</dt>
-                  <dd className="truncate" title={p.evidence_level}>
+                  <dd className="break-all" title={p.evidence_level}>
                     {p.evidence_level ?? "—"}
                   </dd>
                 </dl>
                 {p.data_quality && (
                   <p className="mt-1 text-[10px] text-sand-800/60">{p.data_quality}</p>
                 )}
+                </details>
               </div>
             );
           })}
