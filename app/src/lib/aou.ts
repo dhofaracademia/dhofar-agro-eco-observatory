@@ -13,6 +13,10 @@ export type AgEvidence = {
 };
 
 export type AouAlertProps = {
+  valid_pixels?: number;
+  footprint_pixels?: number;
+  green_fraction?: number;
+  area_ha_est?: number;
   alert: AlertKind;
   ndvi: number;
   ndmi: number;
@@ -112,6 +116,7 @@ export function aouIdFromFeature(feature: AouFeature): string {
 
 /** Estimated area in hectares from 10 m Sentinel-2 pixels (fallback 25 ha for 500 m cell). */
 export function estimatedAreaHa(props: AouAlertProps): number {
+  if (typeof props.area_ha_est === "number" && props.area_ha_est > 0) return props.area_ha_est;
   if (typeof props.pixel_count === "number" && props.pixel_count > 0) {
     return Math.round(((props.pixel_count * 100) / 10_000) * 100) / 100;
   }
