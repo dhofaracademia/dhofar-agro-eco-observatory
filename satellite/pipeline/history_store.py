@@ -94,6 +94,7 @@ def main():
     parser.add_argument('--cache',type=Path,required=True)
     parser.add_argument('--catalog',type=Path)
     parser.add_argument('--year')
+    parser.add_argument('--require-complete',action='store_true')
     parser.add_argument('--limit',type=int)
     parser.add_argument('--export',type=Path)
     parser.add_argument('--month',help='Restrict snapshot to one calendar month, e.g. 12')
@@ -113,8 +114,12 @@ def main():
         records={d:json.loads(path(d).read_text()) for d in scope if path(d).exists()}
         if not records:
             raise ValueError('No observations collected')
+        if args.require_complete and len(records)!=len(scope):
+            raise ValueError('Incomplete historical replay')
         rows=aggregate(records)
-        doc=dict(geometry_hash=digest(geoms),method=key,processed=list(records),expected=len(scope),through=max(IDS),complete=len(records)==len(scope),
+        from engines.history import monthly_anomalies
+        rows=monthly_anomalies(rows)
+        doc=dict(geometry_hash=digest(geoms),method=key,processed=list(records),expected=len(scope),through=max(records),complete=len(records)==len(scope),
                  release_id=json.loads((ROOT/'latest_release.json').read_text())['release_id'],
                  source_ids=[IDS[d] for d in records],rows=rows,provisional=True,validation='not_validated')
         out=args.export/digest(doc)
