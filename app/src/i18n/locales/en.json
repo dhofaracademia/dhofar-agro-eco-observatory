@@ -597,6 +597,8 @@
     }
   },
   "simple": {
+    "successAt": "Last successful refresh",
+    "candidates": "Candidate scenes",
     "freshness": "Latest satellite observation: {{date}} · Last check (Oman): {{check}}",
     "manifest": "Release manifest",
     "download": "Download observations",
