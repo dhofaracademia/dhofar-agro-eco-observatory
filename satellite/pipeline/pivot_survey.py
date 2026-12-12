@@ -54,6 +54,8 @@ def survey(load=acquire):
     OUT.mkdir(parents=True,exist_ok=True)
     doc=dict(type='FeatureCollection',features=features,sources=sources,tile='39QYA',scope='partial_window')
     (OUT/'pivot_candidates.geojson').write_text(json.dumps(doc,separators=(',',':'))+'\n')
+    from engines.field_events import publish
+    publish(features,windows,TRANSFORM,sources,OUT)
     return features,windows
 
 
