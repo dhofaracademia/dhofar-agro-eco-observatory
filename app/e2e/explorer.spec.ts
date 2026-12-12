@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 const data = JSON.parse(fs.readFileSync('public/data/aou/aou_registry.geojson', 'utf8'));
@@ -65,7 +66,7 @@ test('independent validation is explicitly pending and the review packet is down
 for (const lang of ['ar', 'en']) {
   test(`${lang}: correlated activity score is explained and never treated as land-use probability`, async ({ page }) => {
     let retained = false;
-    await page.route('**/aou_registry.geojson', route => {
+    const makeFixture = () => {
       const fixture = structuredClone(data);
       Object.assign(fixture.features[0].properties, {
         agricultural_probability: 12.5, ag_class: 'unlikely', alert: 'water_attention',
@@ -79,7 +80,13 @@ for (const lang of ['ar', 'en']) {
           swir_coverage: { clear_members: 2, measured_members: 0, complete: false },
         },
       });
-      return route.fulfill({ json: fixture });
+      return JSON.stringify(fixture);
+    };
+    await page.route('**/aou_registry.geojson', route=>route.fulfill({body:makeFixture()}));
+    await page.route('**/latest_release.json', async route=>{
+      const manifest=await (await route.fetch()).json();
+      manifest.sha256['aou/aou_registry.geojson']=createHash('sha256').update(makeFixture()).digest('hex');
+      return route.fulfill({json:manifest});
     });
     await page.goto(`/${lang}/analysis`);
     const label = lang === 'ar' ? 'أو اختر منطقة رصد متاحة' : 'Or choose an available monitoring area';

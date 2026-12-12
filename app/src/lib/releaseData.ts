@@ -1,6 +1,6 @@
 import { publicUrl } from './publicUrl';
 
-type Release = { release_id: string; path: string; artifacts?: string[] };
+type Release = { release_id: string; path: string; artifacts: string[]; sha256:Record<string,string> };
 let release: Promise<Release | null> | undefined;
 
 /** Pin one immutable release for this page session; never mix per-file fallbacks. */
@@ -14,6 +14,7 @@ export function getRelease(): Promise<Release | null> {
       if (!/^[A-Za-z0-9_-]+$/.test(doc.release_id) || doc.path !== `releases/${doc.release_id}`) {
         throw new Error('Invalid release manifest');
       }
+      if (!doc.artifacts?.length || !doc.artifacts.every(f=>/^[a-f0-9]{64}$/.test(doc.sha256?.[f] ?? ''))) throw Error('Incomplete manifest');
       return doc;
     }).catch((error: unknown) => {
       release = undefined; // A transient fetch error must remain retryable.
@@ -26,5 +27,11 @@ export function getRelease(): Promise<Release | null> {
 export async function fetchReleaseData(path: string): Promise<Response> {
   if (!path.startsWith('data/') || path.includes('..')) throw new Error('Invalid data path');
   const current = await getRelease();
-  return fetch(publicUrl(current ? `data/${current.path}/${path.slice(5)}` : path));
+  const response = await fetch(publicUrl(current ? `data/${current.path}/${path.slice(5)}` : path));
+  if(current && response.ok){
+    const bytes=await response.clone().arrayBuffer();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    if(current.sha256[path.slice(5)]!==hash)throw Error('Release integrity mismatch');
+  }
+  return response;
 }
