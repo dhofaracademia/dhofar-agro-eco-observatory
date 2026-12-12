@@ -20,6 +20,7 @@ for (const lang of ['ar','en']) test('season evidence and optional controls ' + 
   const pivots=page.getByTestId('pivots');
   await expect(pivots).not.toBeChecked();
   await pivots.check();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
   const candidates=JSON.parse(readFileSync('public/data/events/pivot_candidates.geojson','utf8'));
   await expect(page.locator('.pivot-candidate')).toHaveCount(candidates.features.length);
   await page.locator('.pivot-candidate').first().evaluate(e=>e.closest('.leaflet-container')?.scrollIntoView({block:'center'}));
@@ -32,8 +33,8 @@ for (const lang of ['ar','en']) test('season evidence and optional controls ' + 
 
 test('all components keep bilingual copy in locale files', async () => {
   const {readdirSync} = await import('node:fs');
-  for (const file of readdirSync('src/components').filter(f => f.endsWith('.tsx'))) {
-    const source = readFileSync('src/components/' + file,'utf8');
+  for (const dir of ['src/components','src/pages']) for (const file of readdirSync(dir).filter(f => f.endsWith('.tsx'))) {
+    const source = readFileSync(dir+'/' + file,'utf8');
     expect(source.match(/[\u0621-\u064a]|>\s*[A-Za-z]+ [A-Za-z]+[^{}<>]*<\//g),file).toBeNull();
   }
 });

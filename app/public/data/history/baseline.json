@@ -1,6 +1,6 @@
 {
-  "release_id": "20261209T185936Z-41967e6d",
-  "method": "c2e9ccac79f9c364400dbecad25cb0be799a6c79a36df894fbe56e6fd02beb70",
+  "release_id": "20261212T141218Z-a1000007",
+  "method": "d61a8de80595adefcfec6102a993c08040facc8897d4d295a5d0601d9c5afbf4",
   "through": "2026-12-08",
   "complete": true,
   "provisional": true,
@@ -18,8 +18,19 @@
         2025
       ],
       "n_obs": 1,
-      "ndvi_z": null,
-      "ndmi_z": null,
+      "ndvi_prior": 0.091261,
+      "ndvi_current": null,
+      "ndvi_change": "insufficient",
+      "ndvi_interval90": null,
+      "ndmi_prior": -0.12997350000000002,
+      "ndmi_current": null,
+      "ndmi_change": "insufficient",
+      "ndmi_interval90": null,
+      "pixel_observations": null,
+      "last_date": "2026-12-03",
+      "last_green_fraction": 0.7852,
+      "last_valid_pixels": 2500,
+      "footprint_pixels": 2500,
       "change": "insufficient"
     },
     "AOU-NJ-000002": {
@@ -34,9 +45,26 @@
         2025
       ],
       "n_obs": 2,
-      "ndvi_z": 118.9463,
-      "ndmi_z": 126.177,
-      "change": "greener"
+      "ndvi_prior": 0.0844915,
+      "ndvi_current": 0.7757210000000001,
+      "ndvi_change": "new_signal",
+      "ndvi_interval90": [
+        0.734535,
+        0.816907
+      ],
+      "ndmi_prior": -0.112683,
+      "ndmi_current": 0.134485,
+      "ndmi_change": "greener",
+      "ndmi_interval90": [
+        0.130881,
+        0.138089
+      ],
+      "pixel_observations": 19082,
+      "last_date": "2026-12-05",
+      "last_green_fraction": 0.650518,
+      "last_valid_pixels": 9082,
+      "footprint_pixels": 10000,
+      "change": "new_signal"
     },
     "AOU-NJ-000003": {
       "first_persistent": 2019,
@@ -50,8 +78,25 @@
         2025
       ],
       "n_obs": 3,
-      "ndvi_z": 1.5568,
-      "ndmi_z": 3.4605,
+      "ndvi_prior": 0.6555120000000001,
+      "ndvi_current": 0.880815,
+      "ndvi_change": "usual",
+      "ndvi_interval90": [
+        0.877483,
+        0.939406
+      ],
+      "ndmi_prior": 0.108675,
+      "ndmi_current": 0.323156,
+      "ndmi_change": "greener",
+      "ndmi_interval90": [
+        0.307901,
+        0.39097
+      ],
+      "pixel_observations": 14066,
+      "last_date": "2026-12-08",
+      "last_green_fraction": 0.773955,
+      "last_valid_pixels": 4999,
+      "footprint_pixels": 5000,
       "change": "usual"
     },
     "AOU-NJ-000004": {
@@ -66,8 +111,25 @@
         2025
       ],
       "n_obs": 3,
-      "ndvi_z": 1.3015,
-      "ndmi_z": 1.2005,
+      "ndvi_prior": 0.401203,
+      "ndvi_current": 0.607336,
+      "ndvi_change": "usual",
+      "ndvi_interval90": [
+        0.268505,
+        0.698852
+      ],
+      "ndmi_prior": -0.013261499999999999,
+      "ndmi_current": 0.120407,
+      "ndmi_change": "usual",
+      "ndmi_interval90": [
+        -0.008728,
+        0.220259
+      ],
+      "pixel_observations": 7175,
+      "last_date": "2026-12-08",
+      "last_green_fraction": 0.559818,
+      "last_valid_pixels": 2424,
+      "footprint_pixels": 2500,
       "change": "usual"
     },
     "AOU-NJ-000005": {
@@ -82,8 +144,25 @@
         2025
       ],
       "n_obs": 3,
-      "ndvi_z": 96.0828,
-      "ndmi_z": 19.2186,
+      "ndvi_prior": 0.0894665,
+      "ndvi_current": 0.620754,
+      "ndvi_change": "greener",
+      "ndvi_interval90": [
+        0.475993,
+        0.715975
+      ],
+      "ndmi_prior": -0.12994699999999998,
+      "ndmi_current": -0.035211,
+      "ndmi_change": "greener",
+      "ndmi_interval90": [
+        -0.036612,
+        0.0963
+      ],
+      "pixel_observations": 7066,
+      "last_date": "2026-12-08",
+      "last_green_fraction": 0.8592,
+      "last_valid_pixels": 2500,
+      "footprint_pixels": 2500,
       "change": "greener"
     },
     "AOU-NJ-000006": {
@@ -98,8 +177,25 @@
         2025
       ],
       "n_obs": 3,
-      "ndvi_z": 109.096,
-      "ndmi_z": 37.1751,
+      "ndvi_prior": 0.086369,
+      "ndvi_current": 0.708333,
+      "ndvi_change": "greener",
+      "ndvi_interval90": [
+        0.550251,
+        0.746243
+      ],
+      "ndmi_prior": -0.123231,
+      "ndmi_current": 0.02841,
+      "ndmi_change": "greener",
+      "ndmi_interval90": [
+        -0.004208,
+        0.159658
+      ],
+      "pixel_observations": 14601,
+      "last_date": "2026-12-08",
+      "last_green_fraction": 0.6526,
+      "last_valid_pixels": 5000,
+      "footprint_pixels": 5000,
       "change": "greener"
     },
     "AOU-NJ-000007": {
@@ -114,9 +210,26 @@
         2025
       ],
       "n_obs": 3,
-      "ndvi_z": 324.0332,
-      "ndmi_z": 40.3202,
-      "change": "greener"
+      "ndvi_prior": 0.08789,
+      "ndvi_current": 0.823074,
+      "ndvi_change": "new_signal",
+      "ndvi_interval90": [
+        0.71853,
+        0.88389
+      ],
+      "ndmi_prior": -0.118982,
+      "ndmi_current": 0.121628,
+      "ndmi_change": "greener",
+      "ndmi_interval90": [
+        0.107429,
+        0.22298
+      ],
+      "pixel_observations": 7067,
+      "last_date": "2026-12-08",
+      "last_green_fraction": 0.89,
+      "last_valid_pixels": 2500,
+      "footprint_pixels": 2500,
+      "change": "new_signal"
     },
     "AOU-NJ-000008": {
       "first_persistent": 2025,
@@ -130,8 +243,19 @@
         2025
       ],
       "n_obs": 1,
-      "ndvi_z": null,
-      "ndmi_z": null,
+      "ndvi_prior": 0.087869,
+      "ndvi_current": null,
+      "ndvi_change": "insufficient",
+      "ndvi_interval90": null,
+      "ndmi_prior": -0.122669,
+      "ndmi_current": null,
+      "ndmi_change": "insufficient",
+      "ndmi_interval90": null,
+      "pixel_observations": null,
+      "last_date": "2026-12-03",
+      "last_green_fraction": 0.7932,
+      "last_valid_pixels": 2500,
+      "footprint_pixels": 2500,
       "change": "insufficient"
     },
     "AOU-NJ-000009": {
@@ -146,9 +270,26 @@
         2025
       ],
       "n_obs": 3,
-      "ndvi_z": 68.1557,
-      "ndmi_z": 53.5248,
-      "change": "greener"
+      "ndvi_prior": 0.077471,
+      "ndvi_current": 0.544014,
+      "ndvi_change": "insufficient",
+      "ndvi_interval90": [
+        0.360998,
+        0.880183
+      ],
+      "ndmi_prior": -0.121711,
+      "ndmi_current": 0.062076,
+      "ndmi_change": "greener",
+      "ndmi_interval90": [
+        0.020509,
+        0.350976
+      ],
+      "pixel_observations": 6397,
+      "last_date": "2026-12-08",
+      "last_green_fraction": 0.6952,
+      "last_valid_pixels": 2500,
+      "footprint_pixels": 2500,
+      "change": "insufficient"
     },
     "AOU-NJ-000010": {
       "first_persistent": 2026,
@@ -162,8 +303,25 @@
         2025
       ],
       "n_obs": 2,
-      "ndvi_z": 159.1208,
-      "ndmi_z": 198.9528,
+      "ndvi_prior": 0.0865315,
+      "ndvi_current": 0.9198390000000001,
+      "ndvi_change": "greener",
+      "ndvi_interval90": [
+        0.899204,
+        0.940474
+      ],
+      "ndmi_prior": -0.128932,
+      "ndmi_current": 0.362734,
+      "ndmi_change": "greener",
+      "ndmi_interval90": [
+        0.305258,
+        0.42021
+      ],
+      "pixel_observations": 5000,
+      "last_date": "2026-12-08",
+      "last_green_fraction": 0.88,
+      "last_valid_pixels": 2500,
+      "footprint_pixels": 2500,
       "change": "greener"
     },
     "AOU-NJ-000011": {
@@ -178,105 +336,21 @@
         2025
       ],
       "n_obs": 1,
-      "ndvi_z": null,
-      "ndmi_z": null,
+      "ndvi_prior": 0.078776,
+      "ndvi_current": null,
+      "ndvi_change": "insufficient",
+      "ndvi_interval90": null,
+      "ndmi_prior": -0.120562,
+      "ndmi_current": null,
+      "ndmi_change": "insufficient",
+      "ndmi_interval90": null,
+      "pixel_observations": null,
+      "last_date": "2026-12-03",
+      "last_green_fraction": 0.8148,
+      "last_valid_pixels": 2500,
+      "footprint_pixels": 2500,
       "change": "insufficient"
-    },
-    "CTRL-01": {
-      "first_persistent": null,
-      "years": [
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "n_obs": 2,
-      "ndvi_z": -10.4264,
-      "ndmi_z": -3.8552,
-      "change": "less"
-    },
-    "CTRL-02": {
-      "first_persistent": null,
-      "years": [
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "n_obs": 3,
-      "ndvi_z": -4.3853,
-      "ndmi_z": -2.4579,
-      "change": "less"
-    },
-    "CTRL-03": {
-      "first_persistent": null,
-      "years": [
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "n_obs": 3,
-      "ndvi_z": -1.58,
-      "ndmi_z": -2.9692,
-      "change": "usual"
-    },
-    "CTRL-04": {
-      "first_persistent": null,
-      "years": [
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "n_obs": 3,
-      "ndvi_z": -2.4761,
-      "ndmi_z": -1.6169,
-      "change": "less"
-    },
-    "CTRL-05": {
-      "first_persistent": null,
-      "years": [
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "n_obs": 3,
-      "ndvi_z": -4.2702,
-      "ndmi_z": -3.8219,
-      "change": "less"
-    },
-    "CTRL-06": {
-      "first_persistent": null,
-      "years": [
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025
-      ],
-      "n_obs": 3,
-      "ndvi_z": -1.4883,
-      "ndmi_z": -4.0762,
-      "change": "usual"
     }
-  }
+  },
+  "snapshot_release_id": "20261209T185936Z-41967e6d"
 }

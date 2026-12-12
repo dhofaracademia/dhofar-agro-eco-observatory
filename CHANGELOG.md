@@ -1,0 +1,21 @@
+- A1 · توحيد شبكة إعادة المعالجة واختبار مطابقة السجل بالأرشيف اليومي / Build native 10 m daily replay with pixel statistics and a ledger reconciliation gate
+- A2 · تثبيت مقياس التباين وعرض الوسيط بدل القيم المتطرفة / Floor robust dispersion and expose medians instead of raw z in replay outputs
+- A3 · سحب عينة مرجعية مستقلة والإفصاح عن تحيز الاختيار / Freeze 30 stratified reference cells and run a full candidate replay
+- A4 · فصل التراجع غير المؤكد ونشر نسب تداخل الدوائر / Separate unconfirmed drops and publish pivot overlaps
+- A5 · تقدير فترات الثقة الشهرية وحجب المقارنة إذا تداخلت الحدود / Bootstrap monthly medians and withhold threshold-crossing comparisons
+- B1 · تجهيز استقبال الترميز المستقل دون اختلاق نتائج / Prepare independent benchmark intake and Cohen kappa checks; labels pending
+- B2 · حجب نسب الاتفاق للعينة الصغيرة وحساب فترات الثقة عند توفر أدلة / Suppress small-sample agreement percentages and add Wilson benchmark metrics
+- B3 · قصر استخدام القراءات على الفرز الأولي حتى نشر أدلة الأداء / Limit unit readings to screening pending published precision
+- B4 · توضيح منهج المراجعة وحالتها المعلّقة / Publish review protocol and disclose pending independent review
+- C4 · عرض آخر تحديث ناجح وعدد الصور والتنبيه بعد ٧٢ ساعة / Show refresh status and alert after 72 hours without success
+- C5 · اختبار حجم التطبيق وسرعة ظهور المحتوى بالعربية والإنجليزية / Enforce a 450 kB entry and median mobile LCP of 2.5 seconds
+- C2 · فحص بصمات ملفات الإصدار قبل عرضها / Verify immutable release files before using their contents
+- E1 · مقارنة فترتين من ١٤ يومًا وعرض آخر قراءة صافية عند نقص البيانات / Compare two fortnights and show the last clear reading when comparison fails
+- C1 · نقل نصوص الرئيسية والخريطة إلى ملفات اللغات وفحص الصفحات / Move home and map copy into locales and check pages too
+- E3 · تحسين الخط البديل واختبار التباين وتوثيق اختبار القراء المعلّق / Check bulletin contrast and document the pending reader test
+- D3 · تسجيل حدود القياس وتحيز الاختيار عند كل إصدار / Record sampling and selection limits for each release
+- C5a · تسريع تحميل صورة ثمريت وإزالة انتظار الخطوط الخارجية / Deliver a lightweight satellite preview and remove blocking remote fonts
+- C3 · إعادة إنتاج الأرشيف البصري من ٦٠٣ مشاهد ومقارنة المخرجات / Reproduce and compare the 603-scene optical archive
+- C5b · عرض الرئيسية بالعربية والإنجليزية قبل تشغيل جافاسكربت وتخزين صورها للعمل دون اتصال / Prerender both home pages and cache their images for offline use
+- C4b · احتساب عمر الرصد وفق أيام مسقط وتصحيح صيغة المدة باللغتين / Calculate observation age by Muscat calendar day with localized relative dates
+- A1 live · توحيد السجل المنشور والأرشيف بوسيط بكسلات ١٠ أمتار ونشر دليل الوحدة 007 / Publish native 10 m pixel medians, enforce archive parity and include unit 007 evidence.

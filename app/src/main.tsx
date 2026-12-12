@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./i18n";
 import "./index.css";
@@ -7,10 +7,18 @@ import App from "./App";
 
 const basename = (import.meta.env.BASE_URL || "/").replace(/\/$/, "") || "/";
 
-createRoot(document.getElementById("root")!).render(
+const app = (
   <StrictMode>
     <BrowserRouter basename={basename === "/" ? undefined : basename}>
       <App />
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );
+
+const root = document.getElementById("root")!;
+// URL-dependent language links may include query strings or fragments.
+if (root.hasChildNodes() && !location.search && !location.hash && !location.pathname.endsWith("/")) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

@@ -597,6 +597,8 @@
     }
   },
   "simple": {
+    "successAt": "Last successful refresh",
+    "candidates": "Candidate scenes",
     "freshness": "Latest satellite observation: {{date}} · Last check (Oman): {{check}}",
     "manifest": "Release manifest",
     "download": "Download observations",
@@ -636,7 +638,7 @@
     "scheduleUnconfirmed": "Checks are scheduled daily at 09:17 Oman time. A scheduled run is not yet recorded in the published status; availability depends on successful processing and usable imagery.",
     "adminRun": "Administrator: open the processing controls ↗",
     "adminHint": "Opens GitHub Actions. An authorised repository maintainer can choose “Run workflow”; this link does not start a job.",
-    "age": "The observation is {{count}} days old. Processing it again does not make the satellite image newer.",
+    "age": "The observation was made {{when}}. Processing it again does not make the satellite image newer.",
     "whatItMeans": "What does this reading mean?",
     "nextStep": "Suggested next step:",
     "shortHistory": "There are too few observations to establish a reliable trend. Compare with a later usable observation.",

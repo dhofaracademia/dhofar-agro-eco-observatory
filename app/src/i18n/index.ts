@@ -18,7 +18,7 @@ void i18n.use({
     en: { translation: en },
     ar: { translation: ar },
   },
-  lng: document.documentElement.lang === "ar" ? "ar" : "en",
+  lng: typeof document !== "undefined" && document.documentElement.lang === "ar" ? "ar" : "en",
   fallbackLng: "en",
   interpolation: { escapeValue: false },
 });

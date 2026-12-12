@@ -38,11 +38,14 @@ def refresh(out: Path, *, force: bool = False, discover=None, run=None) -> int:
               'run_url': os.environ.get('MONITOR_RUN_URL')}
     status.pop('error', None)
     try:
+        standard_discovery = discover is None
         if discover is None:
             import run_monitor as monitor
+            selected_days = []
             def discover():
                 interval, _ = monitor.stac_datetime_range()
                 selected = monitor.pick_dates_and_items(monitor.search_items(monitor.open_catalog(), interval))
+                selected_days.extend(selected)
                 return [monitor.pick_best_item_per_date(selected[d]).id for d in sorted(selected)]
         ids = discover()
         signature = scene_fingerprint(ids)
@@ -51,6 +54,12 @@ def refresh(out: Path, *, force: bool = False, discover=None, run=None) -> int:
             status['status'] = 'no_scenes'
             write_status(out, status)
             return 0
+        if standard_discovery:
+            current = read_json(out / 'meta/run_meta.json').get('observation_date')
+            if current and max(selected_days) < current:
+                status.update(status='no_new_clear_observation', checked_scene_fingerprint=signature)
+                write_status(out, status)
+                return 0
         if not force and signature == previous.get('checked_scene_fingerprint'):
             status['status'] = 'no_new_scenes'
             write_status(out, status)

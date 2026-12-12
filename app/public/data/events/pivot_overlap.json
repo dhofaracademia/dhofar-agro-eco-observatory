@@ -1,0 +1,38 @@
+{
+  "denominator": "pivot_area",
+  "add_to_registry": false,
+  "links": {
+    "AOU-PV-00001": [
+      {
+        "aou_id": "AOU-NJ-000003",
+        "shared_area_pct": 9.9437
+      }
+    ],
+    "AOU-PV-00002": [
+      {
+        "aou_id": "AOU-NJ-000003",
+        "shared_area_pct": 69.6064
+      }
+    ],
+    "AOU-PV-00003": [],
+    "AOU-PV-00004": [],
+    "AOU-PV-00005": [],
+    "AOU-PV-00006": [
+      {
+        "aou_id": "AOU-NJ-000004",
+        "shared_area_pct": 52.5829
+      }
+    ],
+    "AOU-PV-00007": [],
+    "AOU-PV-00008": [
+      {
+        "aou_id": "AOU-NJ-000009",
+        "shared_area_pct": 47.765
+      }
+    ],
+    "AOU-PV-00009": [],
+    "AOU-PV-00010": [],
+    "AOU-PV-00011": [],
+    "AOU-PV-00012": []
+  }
+}

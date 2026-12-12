@@ -25,7 +25,10 @@ self.addEventListener('fetch',event=>{
   if(req.mode==='navigate'){
     const relative=new URL(req.url).pathname.slice(new URL(root).pathname.length);
     const lang=/^(ar|en)(?:\/|$)/.exec(relative)?.[1];
-    if(lang||!relative)key=new URL((lang?lang+'/':'')+'index.html',root).href;
+    if(lang){
+      const home=relative===lang||relative===lang+'/';
+      key=new URL(lang+'/'+(home?'index.html':'route.html'),root).href;
+    }else if(!relative)key=new URL('index.html',root).href;
   }
   if(!paths.has(key))return;
   event.respondWith(fetch(req).catch(async()=>{

@@ -1,0 +1,26 @@
+name: Check last successful refresh
+on:
+  schedule:
+    - cron: '16 5 * * *'
+permissions:
+  contents: read
+  issues: write
+concurrency: freshness-issue
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stale=$(python3 validation/stale.py)
+          if [ "$stale" = 1 ]; then
+            title='[Monitor] 72h without a successful refresh'
+            open=$(gh issue list --state open --search "in:title $title" --json title --jq '.[].title')
+            if ! grep -Fxq "$title" <<< "$open"; then
+              gh issue create --title "$title" --body 'Review monitor_status and Actions. Cloud cover or no new scenes can also delay publication.'
+            fi
+          fi

@@ -954,6 +954,12 @@ def main() -> int:
             )
             return rc if rc else 4
 
+        # Coarse cells serve the regional map only. Replace provisional grid
+        # aggregates before any unit-level decision, season or release is built.
+        from canonical import build, DAILY, detach_grid
+        control_rows = build(OUT_DATA, stage_root, run_id, latest_date, timeseries)
+        detach_grid(stage_root, run_id)
+
         # R3-4: ONE decision scaffold invocation on the same stage tree
         prev_out = os.environ.get("MONITOR_OUT_DATA")
         prev_rid = os.environ.get("MONITOR_RELEASE_ID")
@@ -985,15 +991,13 @@ def main() -> int:
             return drc if drc else 5
 
         # Full-release atomic promote (R3-3): snapshot last-good + full rollback
-        old_controls = OUT_DATA / CONTROL_PATH
-        previous = json.loads(old_controls.read_text()) if old_controls.exists() else {}
-        publish_season(stage_root, control_rows, previous, WINDOW_BBOX, latest_date, run_id)
+        publish_season(stage_root, control_rows, {}, WINDOW_BBOX, latest_date, run_id)
         from engines.consistency import publish, OUTPUT as AGREEMENT
         publish(stage_root, run_id)
         from engines.history import publish_snapshot
         promote = [
             *publish_snapshot(OUT_DATA, stage_root, run_id, latest_date),
-            AGREEMENT, CONTROL_PATH, SUMMARY_PATH,
+            DAILY, AGREEMENT, CONTROL_PATH, SUMMARY_PATH,
             "latest_alerts.geojson",
             "timeseries.json",
             "aou/aou_observations.json",
@@ -1065,7 +1069,8 @@ def main() -> int:
             path.write_text(json.dumps(doc, indent=2 if path.suffix == ".json" else None))
 
         for rel in promote:
-            _stamp(stage_root / rel)
+            if rel != DAILY:
+                _stamp(stage_root / rel)
         # Feature-level stamps on registry geojson
         reg_gj = stage_root / "aou" / "aou_registry.geojson"
         if reg_gj.is_file():

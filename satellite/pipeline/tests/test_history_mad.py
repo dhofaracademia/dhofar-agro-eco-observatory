@@ -13,10 +13,10 @@ class Baseline(unittest.TestCase):
         rows=[dict(id='control',month=str(y)+'-12',n_obs=2,ndvi=x,ndmi=-x)
               for y,x in enumerate([.1,.2,.3,.6,.9],2019)]
         result=monthly_anomalies(rows[::-1])
-        self.assertIsNone(result[2]['ndvi_z'])
-        self.assertEqual(result[3]['ndvi_z'],4)
-        self.assertEqual(result[3]['ndmi_z'],-4)
-        self.assertNotIn('ndvi_z',rows[0])
+        self.assertIsNone(result[2]['ndvi_prior'])
+        self.assertEqual(result[3]['ndvi_prior'],.2)
+        self.assertEqual(result[3]['ndmi_change'],'less')
+        self.assertNotIn('ndvi_z',result[3])
 
     def test_archived_comparison_only_on_identical_geometry(self):
         import tempfile
@@ -41,10 +41,16 @@ class Baseline(unittest.TestCase):
             self.assertEqual(result['through'],'2026-12-08')
             self.assertEqual(result['units']['keep']['n_obs'],1)
 
+    def test_interval(self):
+        from engines.history import comparison
+        self.assertEqual(comparison(.6,[.1]*3,'ndvi',[.14,.8])['ndvi_change'],'insufficient')
+
     def test_guard(self):
         self.assertIsNone(anomaly(.7,[.2,.4]))
-        self.assertIsNone(anomaly(.7,[.2,.2,.2]))
-        self.assertEqual(anomaly(.6,[.1,.2,.3]),4)
+        self.assertEqual(anomaly(.2,[.2,.2,.2]),0)
+        self.assertAlmostEqual(anomaly(.6,[.1,.2,.3]),.4/.14826)
+        from engines.history import comparison
+        self.assertEqual(comparison(.6,[.1]*3,'ndvi')['ndvi_change'],'new_signal')
 
     def test_same_month_only(self):
         rows = [dict(month=m,n_obs=n,ndvi=x,ndmi=-x) for m,n,x in [
@@ -52,7 +58,7 @@ class Baseline(unittest.TestCase):
             ('2024-12',1,.1),('2025-12',2,.6),('2026-12',2,.8)]]
         row = describe(rows,'2025-12')
         self.assertEqual(row['years'],[2021,2022,2023])
-        self.assertEqual(row['ndmi_z'],-4)
+        self.assertEqual(row['ndmi_current'],-.6)
         self.assertEqual(row['change'],'greener')
         self.assertEqual(describe(rows,'2023-12')['change'],'insufficient')
 

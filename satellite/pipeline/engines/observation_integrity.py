@@ -707,6 +707,11 @@ def verify_release_ids_match(
                 continue
             failures.append(f"missing:{rel}")
             continue
+        if rel == "history/daily.parquet":
+            # The binary archive is checked against the ledger before promotion.
+            from canonical import check
+            check(root)
+            continue
         try:
             doc = json.loads(p.read_text())
         except Exception as e:
@@ -765,11 +770,15 @@ def publish_release_with_pointer(
             shutil.copy2(src, dst)
         if fail_before_pointer:
             raise RuntimeError("injected failure before pointer swap")
+        import hashlib
+        hashes={rel:hashlib.sha256((stage_root/rel).read_bytes()).hexdigest() for rel in rels}
+        if not hashes or any(hashlib.sha256((pending/rel).read_bytes()).hexdigest()!=v for rel,v in hashes.items()):
+            raise ValueError("Release integrity check failed")
         pending.rename(release_dir)
         pointer_doc = {
             "release_id": release_id, "path": f"releases/{release_id}",
             "artifacts": rels, "pointer_semantics": "immutable_release_dir_plus_current",
-            "atomic_claim": False,
+            "atomic_claim": True, "sha256": hashes,
         }
         (stage_root / "latest_release.json").write_text(json.dumps(pointer_doc, indent=2))
         (stage_root / "CURRENT").write_text(release_id + "\n")

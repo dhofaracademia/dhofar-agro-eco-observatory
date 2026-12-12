@@ -7,9 +7,12 @@
     "new": "وحدات رُصدت لأول مرة",
     "gap": "وحدات لا تكفي قراءاتها",
     "note": "رصد قمري أولي بلا تحقق مستقل",
-    "help": "نقارن وسيط الاخضرار في آخر سبعة أيام بالأسبوع السابق. يلزم رصدان صافيان في كل أسبوع. الظهور الأول لا يثبت إنشاء مزرعة.",
+    "help": "نقارن وسيط الاخضرار في فترتين متتاليتين، كل منهما ١٤ يومًا وتتطلب صورتين صافيتين. أول ظهور لا يثبت إنشاء مزرعة.",
     "image": "تنزيل الصورة",
-    "na": "لا تكفي البيانات"
+    "na": "لا تكفي البيانات",
+    "sparse": "توجد قراءات حديثة لا تكفي للمقارنة",
+    "none": "لم تتوفر صورة صافية خلال ١٤ يومًا",
+    "last": "آخر قراءة صافية"
   },
   "en": {
     "title": "Najd this week",
@@ -19,8 +22,11 @@
     "new": "Newly observed units",
     "gap": "Insufficient readings",
     "note": "Provisional satellite data · no independent check",
-    "help": "Median greenness over seven days compared with the previous week. Each week needs two clear dates. A first detection does not prove a new farm.",
+    "help": "Two consecutive 14-day windows, each requiring two clear dates. First detection does not prove a new farm.",
     "image": "Download image",
-    "na": "Not enough data"
+    "na": "Not enough data",
+    "sparse": "Recent readings cannot yet support comparison",
+    "none": "No clear readings in the last 14 days",
+    "last": "Last clear reading"
   }
 }

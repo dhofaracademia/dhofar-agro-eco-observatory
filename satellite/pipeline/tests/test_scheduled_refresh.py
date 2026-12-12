@@ -39,6 +39,18 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual((self.out / 'CURRENT').read_text().strip(), 'new')
         self.assertTrue((self.out / 'releases/new/timeseries.json').is_file())
 
+    def test_catalog_behind_release_skips_even_forced_grid_run(self):
+        from unittest.mock import patch, Mock
+        import run_monitor as monitor
+        scene = Mock(id='stale')
+        with patch.object(monitor,'open_catalog'), patch.object(monitor,'search_items'), \
+             patch.object(monitor,'pick_dates_and_items',return_value={'2026-09-05':[scene]}), \
+             patch.object(monitor,'pick_best_item_per_date',return_value=scene):
+            run = Mock()
+            self.assertEqual(refresh(self.out,force=True,run=run),0)
+            run.assert_not_called()
+            self.assertEqual(self.status()['status'],'no_new_clear_observation')
+
     def test_unchanged_candidates_skip_processing(self):
         p = self.out / 'meta/monitor_status.json'
         p.write_text(json.dumps({'checked_scene_fingerprint': scene_fingerprint(['a', 'b'])}))

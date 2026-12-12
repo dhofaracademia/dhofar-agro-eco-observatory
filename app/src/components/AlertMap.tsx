@@ -128,9 +128,10 @@ export default function AlertMap({
 
   const sourceInfo: SourceInfo | null = useMemo(() => {
     if (!data) return null;
-    const sample = data.features.find((f) => f.properties?.product_id)?.properties;
+    const sample = data.features.map(f => f.properties).filter(p => p?.product_id)
+      .sort((a,b) => b.date.localeCompare(a.date))[0];
     return {
-      source: data.properties?.source || sample?.source,
+      source: data.properties?.source || (sample?.source === sample?.product_id ? "Sentinel-2 L2A" : sample?.source),
       date: data.properties?.date || sample?.date,
       product_id: sample?.product_id,
       tile: sample?.tile,

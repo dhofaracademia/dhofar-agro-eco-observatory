@@ -12,7 +12,7 @@ from rasterio.features import geometry_mask
 from rasterio.warp import transform_geom
 from rasterio.windows import from_bounds
 import requests
-from run_monitor import scl_valid_mask
+import math
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1] / 'app/public/data'
@@ -24,7 +24,8 @@ BANDS = ('B04','B08','B11','SCL')
 def footprints(root):
     units = json.loads((root / 'aou/aou_registry.json').read_text())['units']
     controls = json.loads((HERE / 'engines/najd_controls.geojson').read_text())['features']
-    return {**{u['aou_id']: u['geometry'] for u in units},
+    reference=json.loads((root/'history/sample_units.json').read_text())['cells']
+    return {**reference,**{u['aou_id']: u['geometry'] for u in units},
             **{f['properties']['id']: f['geometry'] for f in controls}}
 
 
@@ -52,9 +53,11 @@ def grids(geoms):
     for key, geom in geoms.items():
         poly = shape(transform_geom(4326,32639,geom))
         x,y,r,t = poly.bounds
-        w,h = max(1, round((r-x)/20)), max(1, round((t-y)/20))
+        x,y = (math.floor(v/10)*10 for v in (x,y))
+        r,t = (math.ceil(v/10)*10 for v in (r,t))
+        w,h = max(1, round((r-x)/10)), max(1, round((t-y)/10))
         affine = Affine((r-x)/w,0,x,0,-(t-y)/h,t)
-        result[key] = (poly.bounds,(h,w),geometry_mask([poly],(h,w),affine,invert=True))
+        result[key] = ((x,y,r,t),(h,w),geometry_mask([poly],(h,w),affine,invert=True))
     return result
 
 
@@ -69,24 +72,74 @@ def sample(item, polygons):
     rows = {}
     for key, (_,_,inside) in polygons.items():
         raw = [b[key] for b in bands]
-        mask = inside & scl_valid_mask(*raw)
+        mask = inside & np.isin(raw[3],[4,5])
         red,nir,swir = [a.astype(float)*scale+offset for a,(scale,offset) in zip(raw,offsets)]
         mask &= (red>0)&(nir>0)&(swir>0)
         if mask.sum() < max(50,.5*inside.sum()):
             continue
-        rows[key] = [round(float(np.median((nir[mask]-b[mask])/(nir[mask]+b[mask]))),6)
-                     for b in (red,swir)]
+        rows[key] = statistics(red,nir,swir,mask,inside)
     return rows
+
+
+def statistics(red,nir,swir,mask,inside):
+    result=dict(valid_pixels=int(mask.sum()),footprint_pixels=int(inside.sum()),tile='39QYA')
+    for name,b in [('ndvi',red),('ndmi',swir)]:
+        values=(nir[mask]-b[mask])/(nir[mask]+b[mask])
+        q1,m,q3=np.percentile(values,[25,50,75])
+        result[name]=round(float(m),6)
+        result[name+'_iqr']=round(float(q3-q1),6)
+        if name=='ndvi':
+            result['green_pixels']=int((values>=.4).sum())
+            result['green_fraction']=round(result['green_pixels']/result['valid_pixels'],6)
+    return result
+
+
+def reconcile(ledger,archive):
+    def index(rows):
+        out={}
+        for r in rows:
+            k=r['aou_id'],r['date']
+            if k in out: raise ValueError('Duplicate observation')
+            out[k]=r
+        return out
+    a,b=index(ledger),index(archive)
+    if not a or a.keys()!=b.keys(): raise ValueError('Missing observation')
+    for k,r in a.items():
+        other=b[k]
+        for field in ('ndvi','ndmi'):
+            if not abs(r[field]-other[field])<=.0200000001:
+                raise ValueError(f'{k}: {field} mismatch')
+        for field in ('tile','valid_pixels','footprint_pixels','green_pixels','source'):
+            if r[field]!=other[field]:raise ValueError(f'{k}: {field} mismatch')
+
+
+def interval(values):
+    if len(values)<2:return None
+    rng=np.random.default_rng(20261212)
+    medians=np.median(rng.choice(values,(2000,len(values))),axis=1)
+    return np.quantile(medians,[.05,.95]).round(6).tolist()
 
 
 def aggregate(records):
     from collections import defaultdict
-    groups = defaultdict(list)
-    for d, values in records.items():
-        for key, pair in values.items():
-            groups[key,d[:7]].append(pair)
-    return [dict(id=k,month=m,n_obs=len(v),ndvi=median(p[0] for p in v),ndmi=median(p[1] for p in v))
-            for (k,m),v in sorted(groups.items())]
+    groups=defaultdict(list)
+    for day in sorted(records):
+        for key,item in records[day].items():
+            groups[key,day[:7]].append(item)
+    result=[]
+    for (key,month),items in sorted(groups.items()):
+        row=dict(id=key,month=month,n_obs=len(items),
+                 last_date=max(d for d in records if d[:7]==month and key in records[d]),
+                 last_green_fraction=items[-1].get('green_fraction'),
+                 last_valid_pixels=items[-1].get('valid_pixels'),
+                 footprint_pixels=items[-1].get('footprint_pixels'),
+                 pixel_observations=sum(r['valid_pixels'] for r in items))
+        for name in ('ndvi','ndmi'):
+            values=[r[name] for r in items]
+            row[name]=median(values)
+            row[name+'_interval90']=interval(values)
+        result.append(row)
+    return result
 
 
 def year_catalog(year, fetch=requests.get):
@@ -123,7 +176,7 @@ def main():
     args=parser.parse_args()
     geoms=footprints(ROOT)
     polygons=grids(geoms)
-    key=digest([geoms,'SCL20m-v1'])
+    key=digest([geoms,'SCL45-native10-v2'])
     cache=args.cache/key
     cache.mkdir(parents=True,exist_ok=True)
     scope=[d for d in IDS if not args.month or d[5:7]==args.month]
@@ -138,15 +191,21 @@ def main():
             raise ValueError('No observations collected')
         if args.require_complete and len(records)!=len(scope):
             raise ValueError('Incomplete historical replay')
+        daily=[dict(aou_id=k,date=d,source=IDS[d],**v) for d,day in records.items() for k,v in day.items()]
+        ledger=[dict(aou_id=k,observations=[r for r in daily if r['aou_id']==k]) for k in sorted(geoms)]
         rows=aggregate(records)
         from engines.history import monthly_anomalies
         rows=monthly_anomalies(rows)
         doc=dict(geometry_hash=digest(geoms),geometry_by_id={k:digest(v) for k,v in geoms.items()},
                  method=key,processed=list(records),expected=len(scope),through=max(records),complete=len(records)==len(scope),
-                 release_id=json.loads((ROOT/'latest_release.json').read_text())['release_id'],
+                 release_id=json.loads((ROOT/'history/aou_monthly.json').read_text())['release_id'],
                  source_ids=[IDS[d] for d in records],rows=rows,provisional=True,validation='not_validated')
         out=args.export/digest(doc)
         out.mkdir(parents=True,exist_ok=False)
+        pq.write_table(pa.Table.from_pylist(daily),out/'daily.parquet')
+        (out/'ledger.json').write_text(json.dumps(ledger))
+        reconcile([r for u in json.loads((out/'ledger.json').read_text()) for r in u['observations']],
+                  pq.read_table(out/'daily.parquet').to_pylist())
         pq.write_table(pa.Table.from_pylist(rows),out/'aou_monthly.parquet')
         (out/'aou_monthly.json').write_text(json.dumps(doc,separators=(',',':')))
         print(out,len(records),len(rows))

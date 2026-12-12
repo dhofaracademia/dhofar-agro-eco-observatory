@@ -1,4 +1,4 @@
-"""Render the last 7 days against the preceding 7 in two languages."""
+"""Render the last 14 days against the preceding 14 in two languages."""
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -14,22 +14,26 @@ DATA = APP/'public/data'
 def counts(ledger, registry, end):
     result = dict(green=0, down=0, new=0, gap=0)
     units = {u['aou_id']:u['observations'] for u in ledger['units']}
+    latest=None
     for unit in registry['units']:
         first = unit.get('first_seen_date')
-        if first and 0 <= (end-date.fromisoformat(first)).days < 7:
+        if first and 0 <= (end-date.fromisoformat(first)).days < 14:
             result['new'] += 1
         by_date = {r['date']:r for r in units.get(unit['aou_id'],[])
-                   if r.get('series_scope')=='aou_members_aggregate'
+                   if r.get('series_scope') in ('aou_members_aggregate','aou_pixel_median')
                    and r.get('assessability')=='assessable'
                    and r.get('observation_role') in ('current_observation','historical_observation')
                    and (r.get('valid_area_fraction') or 0)>=.2 and r.get('ndvi') is not None
-                   and r.get('tile') and 0 <= (end-date.fromisoformat(r['date'])).days < 14}
+                   and r.get('tile') and r['date']<=end.isoformat()}
+        if by_date:
+            latest=max(latest or '',max(by_date))
+        by_date={d:r for d,r in by_date.items() if (end-date.fromisoformat(d)).days<28}
         weeks = [[],[]]
         if by_date:
             tile = by_date[max(by_date)]['tile']
             for day,row in by_date.items():
                 if row['tile']==tile:
-                    weeks[(end-date.fromisoformat(day)).days//7].append(row['ndvi'])
+                    weeks[(end-date.fromisoformat(day)).days//14].append(row['ndvi'])
         if min(map(len,weeks))<2:
             result['gap'] += 1
             continue
@@ -37,7 +41,7 @@ def counts(ledger, registry, end):
         if abs(delta)>=.04:
             result['green' if delta>0 else 'down'] += 1
     if result["gap"]==len(registry["units"]):
-        result["green"]=result["down"]=None
+        return dict(last=latest,recent=bool(latest and (end-date.fromisoformat(latest)).days<14))
     return result
 
 
@@ -48,7 +52,10 @@ def render(folder,lang,s,stats,end,rid):
     def digits(v):
         return str(v).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')) if ar else str(v)
     title=s['title']+'  ·  '+digits(end.strftime('%d / %m / %Y'))
-    lines=[s[k]+' : '+(digits(v) if v is not None else s['na']) for k,v in stats.items()]
+    lines=[] if 'last' in stats else [s[k]+' : '+(digits(v) if v is not None else s['na']) for k,v in stats.items()]
+    if 'last' in stats:
+        lines=[s['sparse' if stats['recent'] else 'none']]
+        if stats['last']:lines.append(s['last']+' : '+digits(stats['last']))
     pic=Image.new('RGB',(1080,960),'#f7f4e8')
     draw=ImageDraw.Draw(pic)
     face=os.getenv('BULLETIN_FONT') if ar else None
@@ -71,7 +78,7 @@ def render(folder,lang,s,stats,end,rid):
     body=''.join('<p>'+escape(v)+'</p>' for v in lines)
     html=f"""<!doctype html><html lang="{lang}" dir="{direction}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title>
-<style>body{{background:#f7f4e8;color:#123f32;max-width:38rem;padding:1rem;margin:auto;font:18px/1.6 'Thmanyah Serif Display',sans-serif}}h1{{font-size:1.6rem}}p{{background:white;border-radius:1rem;padding:1rem;font-weight:700}}a{{color:inherit}}small{{display:block;margin:1rem 0}}</style>
+<style>body{{background:#f7f4e8;color:#123f32;max-width:38rem;padding:1rem;margin:auto;font:18px/1.6 'Thmanyah Serif Display','Noto Sans Arabic',Tahoma,system-ui,sans-serif}}h1{{font-size:1.6rem}}p{{background:white;border-radius:1rem;padding:1rem;font-weight:700}}a{{color:inherit}}small{{display:block;margin:1rem 0}}</style>
 <main><h1>{title}</h1>{body}<strong>{s['note']}</strong><small>{s['help']}</small>
 <a href="{lang}.png" download>{s['image']}</a><small dir="ltr">{rid}</small></main></html>"""
     (folder/(lang+'.html')).write_text(html)
