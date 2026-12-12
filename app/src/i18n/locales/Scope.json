@@ -1,0 +1,22 @@
+{
+  "ar": {
+    "unit": "وحدة رصد",
+    "grid": "خلية شبكة ٥٠٠ × ٥٠٠ متر",
+    "different": "تغطي الخلية مساحة مختلفة عن وحدة الرصد، لذلك قد تختلف القيم في الموقع نفسه.",
+    "can": "ماذا تخبرك هذه الوحدة؟",
+    "yes": "تُظهر القراءات اخضرار الغطاء النباتي وتغيّر مؤشر الرطوبة داخل الحدود المرسومة في تواريخ الرصد الصافية.",
+    "cannot": "ما الذي لا تحسمه؟",
+    "no": "قد يضمّ المربع تربة مكشوفة وجزءًا من حقل دائري. لا يثبت نوع المحصول أو تشغيل الري أو ملكية الأرض، ولا يكفي لتقرير موعد الري أو منح الدعم.",
+    "action": "قارن الصور أولًا، ثم تحقّق من الموقع قبل اتخاذ قرار."
+  },
+  "en": {
+    "unit": "Monitoring unit",
+    "grid": "500 × 500 m grid cell",
+    "different": "A grid cell and a monitoring unit cover different areas. Their readings can differ at the same location.",
+    "can": "What can this unit tell you?",
+    "yes": "Clear observations show vegetation greenness and changes in the moisture index within the mapped boundary.",
+    "cannot": "What remains unknown?",
+    "no": "The footprint can include bare soil and part of a circular field. It cannot establish crop type, irrigation activity or ownership, or determine irrigation timing or eligibility for support.",
+    "action": "Compare images first and check the site before acting."
+  }
+}

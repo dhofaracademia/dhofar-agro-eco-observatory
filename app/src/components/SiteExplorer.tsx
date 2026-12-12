@@ -1,3 +1,4 @@
+import UnitScope from './UnitScope';
 import { Offline } from './Offline';
 import { Feeds } from './Feeds';
 import { Consistency } from './Consistency';
@@ -109,7 +110,8 @@ export default function SiteExplorer({ features, units, selectedId, onSelect }: 
       <p className="text-xs text-sand-800/80">{t('explore.mapHelp')}</p>
       {!feature ? <p className="rounded-xl bg-sand-50 p-4 text-sm">{t('explore.selectHint')}</p> : <article className="space-y-4" aria-live="polite">
         <h3 className="text-lg font-semibold">{label(selectedId)}</h3>
-        <p className="text-sm">{t('simple.observed')}: <strong>{formatDate(feature.properties.date)}</strong></p>
+        <UnitScope />
+      <p className="text-sm">{t('simple.observed')}: <strong>{formatDate(feature.properties.date)}</strong></p>
         <SeasonEvidence id={selectedId} />
         {selectedId && <HistoricalContext id={selectedId} />}
         {selectedId && <RadarEvidence id={selectedId} />}

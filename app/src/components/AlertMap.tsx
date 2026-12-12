@@ -1,3 +1,4 @@
+import scope from '../i18n/locales/Scope.json';
 import { PivotLayer } from './PivotLayer';
 import pivots from '../i18n/locales/PivotLayer.json';
 import { COLORS } from "../lib/alertColors";
@@ -83,6 +84,7 @@ export default function AlertMap({
   const [survey,setSurvey] = useState(false);
   const [controls, setControls] = useState(false);
   const [hideBare, setHideBare] = useState(true);
+  const names = scope[i18n.language.startsWith("ar") ? "ar" : "en"];
   const [showDebugGrid, setShowDebugGrid] = useState(false);
   const [selected, setSelected] = useState<AlertFeature | null>(null);
   const { hubs, bbox } = hubsData;
@@ -177,23 +179,23 @@ export default function AlertMap({
       parent.appendChild(node);
       return node;
     };
-    addText("strong", t("explore.unit", { number: Number(aouId.split("-").at(-1)) || "—" }));
+    addText("strong", showDebugGrid ? names.grid : names.unit + " · " + aouId);
     addText("div", label).className = "font-semibold";
     if (tip) addText("p", tip);
     if (downgraded) addText("p", t("map.downgradedUnclear"));
     if (p.date) addText("p", `${t("simple.observed")}: ${p.date}`);
-    addText("p", t("aou.notOfficialFarm"));
+    addText("p", showDebugGrid ? names.different : t("aou.notOfficialFarm"));
     const details = document.createElement("details");
     popup.appendChild(details);
     addText("summary", t("simple.technicalDetails"), details).className = "cursor-pointer font-semibold";
     addText("div", `${t("explore.identifier")}: ${aouId}`, details);
-    addText("div", `NDVI: ${p.ndvi ?? "—"} · NDMI: ${p.ndmi ?? "—"}`, details);
+    addText("div", `${showDebugGrid ? names.grid : names.unit} · NDVI: ${p.ndvi ?? "—"} · NDMI: ${p.ndmi ?? "—"}`, details);
     addText("small", "Copernicus Sentinel-2 L2A (ESA) / Microsoft Planetary Computer", details);
     if (p.tile) addText("div", p.tile, details);
     if (p.product_id) addText("div", p.product_id, details).className = "break-all";
     layer.bindPopup(popup);
     layer.on({
-      click: () => setSelected(feature),
+      click: () => { if (!showDebugGrid) setSelected(feature); },
     });
   };
 
@@ -210,7 +212,7 @@ export default function AlertMap({
         )}
         {filtered && (
           <GeoJSON
-            key={[String(showDebugGrid), String(hideBare), String(filtered.features.length), i18n.language, selected ? aouIdFromFeature(selected) : "none"].join("-")}
+            key={[String(showDebugGrid), String(hideBare), String(filtered.features.length), i18n.language].join("-")}
             data={filtered as never}
             style={style as never}
             onEachFeature={onEach as never}
@@ -266,7 +268,7 @@ export default function AlertMap({
           {t("map.hideBare")}
         </label>
         <label className="flex items-center gap-2 text-sm text-sand-800">
-          <input type="checkbox" checked={showDebugGrid} onChange={(e) => setShowDebugGrid(e.target.checked)} />
+          <input data-testid="grid-toggle" type="checkbox" checked={showDebugGrid} onChange={(e) => setShowDebugGrid(e.target.checked)} />
           {t('evidence.show500MDebugGrid')}
         </label>
         <div className="flex flex-wrap gap-3 text-xs">
@@ -283,12 +285,13 @@ export default function AlertMap({
           {t('evidence.debugLayerOnlyAndALarge')}
         </p>
       )}
+      <p data-testid="map-scope" className="font-semibold text-crop-700">{showDebugGrid ? names.grid : names.unit}</p>
       <NajdSeasonalChip always />
 
       {error && <p className="text-sm text-red-700">{t("live.error")}</p>}
       {!data && !error && <p className="text-sm text-sand-800/70">{t("live.loading")}</p>}
 
-      {showProfile ? (
+      {showProfile && !showDebugGrid ? (
         <div className="grid gap-4 lg:grid-cols-5">
           <div className="lg:col-span-3">{mapBlock}</div>
           <div className="lg:col-span-2">

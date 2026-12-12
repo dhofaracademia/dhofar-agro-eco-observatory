@@ -1,3 +1,4 @@
+import UnitScope from './UnitScope';
 import { Feeds } from './Feeds';
 import { Consistency } from './Consistency';
 import { RadarEvidence } from './RadarEvidence';
@@ -62,6 +63,7 @@ export default function AouProfilePanel({
         )}
       </div>
 
+      <UnitScope />
       <ReadingExplanation reading={p} />
       <SeasonEvidence id={id} />
         {id && <HistoricalContext id={id} />}
