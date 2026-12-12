@@ -16,7 +16,8 @@
     "prior": "وسيط السنوات السابقة",
     "now": "وسيط الشهر",
     "selection": "اختيرت الوحدات بسبب اخضرارها في ٢٠٢٦. لذلك قد يبالغ تاريخ أول اخضرار في إظهار نمو حديث. العينة العشوائية مستقلة عن هذا الاختيار وتغطي الصورة جزءًا منها فقط.",
-    "tier": "المستوى ١: للفرز الأولي فقط. لا يُستخدم للإنفاذ أو الدعم أو النزاعات."
+    "tier": "المستوى ١: للفرز الأولي فقط. لا يُستخدم للإنفاذ أو الدعم أو النزاعات.",
+    "review": "المراجعة العلمية المستقلة: قيد الانتظار."
   },
   "en": {
     "title": "How green is it compared with past years?",
@@ -35,6 +36,7 @@
     "prior": "Earlier median",
     "now": "Monthly median",
     "selection": "Units were selected for 2026 greenness. This favours recent first detections. Random cells were drawn independently and only part of the sample is covered by this tile.",
-    "tier": "Tier 1: screening only. Never for enforcement, subsidies or disputes."
+    "tier": "Tier 1: screening only. Never for enforcement, subsidies or disputes.",
+    "review": "Independent scientific review: pending."
   }
 }
