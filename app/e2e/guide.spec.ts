@@ -21,6 +21,7 @@ for (const lang of ['ar', 'en']) test('guide cards and activity ' + lang, async 
   }
   await page.getByText(copy.terms.activity.title).click();
   await expect(page.getByText(copy.terms.activity.body)).toBeVisible();
+  await page.getByText(copy.terms.cite.title).click();
   await expect(page.getByRole('link',{name:copy.download})).toBeVisible();
   await page.screenshot({path:info.outputPath('guide-'+lang+'.png'),fullPage:true});
 });
