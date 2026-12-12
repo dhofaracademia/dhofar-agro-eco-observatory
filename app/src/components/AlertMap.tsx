@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import hubsData from "../data/hubs.json";
 import SourceCitation from "./SourceCitation";
 import type { SourceInfo } from "./SourceCitation";
+import { ControlLayer } from "./SeasonEvidence";
 import AouProfilePanel from "./AouProfilePanel";
 import { aouIdFromFeature, type AouFeature, type AlertKind } from "../lib/aou";
 import NajdSeasonalChip from "./NajdSeasonalChip";
@@ -77,6 +78,7 @@ export default function AlertMap({
   const { t, i18n } = useTranslation();
   const [data, setData] = useState<AlertFC | null>(null);
   const [error, setError] = useState(false);
+  const [controls, setControls] = useState(false);
   const [hideBare, setHideBare] = useState(true);
   const [showDebugGrid, setShowDebugGrid] = useState(false);
   const [selected, setSelected] = useState<AlertFeature | null>(null);
@@ -211,6 +213,7 @@ export default function AlertMap({
           />
         )}
         {filtered && <FitAouLayer features={filtered.features} active={!showDebugGrid} />}
+        <ControlLayer visible={controls} />
         {hubs.map((h) => {
           const inWindow = Boolean(h.covered_by_current_window);
           const inAoi = Boolean(h.within_satellite_aoi);
@@ -246,16 +249,16 @@ export default function AlertMap({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="flex items-center gap-2 text-sm text-sand-800">
+          <input type="checkbox" checked={controls} onChange={e => setControls(e.target.checked)} />
+          {t('evidence.showDesertControlsPurpleNotFarms')}
+        </label>
+        <label className="flex items-center gap-2 text-sm text-sand-800">
           <input type="checkbox" checked={hideBare} onChange={(e) => setHideBare(e.target.checked)} />
           {t("map.hideBare")}
         </label>
         <label className="flex items-center gap-2 text-sm text-sand-800">
           <input type="checkbox" checked={showDebugGrid} onChange={(e) => setShowDebugGrid(e.target.checked)} />
-          {t("map.showDebugGrid", {
-            defaultValue: i18n.language?.startsWith("ar")
-              ? "أظهر شبكة التصحيح 500 م"
-              : "Show 500 m debug grid",
-          })}
+          {t('evidence.show500MDebugGrid')}
         </label>
         <div className="flex flex-wrap gap-3 text-xs">
           {(["bare", "healthy", "water_attention", "vigor_attention", "unclear"] as const).map((k) => (
@@ -268,11 +271,7 @@ export default function AlertMap({
       </div>
       {showDebugGrid && (
         <p className="text-xs leading-relaxed text-amber-950">
-          {t("map.debugGridNote", {
-            defaultValue: i18n.language?.startsWith("ar")
-              ? "طبقة تصحيح فقط، والملف كبير. الخلايا التي لا تملك مشاهدات كافية تُعرض كدليل غير كافٍ، لا كحالة سليمة أو إجهاد رطوبة."
-              : "Debug layer only, and a large download. Cells without enough observations are shown as unclear, not as healthy or moisture stress.",
-          })}
+          {t('evidence.debugLayerOnlyAndALarge')}
         </p>
       )}
       <NajdSeasonalChip always />

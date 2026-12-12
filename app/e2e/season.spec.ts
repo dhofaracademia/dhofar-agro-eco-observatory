@@ -1,0 +1,39 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+for (const lang of ['ar','en']) test('season evidence and optional controls ' + lang, async ({page}, info) => {
+  await page.setViewportSize({width:375,height:812});
+  await page.goto('/' + lang + '/analysis');
+  await expect(page.getByTestId('season-note')).toBeVisible();
+  const id = JSON.parse(readFileSync('public/data/aou/aou_registry.geojson','utf8')).features[0].properties.aou_id;
+  await page.getByLabel(lang === 'ar' ? 'أو اختر منطقة رصد متاحة' : 'Or choose an available monitoring area').selectOption(id);
+  const panel = page.getByTestId('season-evidence').first();
+  await expect(panel).toBeVisible();
+  await panel.locator('summary').click();
+  await panel.scrollIntoViewIfNeeded();
+  await page.screenshot({path:info.outputPath('season-'+lang+'.png')});
+  await page.goto('/' + lang + '/map');
+  await page.getByText(lang === 'ar' ? 'خرائط العينات الزراعية ومواقع استعادة الغطاء النباتي' : 'Agricultural samples and restoration site maps').click();
+  const toggle = page.getByRole('checkbox',{name:lang === 'ar' ? /المراجع الصحراوية/ : /Show desert controls/});
+  await expect(toggle).not.toBeChecked();
+  await expect(page.locator('.desert-control')).toHaveCount(0);
+  await toggle.check();
+  const controls = JSON.parse(readFileSync('public/data/controls/control_observations.json','utf8'));
+  await expect(page.locator('.desert-control')).toHaveCount(controls.features.filter((f:any) => f.properties.active).length);
+});
+
+test('all components keep bilingual copy in locale files', async () => {
+  const {readdirSync} = await import('node:fs');
+  for (const file of readdirSync('src/components').filter(f => f.endsWith('.tsx'))) {
+    const source = readFileSync('src/components/' + file,'utf8');
+    expect(source.match(/[\u0621-\u064a]|>\s*[A-Za-z]+ [A-Za-z]+[^{}<>]*<\//g),file).toBeNull();
+  }
+});
+
+test('one new signal never becomes a majority claim', async ({page}) => {
+  const {release_id}=JSON.parse(readFileSync('public/data/latest_release.json','utf8'));
+  await page.route('**/season_summary.json',r=>r.fulfill({json:{release_id,as_of:'2026-12-08',strong_current:['one'],new_units:['one'],majority_new:true}}));
+  await page.goto('/en/analysis');
+  await expect(page.getByTestId('season-note')).toContainText('only strong signal');
+  await expect(page.getByTestId('season-note')).not.toContainText('Most strong');
+});
