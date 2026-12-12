@@ -1,0 +1,26 @@
+{
+  "ar": {
+    "title": "أسبوع النجد الزراعي",
+    "link": "اقرأ نشرة الأسبوع",
+    "green": "ازداد اخضرارها",
+    "down": "تراجع اخضرارها",
+    "new": "وحدات رُصدت لأول مرة",
+    "gap": "وحدات لا تكفي قراءاتها",
+    "note": "رصد قمري أولي بلا تحقق مستقل",
+    "help": "نقارن وسيط الاخضرار في آخر سبعة أيام بالأسبوع السابق. يلزم رصدان صافيان في كل أسبوع. الظهور الأول لا يثبت إنشاء مزرعة.",
+    "image": "تنزيل الصورة",
+    "na": "لا تكفي البيانات"
+  },
+  "en": {
+    "title": "Najd this week",
+    "link": "Read the weekly bulletin",
+    "green": "Greener units",
+    "down": "Less green units",
+    "new": "Newly observed units",
+    "gap": "Insufficient readings",
+    "note": "Provisional satellite data · no independent check",
+    "help": "Median greenness over seven days compared with the previous week. Each week needs two clear dates. A first detection does not prove a new farm.",
+    "image": "Download image",
+    "na": "Not enough data"
+  }
+}

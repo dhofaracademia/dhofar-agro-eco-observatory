@@ -1,3 +1,4 @@
+import { BulletinLink } from '../components/BulletinLink';
 import { fetchReleaseData } from "../lib/releaseData";
 import ReadingStatus from "../components/ReadingStatus";
 import SiteExplorer from "../components/SiteExplorer";
@@ -342,6 +343,7 @@ export default function Analysis() {
       {error && <p role="alert" className="rounded-xl bg-amber-50 p-4">{t("explore.loadError")} <button type="button" onClick={() => window.location.reload()} className="underline">{t("explore.retry")}</button></p>}
       {!loading && !error && <SiteExplorer features={aouRegistry} units={aouObs} selectedId={selectedAou} onSelect={setSelectedAou} />}
       <ReadingStatus />
+      <BulletinLink />
       <details onToggle={e => setAdvanced(e.currentTarget.open)} className="rounded-2xl border border-sand-200 p-4">
         <summary className="cursor-pointer font-semibold text-crop-700">{t("explore.advanced")}</summary>
         {advanced && <div className="mt-5 space-y-8">

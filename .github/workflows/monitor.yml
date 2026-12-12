@@ -72,6 +72,10 @@ jobs:
         env:
           KHAREEF_STATUS_OUT: app/public/data/khareef
         run: python satellite/pipeline/run_khareef_status.py
+      - name: Generate release bulletin
+        run: |
+          python -m pip install Pillow==12.2.0
+          python satellite/pipeline/bulletin.py
       - name: Save complete release or check status
         if: always() && !cancelled()
         run: |
