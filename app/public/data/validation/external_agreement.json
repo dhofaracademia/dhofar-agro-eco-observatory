@@ -12,7 +12,8 @@
       "map_only": 0,
       "unit_only": 1,
       "skipped": 8,
-      "agreement_pct": 66.67
+      "n": 3,
+      "status": "too_few_comparisons"
     },
     "io-lulc-annual-v02": {
       "source": "39Q-2023",
@@ -22,7 +23,8 @@
       "map_only": 1,
       "unit_only": 1,
       "skipped": 8,
-      "agreement_pct": 33.33
+      "n": 3,
+      "status": "too_few_comparisons"
     }
   },
   "units": {
@@ -166,5 +168,6 @@
     }
   },
   "n_comparisons": 6,
-  "agreement_pct": 50.0
+  "benchmark_status": "pending",
+  "status": "too_few_comparisons"
 }

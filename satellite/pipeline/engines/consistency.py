@@ -59,11 +59,18 @@ def compare(units, refs, release_id):
         output[u['aou_id']] = dict(activity=cls,matches=sum(values.values()),compared=len(values),maps=values)
     for t in tables.values():
         n = len(units)-t['skipped']
-        t['agreement_pct'] = round(100*(t['both_positive']+t['both_negative'])/n,2) if n else None
+        t['n']=n
+        if n<30:t['status']='too_few_comparisons'
+        else:t['agreement_pct']=round(100*(t['both_positive']+t['both_negative'])/n,2)
     n = sum(v['compared'] for v in output.values())
-    return dict(release_id=release_id,provisional=True,validation='not_validated',evidence='satellite_only',
+    result=dict(release_id=release_id,provisional=True,validation='not_validated',evidence='satellite_only',
                 tables=tables,units=output,n_comparisons=n,
-                agreement_pct=round(100*sum(v['matches'] for v in output.values())/n,2) if n else None)
+                benchmark_status='pending')
+    if sum(v['compared']>0 for v in output.values())<30:
+        result['status']='too_few_comparisons'
+    else:
+        result['agreement_pct']=round(100*sum(v['matches'] for v in output.values())/n,2)
+    return result
 
 
 def publish(root, rid):

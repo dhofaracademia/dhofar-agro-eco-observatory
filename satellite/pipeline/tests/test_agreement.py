@@ -8,10 +8,10 @@ class Reference(unittest.TestCase):
         units=[dict(aou_id=str(i),geometry=g,ag_class=c) for i,(g,c) in enumerate([
             ('g','likely'),('g','unlikely'),('g','possible'),('other','likely'),('g','unassessable')])]
         doc=compare(units,refs,'r')
-        self.assertEqual(doc['agreement_pct'],50)
+        self.assertNotIn('agreement_pct',doc)
         self.assertEqual(doc['tables']['m']['skipped'],3)
         self.assertEqual(doc['tables']['m']['map_only'],1)
-        self.assertEqual(compare(units[2:],refs,'r')['agreement_pct'],None)
+        self.assertEqual(compare(units[2:],refs,'r')['status'],'too_few_comparisons')
 
 if __name__ == '__main__':
     unittest.main()
