@@ -46,6 +46,29 @@ def scenes(today):
     return doc["features"]
 
 
+def flag_wetting(rows, ledger):
+    """Bare optical ground in the preceding week + sudden same-track rise."""
+    by_id = {u['aou_id']:u['observations'] for u in ledger['units']}
+    previous = {}
+    for row in rows:
+        key = row['id'],row['orbit'],row['direction']
+        if row['id'] not in by_id:
+            continue
+        old = previous.get(key)
+        previous[key] = row
+        row['possible_irrigation'] = None
+        when = date.fromisoformat(row['date'])
+        if not old or not 0 < (when-date.fromisoformat(old['date'])).days <= 15:
+            continue
+        recent = [obs for obs in by_id[row['id']] if obs.get('ndvi') is not None
+                  and 0 <= (when-date.fromisoformat(obs['date'])).days <= 7]
+        if not recent:
+            continue
+        obs = max(recent,key=lambda r:r['date'])
+        if obs['ndvi'] < .18 and obs.get('ag_class') != 'unassessable':
+            row['possible_irrigation'] = row['vv_db']-old['vv_db'] >= 3
+
+
 def build(today, items, read=sample):
     from hashlib import sha256
     from shapely.geometry import shape
@@ -83,6 +106,7 @@ def build(today, items, read=sample):
     if not rows:
         raise RuntimeError("No usable acquisitions")
     rows.sort(key=lambda r: (r["date"], r["source"], r["id"]))
+    flag_wetting(rows,json.loads((ROOT/'aou/aou_observations.json').read_text()))
     doc = dict(
         provisional=True,
         validation="not_validated",

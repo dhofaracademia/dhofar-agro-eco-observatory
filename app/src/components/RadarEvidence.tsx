@@ -3,7 +3,7 @@ import strings from '../i18n/locales/RadarEvidence.json';
 import { useEffect, useState } from 'react';
 import { publicUrl } from '../lib/publicUrl';
 
-type Row = {id:string;date:string;orbit:number;direction:string;source:string;vv_db:number;vh_db:number;vh_vv:number};
+type Row = {possible_irrigation?:boolean|null;id:string;date:string;orbit:number;direction:string;source:string;vv_db:number;vh_db:number;vh_vv:number};
 let request:Promise<Row[]>|undefined;
 export function StaleWarning({date}:{date?:string}) {
   const {i18n} = useTranslation();
@@ -35,6 +35,7 @@ export function RadarEvidence({id}:{id:string}) {
     <h4 className="font-bold">{s.title} · {day(last.date)}</h4>
     <StaleWarning date={last.date}/>
     <p>{s.note}</p>
+    {last.possible_irrigation && <p className="font-bold">{s.wetting}</p>}
     <details><summary className="cursor-pointer font-semibold">{s.details} · {num.format(last.orbit)}</summary>
       {series.slice(-12).reverse().map(r=><p key={r.source}>{day(r.date)}<br/>
         <bdi dir="ltr">VV {num.format(r.vv_db)} dB · VH {num.format(r.vh_db)} dB · VH/VV {num.format(r.vh_vv)}</bdi>
