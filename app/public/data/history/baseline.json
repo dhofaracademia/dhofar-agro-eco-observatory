@@ -7,7 +7,7 @@
   "validation": "not_validated",
   "units": {
     "AOU-NJ-000001": {
-      "first_persistent": null,
+      "first_persistent": 2026,
       "years": [
         2019,
         2020,
@@ -17,13 +17,13 @@
         2024,
         2025
       ],
-      "n_obs": 0,
+      "n_obs": 1,
       "ndvi_z": null,
       "ndmi_z": null,
       "change": "insufficient"
     },
     "AOU-NJ-000002": {
-      "first_persistent": null,
+      "first_persistent": 2026,
       "years": [
         2019,
         2020,
@@ -39,7 +39,7 @@
       "change": "greener"
     },
     "AOU-NJ-000003": {
-      "first_persistent": null,
+      "first_persistent": 2019,
       "years": [
         2019,
         2020,
@@ -55,7 +55,7 @@
       "change": "usual"
     },
     "AOU-NJ-000004": {
-      "first_persistent": null,
+      "first_persistent": 2022,
       "years": [
         2019,
         2020,
@@ -71,7 +71,7 @@
       "change": "usual"
     },
     "AOU-NJ-000005": {
-      "first_persistent": null,
+      "first_persistent": 2025,
       "years": [
         2019,
         2020,
@@ -87,7 +87,7 @@
       "change": "greener"
     },
     "AOU-NJ-000006": {
-      "first_persistent": null,
+      "first_persistent": 2026,
       "years": [
         2019,
         2020,
@@ -119,7 +119,7 @@
       "change": "greener"
     },
     "AOU-NJ-000008": {
-      "first_persistent": null,
+      "first_persistent": 2025,
       "years": [
         2019,
         2020,
@@ -129,13 +129,13 @@
         2024,
         2025
       ],
-      "n_obs": 0,
+      "n_obs": 1,
       "ndvi_z": null,
       "ndmi_z": null,
       "change": "insufficient"
     },
     "AOU-NJ-000009": {
-      "first_persistent": null,
+      "first_persistent": 2026,
       "years": [
         2019,
         2020,
@@ -151,7 +151,7 @@
       "change": "greener"
     },
     "AOU-NJ-000010": {
-      "first_persistent": null,
+      "first_persistent": 2026,
       "years": [
         2019,
         2020,
@@ -167,7 +167,7 @@
       "change": "greener"
     },
     "AOU-NJ-000011": {
-      "first_persistent": null,
+      "first_persistent": 2026,
       "years": [
         2019,
         2020,
@@ -177,7 +177,7 @@
         2024,
         2025
       ],
-      "n_obs": 0,
+      "n_obs": 1,
       "ndvi_z": null,
       "ndmi_z": null,
       "change": "insufficient"

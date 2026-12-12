@@ -990,7 +990,9 @@ def main() -> int:
         publish_season(stage_root, control_rows, previous, WINDOW_BBOX, latest_date, run_id)
         from engines.consistency import publish, OUTPUT as AGREEMENT
         publish(stage_root, run_id)
+        from engines.history import publish_snapshot
         promote = [
+            *publish_snapshot(OUT_DATA, stage_root, run_id, latest_date),
             AGREEMENT, CONTROL_PATH, SUMMARY_PATH,
             "latest_alerts.geojson",
             "timeseries.json",

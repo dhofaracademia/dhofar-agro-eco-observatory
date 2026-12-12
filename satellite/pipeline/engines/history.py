@@ -60,6 +60,29 @@ def summary(doc):
         'units': {key:describe(rows,month) for key,rows in units.items()} if doc['complete'] else {}}
 
 
+def publish_snapshot(source, stage, rid, latest_date):
+    """Reference the dated snapshot only for unchanged shapes; never redate observations."""
+    import json
+    from .consistency import geometry_id, registry
+    relative = 'history/baseline.json'
+    path = source/'history/aou_monthly.json'
+    if not path.exists():
+        return []
+    doc = json.loads(path.read_text())
+    if not doc.get('complete') or doc['through'] > latest_date:
+        return []
+    shapes = doc.get('geometry_by_id',{})
+    allowed = {u['aou_id'] for u in registry(stage)
+               if geometry_id(u['geometry']) == shapes.get(u['aou_id'])}
+    report = summary(doc)
+    report.update(snapshot_release_id=doc['release_id'],release_id=rid)
+    report['units'] = {k:v for k,v in report['units'].items() if k in allowed}
+    dest = stage/relative
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    dest.write_text(json.dumps(report,indent=2))
+    return [relative]
+
+
 if __name__ == '__main__':
     from pathlib import Path
     import json

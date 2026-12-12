@@ -177,8 +177,15 @@ optional `--year YYYY` workers), then repeat with `--export /tmp/snapshots`.
 Every snapshot is identified by the SHA-256 of its source IDs, geometry, method
 and observations. Keep old snapshots immutable. Publish the JSON/Parquet pair
 from the same snapshot under app/public/data/history. Do not mix geometry versions.
-The first public snapshot covers December only (`--month 12`), up to the latest
-pinned acquisition. An incomplete month is not a full season.
+The first full snapshot (4d9b4ff2c811f4f1f325144288da9616616b7bb6029f87f37bf1d822504eda8a)
+covers January 2019 to 8 December 2026. Of 603 distinct pinned acquisition
+dates, 580 contributed at least one usable polygon and 23 contributed none.
+There are 1,632 month/footprint rows across 11 units and 6 controls.
+Completeness describes processing, not cloud-free coverage. December 2026
+is partial. First sustained green year is limited by the start of the archive;
+it cannot date establishment. New releases may reuse this explicitly dated
+baseline only on matching footprints. Run the historical workflow after adding
+new pinned acquisitions to advance the cutoff.
 
 One fixed Sentinel-2 L2A tile (39QYA), one pinned product per date, same SCL
 mask, 20 m polygon sampling, at least 50 pixels and half the footprint clear.

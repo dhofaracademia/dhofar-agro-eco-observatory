@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next';
 import strings from '../i18n/locales/HistoricalContext.json';
 import { useEvidence } from './SeasonEvidence';
 
-type Baseline = { through:string; units:Record<string, {
-  change:'greener'|'usual'|'less'|'insufficient'; years:number[]; first_persistent:number|null;
+type Baseline = { through:string; snapshot_release_id?:string; release_id:string; units:Record<string, {
+  change:'greener'|'usual'|'less'|'insufficient'; years:number[]; n_obs:number; first_persistent:number|null;
 }> };
 
 export function HistoricalContext({id}:{id:string}) {
@@ -19,6 +19,8 @@ export function HistoricalContext({id}:{id:string}) {
     <h4 className="font-semibold">{s.title}</h4>
     <p className="font-bold text-crop-700">{s[u?.change ?? 'insufficient']}
       {data && ' · ' + new Date(data.through).toLocaleDateString(locale,{month:'long',day:'numeric',year:'numeric',timeZone:'Asia/Muscat'})}</p>
+    {data?.snapshot_release_id && data.snapshot_release_id!==data.release_id && <p>{s.archive}</p>}
+    {u && <p>{s.count}: {fmt.format(u.n_obs)}</p>}
     {!!u?.years.length && <p>{s.years}: {u.years.map(y => fmt.format(y)).join(' · ')}</p>}
     {u?.first_persistent && <p>{s.first} {fmt.format(u.first_persistent)} · {s.limit}</p>}
     <p>{!u || u.change === 'insufficient' ? s.method : s.note}</p>

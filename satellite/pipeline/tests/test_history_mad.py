@@ -18,6 +18,29 @@ class Baseline(unittest.TestCase):
         self.assertEqual(result[3]['ndmi_z'],-4)
         self.assertNotIn('ndvi_z',rows[0])
 
+    def test_archived_comparison_only_on_identical_geometry(self):
+        import tempfile
+        from engines.history import publish_snapshot
+        from engines.consistency import geometry_id
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/'aou').mkdir()
+            (root/'history').mkdir()
+            units=[dict(aou_id='keep',geometry='original'),dict(aou_id='skip',geometry='changed')]
+            (root/'aou/aou_registry.json').write_text(json.dumps(dict(units=units)))
+            doc=dict(complete=True,through='2026-12-08',method='x',release_id='old',
+                     provisional=True,validation='not_validated',
+                     geometry_by_id={k:geometry_id('original') for k in ['keep','skip']},
+                     rows=[dict(id=k,month='2026-12',n_obs=1) for k in ['keep','skip']])
+            (root/'history/aou_monthly.json').write_text(json.dumps(doc))
+            self.assertFalse(publish_snapshot(root,root,'new','2026-12-07'))
+            paths=publish_snapshot(root,root,'new','2026-12-09')
+            result=json.loads((root/paths[0]).read_text())
+            self.assertEqual(list(result['units']),['keep'])
+            self.assertEqual(result['snapshot_release_id'],'old')
+            self.assertEqual(result['through'],'2026-12-08')
+            self.assertEqual(result['units']['keep']['n_obs'],1)
+
     def test_guard(self):
         self.assertIsNone(anomaly(.7,[.2,.4]))
         self.assertIsNone(anomaly(.7,[.2,.2,.2]))
